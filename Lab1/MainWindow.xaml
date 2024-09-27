@@ -21,18 +21,6 @@
                 <TextBlock Margin="5">Пікселі на см (px/cm):</TextBlock>
                 <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="35"/>
             </WrapPanel>
-            
-            <!-- Поле для діаметра великої дуги -->
-            <WrapPanel>
-                <TextBlock Margin="5">Діаметр великої дуги:</TextBlock>
-                <TextBox Name="LargeArcDiametrInput" Width="50" Margin="5" Text="100"/>
-            </WrapPanel>
-            
-            <!-- Поле для діаметра малої дуги -->
-            <WrapPanel>
-                <TextBlock Margin="5">Діаметр малої дуги:</TextBlock>
-                <TextBox Name="SmallArcDiametrInput" Width="50" Margin="5" Text="40"/>
-            </WrapPanel>
 
             <!-- Поле для діаметра великого кола -->
             <WrapPanel>
@@ -43,14 +31,14 @@
             <!-- Поле для діаметра малого кола -->
             <WrapPanel>
                 <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
-                <TextBox Name="SmallCircleDiametrInput" Width="50" Margin="5" Text="20"/>
+                <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
             
-            <!-- Поле для довжини центральної лінії -->
             <WrapPanel>
-                <TextBlock Margin="5">Довжина центральної лінії:</TextBlock>
-                <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
+                <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
+                <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
+            
             
             <StackPanel Margin="30">
             <TextBlock >Lenght</TextBlock>
@@ -72,15 +60,15 @@
             
             <WrapPanel>
                 <TextBlock Margin="5">BC:</TextBlock>
-                <TextBox Name="BC" Width="50" Margin="5" Text="71.55"/>
+                <TextBox Name="Bc" Width="50" Margin="5" Text="50"/>
                 <TextBlock Margin="5">DE:</TextBlock>
-                <TextBox Name="DE" Width="50" Margin="5" Text="71.55"/>
+                <TextBox Name="De" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
             <WrapPanel>
                 <TextBlock Margin="5">FG:</TextBlock>
-                <TextBox Name="FG" Width="50" Margin="5" Text="71.55"/>
+                <TextBox Name="Fg" Width="50" Margin="5" Text="50"/>
                 <TextBlock Margin="5">HA:</TextBlock>
-                <TextBox Name="HA" Width="50" Margin="5" Text="71.55"/>
+                <TextBox Name="Ha" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
             </StackPanel>
             <!-- Кнопка для застосування змін -->
