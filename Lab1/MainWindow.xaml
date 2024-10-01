@@ -25,36 +25,26 @@
             <!-- Поле для діаметра великого кола -->
             <WrapPanel>
                 <TextBlock Margin="5">Діаметр великого кола:</TextBlock>
-                <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="70"/>
+                <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="35"/>
             </WrapPanel>
 
             <!-- Поле для діаметра малого кола -->
             <WrapPanel>
                 <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
-                <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="20"/>
+                <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
             <WrapPanel>
                 <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
-                <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="20"/>
+                <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
+            <WrapPanel>
+                <TextBlock Margin="5">Довжина центральної лінії:</TextBlock>
+                <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
+            </WrapPanel>
             
             <StackPanel Margin="30">
-            <TextBlock >Lenght</TextBlock>
-            
-            <WrapPanel>
-                <TextBlock Margin="5">AB:</TextBlock>
-                <TextBox Name="AB" Width="50" Margin="5" Text="71.55"/>
-                <TextBlock Margin="5">CD:</TextBlock>
-                <TextBox Name="CD" Width="50" Margin="5" Text="71.55"/>
-            </WrapPanel>
-            <WrapPanel>
-                <TextBlock Margin="5">EF:</TextBlock>
-                <TextBox Name="EF" Width="50" Margin="5" Text="71.55"/>
-                <TextBlock Margin="5">GH:</TextBlock>
-                <TextBox Name="GH" Width="50" Margin="5" Text="71.55"/>
-            </WrapPanel>
             
             <TextBlock>Radius</TextBlock>
             
@@ -74,12 +64,14 @@
             <!-- Кнопка для застосування змін -->
             <Button Content="Застосувати" Click="ApplySettings_Click" Margin="5"/>
             
+            <StackPanel Margin="0,20">
+                <TextBox x:Name="RotationAngleInput" Width="50" Text="0" />
+                <Button Content="Застосувати обертання" Click="ApplyRotation_Click" />
+
+            </StackPanel>
+            
             <!-- Текстові блоки для відображення результатів -->
-            <TextBlock Margin="10,5" Name="ABLineLenght"></TextBlock>
-            <TextBlock Margin="10,5" Name="CDLineLenght"></TextBlock>
-            <TextBlock Margin="10,5" Name="EFLineLenght"></TextBlock>
-            <TextBlock Margin="10,5" Name="GHLineLenght"></TextBlock>
-        </StackPanel>
+            </StackPanel>
         
     </Grid>
 </Window>

@@ -1,5 +1,5 @@
-namespace Lab1;
-/*
+/*namespace Lab1;
+
 public struct Point
 {
     public readonly double X;

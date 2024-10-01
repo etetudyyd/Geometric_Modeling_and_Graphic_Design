@@ -13,9 +13,9 @@ namespace Lab1
     {
         // Змінні для зберігання параметрів
         private double pixelsPerCm = 35; // Пікселі на сантиметр
-        private double largeCircleRadius = 70;
-        private double smallCircle1Radius = 20;
-        private double smallCircle2Radius = 20;
+        private double largeCircleRadius = 35;
+        private double smallCircle1Radius = 10;
+        private double smallCircle2Radius = 10;
         private double centerLineLength = 135;
 
         private double ab = 71.55;
@@ -28,13 +28,12 @@ namespace Lab1
         private double fgRadius = 50;
         private double haRadius = 20;
 
+        private double rotationAngle = 0; // Кут обертання у градусах
+
         // Константи для сітки та осей
         private double gridSpacing = 35; // Відстань між лініями сітки (пікселі на сантиметр)
         private const double lineThickness = 0.5;
-        private const double axisThickness = 2;
-
-        // Список для збереження створених ліній
-        private List<Line> lines = new List<Line>();
+        private const double axisThickness = 1;
 
         public MainWindow()
         {
@@ -61,11 +60,7 @@ namespace Lab1
             double.TryParse(LargeCircleDiametrInput.Text, out largeCircleRadius);
             double.TryParse(SmallCircle1DiametrInput.Text, out smallCircle1Radius);
             double.TryParse(SmallCircle2DiametrInput.Text, out smallCircle2Radius);
-
-            double.TryParse(AB.Text, out ab);
-            double.TryParse(CD.Text, out cd);
-            double.TryParse(EF.Text, out ef);
-            double.TryParse(GH.Text, out gh);
+            double.TryParse(LineLengthInput.Text, out centerLineLength);
 
             double.TryParse(Bc.Text, out bcRadius);
             double.TryParse(De.Text, out deRadius);
@@ -74,6 +69,16 @@ namespace Lab1
 
             // Оновлюємо сітку та фігури після зміни параметрів
             gridSpacing = pixelsPerCm;
+            DrawCoordinateSystem();
+            DrawFigures();
+        }
+
+        private void ApplyRotation_Click(object sender, RoutedEventArgs e)
+        {
+            // Отримуємо кут обертання з поля вводу
+            double.TryParse(RotationAngleInput.Text, out rotationAngle);
+
+            // Оновлюємо фігури після зміни кута обертання
             DrawCoordinateSystem();
             DrawFigures();
         }
@@ -112,27 +117,128 @@ namespace Lab1
         {
             // Центр великого кола
             Point circleLargeCenter = new Point(DrawingCanvas.Width / 2, DrawingCanvas.Height / 2);
-            Point circleSmall1Center = new Point((DrawingCanvas.Width + centerLineLength) / 2, DrawingCanvas.Height / 2);
-            Point circleSmall2Center = new Point((DrawingCanvas.Width - centerLineLength) / 2, DrawingCanvas.Height / 2);
+            
+            (Point startPoint, Point endPoint) arcPoints3 = GetArcEndPoints(circleLargeCenter, bcRadius, 70, 110);
+            (Point startPoint, Point endPoint) arcPoints4= GetArcEndPoints(circleLargeCenter, fgRadius, 250, 290);
+           
+            
+            arcPoints3.startPoint = RotatePoint(arcPoints3.startPoint, circleLargeCenter, rotationAngle);
+            arcPoints3.endPoint = RotatePoint(arcPoints3.endPoint, circleLargeCenter, rotationAngle);
+            arcPoints4.startPoint = RotatePoint(arcPoints4.startPoint, circleLargeCenter, rotationAngle);
+            arcPoints4.endPoint = RotatePoint(arcPoints4.endPoint, circleLargeCenter, rotationAngle);
+            
+            
+            if (bcRadius < largeCircleRadius || fgRadius < largeCircleRadius)
+            {
+                double adjustedStartAngle3 = (70 + rotationAngle) % 360;
+                double adjustedEndAngle3 = (110 + rotationAngle) % 360;
+                arcPoints3 = GetArcEndPoints(circleLargeCenter, largeCircleRadius, adjustedStartAngle3, adjustedEndAngle3);
+                
+                double adjustedStartAngle4 = (250 + rotationAngle) % 360;
+                double adjustedEndAngle4 = (290 + rotationAngle) % 360;
+                arcPoints4 = GetArcEndPoints(circleLargeCenter, largeCircleRadius, adjustedStartAngle4, adjustedEndAngle4);
+                
+                DrawArc(arcPoints3.startPoint, arcPoints3.endPoint, circleLargeCenter, largeCircleRadius, false, SweepDirection.Clockwise, Brushes.Black, axisThickness);
+                DrawArc(arcPoints4.startPoint, arcPoints4.endPoint, circleLargeCenter, largeCircleRadius, false, SweepDirection.Clockwise, Brushes.Black, axisThickness);
+            }
+            else
+            {
+                DrawArc(arcPoints3.startPoint, arcPoints3.endPoint, circleLargeCenter, bcRadius, false,
+                    SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints4.startPoint, arcPoints4.endPoint, circleLargeCenter, fgRadius, false,
+                    SweepDirection.Clockwise, Brushes.Black, 1);
+            }
 
-            // Малюємо великі і малі кола
+            if (centerLineLength/2 < largeCircleRadius + smallCircle1Radius)
+            {
+                centerLineLength = (largeCircleRadius + smallCircle1Radius)*2;
+            }
+            else if (centerLineLength/2 < largeCircleRadius + smallCircle2Radius)
+            {
+                centerLineLength = (largeCircleRadius + smallCircle2Radius)*2;
+            }
+        
+            
+
             DrawCircle(circleLargeCenter, largeCircleRadius);
+
+            Point circleSmall1Center = RotatePoint(new Point((DrawingCanvas.Width + centerLineLength) / 2, DrawingCanvas.Height / 2), circleLargeCenter, rotationAngle);
+            Point circleSmall2Center = RotatePoint(new Point((DrawingCanvas.Width - centerLineLength) / 2, DrawingCanvas.Height / 2), circleLargeCenter, rotationAngle);
+
+            
+            
+            
             DrawCircle(circleSmall1Center, smallCircle1Radius);
             DrawCircle(circleSmall2Center, smallCircle2Radius);
+            
+            (Point startPoint, Point endPoint) arcPoints1 = GetArcEndPoints(circleSmall1Center, deRadius, 310, 360);
+            (Point startPoint, Point endPoint) arcPoints11 = GetArcEndPoints(circleSmall1Center, deRadius, 0, 50);
+            (Point startPoint, Point endPoint) arcPoints2= GetArcEndPoints(circleSmall2Center, haRadius, 130, 230);
+            
+            if (deRadius < smallCircle1Radius && haRadius > smallCircle2Radius)
+            {
+                double adjustedStartAngle1 = (310 + rotationAngle) % 360;
+                double adjustedEndAngle1 = (360 + rotationAngle) % 360;
+                arcPoints1 = GetArcEndPoints(circleSmall1Center, smallCircle1Radius, adjustedStartAngle1, adjustedEndAngle1);
 
-            // Малюємо дуги та обчислюємо їх крайні координати
-            var arcPoints1 = GetArcEndPoints(circleSmall1Center, deRadius, 310, 360);
-            var arcPoints11 = GetArcEndPoints(circleSmall1Center, deRadius, 0, 50);
-            var arcPoints2 = GetArcEndPoints(circleSmall2Center, haRadius, 130, 230);
-            var arcPoints3 = GetArcEndPoints(circleLargeCenter, bcRadius, 70, 110);
-            var arcPoints4 = GetArcEndPoints(circleLargeCenter, fgRadius, 250, 290);
+                double adjustedStartAngle11 = (0 + rotationAngle) % 360;
+                double adjustedEndAngle11 = (50 + rotationAngle) % 360;
+                arcPoints11 = GetArcEndPoints(circleSmall1Center, smallCircle1Radius, adjustedStartAngle11, adjustedEndAngle11);
 
-            DrawArc(circleSmall1Center, deRadius, 310, 360);
-            DrawArc(circleSmall1Center, deRadius, 0, 50);
-            DrawArc(circleSmall2Center, haRadius, 130, 230);
-            DrawArc(circleLargeCenter, bcRadius, 70, 110);
-            DrawArc(circleLargeCenter, fgRadius, 250, 290);
+                double adjustedStartAngle2 = (130 + rotationAngle) % 360;
+                double adjustedEndAngle2 = (230 + rotationAngle) % 360;
+                arcPoints2 = GetArcEndPoints(circleSmall2Center, haRadius, adjustedStartAngle2, adjustedEndAngle2);
+                
+                DrawArc(arcPoints1.startPoint, arcPoints1.endPoint, circleSmall1Center, smallCircle1Radius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints11.startPoint, arcPoints11.endPoint, circleSmall1Center, smallCircle1Radius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints2.startPoint, arcPoints2.endPoint, circleSmall2Center, haRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+            }
+            else if (haRadius < smallCircle2Radius && deRadius > smallCircle1Radius)
+            {
+                double adjustedStartAngle1 = (310 + rotationAngle) % 360;
+                double adjustedEndAngle1 = (360 + rotationAngle) % 360;
+                arcPoints1 = GetArcEndPoints(circleSmall1Center, deRadius, adjustedStartAngle1, adjustedEndAngle1);
 
+                double adjustedStartAngle11 = (0 + rotationAngle) % 360;
+                double adjustedEndAngle11 = (50 + rotationAngle) % 360;
+                arcPoints11 = GetArcEndPoints(circleSmall1Center, deRadius, adjustedStartAngle11, adjustedEndAngle11);
+
+                double adjustedStartAngle2 = (130 + rotationAngle) % 360;
+                double adjustedEndAngle2 = (230 + rotationAngle) % 360;
+                arcPoints2 = GetArcEndPoints(circleSmall2Center, smallCircle2Radius, adjustedStartAngle2, adjustedEndAngle2);
+                
+                DrawArc(arcPoints1.startPoint, arcPoints1.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints11.startPoint, arcPoints11.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints2.startPoint, arcPoints2.endPoint, circleSmall2Center, smallCircle2Radius, false, SweepDirection.Clockwise, Brushes.Black, 1); 
+            }
+            else if (haRadius < smallCircle2Radius && deRadius < smallCircle1Radius)
+            {
+                double adjustedStartAngle1 = (310 + rotationAngle) % 360;
+                double adjustedEndAngle1 = (360 + rotationAngle) % 360;
+                arcPoints1 = GetArcEndPoints(circleSmall1Center, smallCircle1Radius, adjustedStartAngle1, adjustedEndAngle1);
+
+                double adjustedStartAngle11 = (0 + rotationAngle) % 360;
+                double adjustedEndAngle11 = (50 + rotationAngle) % 360;
+                arcPoints11 = GetArcEndPoints(circleSmall1Center, smallCircle1Radius, adjustedStartAngle11, adjustedEndAngle11);
+
+                double adjustedStartAngle2 = (130 + rotationAngle) % 360;
+                double adjustedEndAngle2 = (230 + rotationAngle) % 360;
+                arcPoints2 = GetArcEndPoints(circleSmall2Center, smallCircle2Radius, adjustedStartAngle2, adjustedEndAngle2);
+                
+                DrawArc(arcPoints1.startPoint, arcPoints1.endPoint, circleSmall1Center, smallCircle1Radius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints11.startPoint, arcPoints11.endPoint, circleSmall1Center, smallCircle1Radius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints2.startPoint, arcPoints2.endPoint, circleSmall2Center, smallCircle2Radius, false, SweepDirection.Clockwise, Brushes.Black, 1); 
+            }
+            else
+            {
+                DrawArc(arcPoints1.startPoint, arcPoints1.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints11.startPoint, arcPoints11.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+                DrawArc(arcPoints2.startPoint, arcPoints2.endPoint, circleSmall2Center, haRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
+            }
+            
+            
+            
+            
             // Оновлюємо лінії між дугами
             UpdateLineCoordinates(arcPoints11.endPoint, arcPoints3.startPoint);
             UpdateLineCoordinates(arcPoints3.endPoint, arcPoints2.startPoint);
@@ -140,31 +246,41 @@ namespace Lab1
             UpdateLineCoordinates(arcPoints4.endPoint, arcPoints1.startPoint);
         }
 
-        // Метод для оновлення координат ліній між дугами
         private void UpdateLineCoordinates(Point startPoint, Point endPoint)
         {
-            DrawLine(startPoint.X, startPoint.Y, endPoint.X, endPoint.Y, Brushes.Black, 2);
+            if (!startPoint.Equals(endPoint))
+                DrawLine(startPoint.X, startPoint.Y, endPoint.X, endPoint.Y, Brushes.Black, 2);
         }
 
-        // Метод для обчислення координат точки дуги
-        private Point GetArcPoint(Point center, double radius, double angle)
+        // Метод для малювання дуги
+        private (Point startPoint, Point endPoint) GetArcEndPoints(Point center, double radius, double startAngle, double endAngle)
         {
-            double radians = angle * Math.PI / 180;
-            double x = center.X + radius * Math.Cos(radians);
-            double y = center.Y + radius * Math.Sin(radians);
-
-            return new Point(x, y);
+            double x1 = center.X + radius * Math.Cos(startAngle * Math.PI / 180);
+            double y1 = center.Y + radius * Math.Sin(startAngle * Math.PI / 180);
+            double x2 = center.X + radius * Math.Cos(endAngle * Math.PI / 180);
+            double y2 = center.Y + radius * Math.Sin(endAngle * Math.PI / 180);
+            return (new Point(x1, y1), new Point(x2, y2));
         }
 
-        // Метод для обчислення крайніх координат дуги
-        public (Point startPoint, Point endPoint) GetArcEndPoints(Point center, double radius, double startAngle, double endAngle)
+        // Метод для обертання точки на заданий кут
+        private Point RotatePoint(Point point, Point center, double angle)
         {
-            Point startPoint = GetArcPoint(center, radius, startAngle);
-            Point endPoint = GetArcPoint(center, radius, endAngle);
-            return (startPoint, endPoint);
+            double radians = angle * Math.PI / 180; // Перетворюємо градуси в радіани
+            double cosTheta = Math.Cos(radians);
+            double sinTheta = Math.Sin(radians);
+
+            // Зміщуємо точку відносно центру
+            double dx = point.X - center.X;
+            double dy = point.Y - center.Y;
+
+            // Застосовуємо матрицю обертання
+            double xNew = cosTheta * dx - sinTheta * dy + center.X;
+            double yNew = sinTheta * dx + cosTheta * dy + center.X;
+
+            return new Point(xNew, yNew);
         }
 
-        // Метод для малювання ліній
+        // Метод для малювання лінії
         private void DrawLine(double x1, double y1, double x2, double y2, Brush color, double thickness)
         {
             Line line = new Line
@@ -179,19 +295,19 @@ namespace Lab1
             DrawingCanvas.Children.Add(line);
         }
 
-        // Метод для малювання кіл
-        private void DrawCircle(Point center, double diameter)
+        // Метод для малювання кола
+        private void DrawCircle(Point center, double radius)
         {
             Ellipse circle = new Ellipse
             {
-                Width = diameter,
-                Height = diameter,
+                Width = radius * 2,
+                Height = radius * 2,
                 Stroke = Brushes.Black,
                 StrokeThickness = 2
             };
 
-            Canvas.SetLeft(circle, center.X - diameter / 2);
-            Canvas.SetTop(circle, center.Y - diameter / 2);
+            Canvas.SetLeft(circle, center.X - radius);
+            Canvas.SetTop(circle, center.Y - radius);
             DrawingCanvas.Children.Add(circle);
         }
 
@@ -212,53 +328,55 @@ namespace Lab1
             DrawingCanvas.Children.Add(circle);
         }
 
-        // Метод для малювання дуг
-        private void DrawArc(Point center, double radius, double startAngle, double endAngle)
+        // Метод для малювання дуги
+        private void DrawArc(Point startPoint, Point endPoint, Point center, double radius, bool isLargeArc, SweepDirection sweepDirection, Brush color, double thickness)
         {
-            PathFigure figure = new PathFigure();
-            figure.StartPoint = GetArcPoint(center, radius, startAngle);
-
-            ArcSegment arc = new ArcSegment
+            // Створюємо Path для малювання дуги
+            PathFigure arcFigure = new PathFigure { StartPoint = startPoint };
+    
+            // Дуга малюється з допомогою ArcSegment
+            ArcSegment arcSegment = new ArcSegment
             {
-                Point = GetArcPoint(center, radius, endAngle),
+                Point = endPoint,
                 Size = new Size(radius, radius),
-                SweepDirection = SweepDirection.Clockwise,
-                IsLargeArc = (endAngle - startAngle) > 180
+                SweepDirection = sweepDirection,
+                IsLargeArc = isLargeArc
             };
 
-            PathSegmentCollection segments = new PathSegmentCollection();
-            segments.Add(arc);
+            // Додаємо ArcSegment в PathFigure
+            arcFigure.Segments.Add(arcSegment);
 
-            figure.Segments = segments;
+            // Створюємо PathGeometry для відображення Path
+            PathGeometry arcGeometry = new PathGeometry();
+            arcGeometry.Figures.Add(arcFigure);
 
-            PathFigureCollection figures = new PathFigureCollection();
-            figures.Add(figure);
-
-            PathGeometry geometry = new PathGeometry();
-            geometry.Figures = figures;
-
-            Path path = new Path
+            // Створюємо Path для малювання на Canvas
+            Path arcPath = new Path
             {
-                Stroke = Brushes.Black,
-                StrokeThickness = 2,
-                Data = geometry
+                Data = arcGeometry,
+                Stroke = color,
+                StrokeThickness = thickness
             };
 
-            DrawingCanvas.Children.Add(path);
+            // Додаємо Path на Canvas
+            DrawingCanvas.Children.Add(arcPath);
         }
+
+        
+        // Обробник події для відстеження координат миші
         private void DrawingCanvas_MouseMove(object sender, MouseEventArgs e)
         {
-            var position = e.GetPosition(DrawingCanvas);
+            Point mousePosition = e.GetPosition(DrawingCanvas);
             double height = DrawingCanvas.ActualHeight;
 
             // Перетворюємо координати миші для відображення відносно лівого нижнього кута
-            double xCoord = position.X;
-            double yCoord = height - position.Y;
+            double xCoord = mousePosition.X;
+            double yCoord = height - mousePosition.Y;
             
-            double xCoordCm = position.X/gridSpacing;
-            double yCoordCm = height - position.Y/gridSpacing;
+            double xCoordCm = mousePosition.X/gridSpacing;
+            double yCoordCm = (height - mousePosition.Y)/gridSpacing;
 
-            this.Title = $"X/px: {xCoord:0.00}, Y/px: {yCoord:0.00}    X/cm:{xCoordCm:0.00},Y/cm:{yCoordCm:0.00}";   // Відображаємо координати
+            this.Title = $"X/px: {xCoord:0.00}, Y/px: {yCoord:0.00}    X/cm:{xCoordCm:0.00}, Y/cm:{yCoordCm:0.00}";   // Відображаємо координати
         }
     }
 }
