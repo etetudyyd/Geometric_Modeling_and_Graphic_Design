@@ -17,12 +17,7 @@ namespace Lab1
         private double smallCircle1Radius = 10;
         private double smallCircle2Radius = 10;
         private double centerLineLength = 135;
-
-        private double ab = 71.55;
-        private double cd = 71.55;
-        private double ef = 71.55;
-        private double gh = 71.55;
-
+        
         private double bcRadius = 50;
         private double deRadius = 20;
         private double fgRadius = 50;
