@@ -2,11 +2,19 @@ namespace Lab1Test.Core.Models;
 
 public class Arc : Circle
 {
-    private Dot StartDot { get; set; }
+    public Dot StartDot { get; set; }
     
-    private Dot EndDot { get; set; }
+    public Dot EndDot { get; set; }
     
-    private double StartAngle { get; set; }
+    public double StartAngle { get; set; }
     
-    private double EndAngle { get; set; }
+    public double EndAngle { get; set; }
+    
+    
+
+    public Arc(double startAngle, double endAngle, Dot center, double radius) : base(center, radius)
+    {
+        StartAngle = startAngle;
+        EndAngle = endAngle;
+    }
 }

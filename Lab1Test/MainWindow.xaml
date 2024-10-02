@@ -11,7 +11,7 @@
         <!-- Полотно для малювання -->
         <ScrollViewer Margin="15" HorizontalAlignment="Left" Height="700" Width="700" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <Canvas Name="DrawingCanvas" Background="White"  
-                Height="2100" Width="2100" MouseMove="DrawingCanvas_MouseMove">
+                Height="1050" Width="1050" MouseMove="DrawingCanvas_MouseMove">
         </Canvas>
         </ScrollViewer>
         <!-- Панель для налаштувань -->

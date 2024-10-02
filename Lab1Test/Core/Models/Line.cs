@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace Lab1Test.Core.Models;
@@ -27,6 +28,23 @@ public class Line
         Stroke = stroke;
         StartDot = new Dot(x1, y1);
         EndDot = new Dot(x2, y2);
+    }
+    
+    public void Draw(Canvas canvas)
+    {
+        // Створюємо лінію з параметрами
+        var line = new System.Windows.Shapes.Line
+        {
+            X1 = StartDot.X, // Використовуємо координати точок
+            Y1 = StartDot.Y,
+            X2 = EndDot.X,
+            Y2 = EndDot.Y,
+            Stroke = this.Stroke,
+            StrokeThickness = this.StrokeThickness
+        };
+
+        // Додаємо лінію на полотно
+        canvas.Children.Add(line);
     }
 
     

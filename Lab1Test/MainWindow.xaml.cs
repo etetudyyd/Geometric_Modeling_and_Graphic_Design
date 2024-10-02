@@ -15,48 +15,52 @@ namespace Lab1Test;
 public partial class MainWindow : Window
 {
 
-    private static double pxPerCm = 35;
-    private double centerLineLength = 135;
-    private const double lineThickness = 0.5;
-    private const double axisThickness = 2;
+    private static double _pxPerCm = 20;
+    private static double _centerLineLength = 135;
+    private const double LineThickness = 0.5;
+    private const double AxisThickness = 2;
     
-    private double largeCircleRadius = 35;
-    private double smallCircle1Radius = 10;
-    private double smallCircle2Radius = 10;
+    private double rotationAngle = 0;
     
-    private double bcRadius = 50;
-    private double deRadius = 20;
-    private double fgRadius = 50;
-    private double haRadius = 20;
+    private static double _largeCircleRadius = 35;
+    private static double _leftCircleRadius = 10;
+    private static double _rightCircleRadius = 10;
     
-    
-    private Dot Ol = new Dot();
-    private Dot Oc = new Dot();
-    private Dot Or = new Dot();
+    private static double bcRadius = 50;
+    private static double deRadius = 20;
+    private static double fgRadius = 50;
+    private static double haRadius = 20;
     
     
-    private static Dot A = new Dot(1, 2);
-    private static Dot B = new Dot(2, 2);
-    private static Dot C = new Dot();
-    private static Dot D = new Dot();
+    
+    private static Dot Oc = new Dot(150, 150);
+    private static Dot Ol = new Dot(Oc.X - _centerLineLength/2, Oc.Y);
+    private static Dot Or = new Dot(Oc.X + _centerLineLength/2, Oc.Y);
+    
+    
+    private static Dot A = new Dot(1, 1);
+    private static Dot B = new Dot(1, 30);
+    private static Dot C = new Dot(30, 30);
+    private static Dot D = new Dot(30, 1);
     private static Dot E = new Dot();
     private static Dot F = new Dot();
     private static Dot G = new Dot();
     private static Dot H = new Dot();
     
 
-    private Circle centerCircle = new Circle();
-    private Circle leftCircle = new Circle();
-    private Circle rightCircle = new Circle();
+    private Circle centerCircle = new Circle(Oc, _largeCircleRadius);
+    private Circle leftCircle = new Circle(Ol, _leftCircleRadius);
+    private Circle rightCircle = new Circle(Or, _rightCircleRadius);
     
-    private Line ab = new Line(A, B, Brushes.Black, lineThickness);
-    private Arc bc = new Arc();
-    private Line cd = new Line(C, D, Brushes.Black, lineThickness);
-    private Arc de = new Arc();
-    private Line ef = new Line(E, F, Brushes.Black, lineThickness);
-    private Arc fg = new Arc();
-    private Line gh = new Line(G, H, Brushes.Black, lineThickness);
-    private Arc ha = new Arc();
+    private Line ab = new Line(A, B, Brushes.Black, LineThickness);
+    private Arc bc = new Arc(70, 110, Oc,bcRadius);
+    private Line cd = new Line(C, D, Brushes.Black, LineThickness);
+    private Arc de1 = new Arc(310, 360, Or, deRadius);
+    private Arc de2 = new Arc(0, 50, Or, deRadius);
+    private Line ef = new Line(E, F, Brushes.Black, LineThickness);
+    private Arc fg = new Arc(250, 290, Oc,fgRadius);
+    private Line gh = new Line(G, H, Brushes.Black, LineThickness);
+    private Arc ha = new Arc(130, 230, Ol,haRadius);
     
     
     public MainWindow()
@@ -68,11 +72,11 @@ public partial class MainWindow : Window
     private void ApplySettings_Click(object sender, RoutedEventArgs e)
     {
         // Отримуємо значення з полів вводу і перетворюємо їх у відповідні типи
-        double.TryParse(PxPerCmInput.Text, out pxPerCm);
-        double.TryParse(LargeCircleDiametrInput.Text, out largeCircleRadius);
-        double.TryParse(SmallCircle1DiametrInput.Text, out smallCircle1Radius);
-        double.TryParse(SmallCircle2DiametrInput.Text, out smallCircle2Radius);
-        double.TryParse(LineLengthInput.Text, out centerLineLength);
+        double.TryParse(PxPerCmInput.Text, out _pxPerCm);
+        double.TryParse(LargeCircleDiametrInput.Text, out _largeCircleRadius);
+        double.TryParse(SmallCircle1DiametrInput.Text, out _leftCircleRadius);
+        double.TryParse(SmallCircle2DiametrInput.Text, out _rightCircleRadius);
+        double.TryParse(LineLengthInput.Text, out _centerLineLength);
 
         double.TryParse(Bc.Text, out bcRadius);
         double.TryParse(De.Text, out deRadius);
@@ -106,8 +110,8 @@ public partial class MainWindow : Window
         double xCoord = mousePosition.X;
         double yCoord = height - mousePosition.Y;
             
-        double xCoordCm = mousePosition.X/pxPerCm;
-        double yCoordCm = (height - mousePosition.Y)/pxPerCm;
+        double xCoordCm = mousePosition.X/_pxPerCm;
+        double yCoordCm = (height - mousePosition.Y)/_pxPerCm;
 
         this.Title = $"X/px: {xCoord:0.00}, Y/px: {yCoord:0.00}    X/cm:{xCoordCm:0.00}, Y/cm:{yCoordCm:0.00}";   // Відображаємо координати
     }
@@ -143,38 +147,185 @@ public partial class MainWindow : Window
         double height = DrawingCanvas.ActualHeight;
 
         // Малюємо сітку
-        for (double x = 0; x <= width; x += pxPerCm)
+        for (double x = 0; x <= width; x += _pxPerCm)
         {
-            DrawLine(x, 0, x, height, Brushes.LightGray, lineThickness); // Вертикальні лінії
+            DrawLine(x, 0, x, height, Brushes.LightGray, LineThickness); // Вертикальні лінії
         }
 
-        for (double y = 0; y <= height; y += pxPerCm)
+        for (double y = 0; y <= height; y += _pxPerCm)
         {
-            DrawLine(0, y, width, y, Brushes.LightGray, lineThickness); // Горизонтальні лінії
+            DrawLine(0, y, width, y, Brushes.LightGray, LineThickness); // Горизонтальні лінії
         }
 
         // Малюємо осі координат
-        DrawLine(0, 0, 0, height, Brushes.Red, axisThickness); // Вертикальна вісь (Y)
-        DrawLine(0, height, width, height, Brushes.LimeGreen, axisThickness); // Горизонтальна вісь (X)
+        DrawLine(0, 0, 0, height, Brushes.Red, AxisThickness); // Вертикальна вісь (Y)
+        DrawLine(0, height, width, height, Brushes.LimeGreen, AxisThickness); // Горизонтальна вісь (X)
 
         // Додаємо точки на осях
-        DrawDot(0, 0, 8, Brushes.Black);
-        DrawDot(1, 0, 8, Brushes.LimeGreen); // Приклад точки в координатах (0, 0)
-        DrawDot(0, 1, 8, Brushes.Red);
+        //DrawDot(0, 0, 8, Brushes.Black);
+        //DrawDot(1, 0, 8, Brushes.LimeGreen); // Приклад точки в координатах (0, 0)
+        //DrawDot(0, 1, 8, Brushes.Red);
+
     }
+
+    private void DrawArc(double x, double y, double radius, double startAngle, double endAngle, Brush color, double thickness)
+    {
+        Arc arc = new Arc(startAngle, endAngle, new Dot(x, y), radius);
+
+        for (int i = (int)startAngle; i < endAngle; ++i)
+        {
+            double rad1 = degToRad(i);
+            double rad2 = degToRad(i + 1);
+
+            Point Pbeg = new Point(
+                arc.Center.X + arc.Radius * Math.Cos(rad1),
+                arc.Center.Y - arc.Radius * Math.Sin(rad1)
+            );
+
+            Point Pend = new Point(
+                arc.Center.X + arc.Radius * Math.Cos(rad2),
+                arc.Center.Y - arc.Radius * Math.Sin(rad2)
+            );
+            
+            DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
+        }
+    }
+
+    private void DrawCircle(double x, double y, double radius, Brush color, double thickness)
+    {
+        // Створюємо об'єкт Circle з центром у (x, y) та заданим радіусом
+        Circle circle = new Circle(new Dot(x, y), radius);
+
+        // Пройдемо по колу, малюючи кожен сегмент як лінію
+        for (int i = 0; i < 360; ++i)
+        {
+            double rad1 = degToRad(i);
+            double rad2 = degToRad(i + 1);
+
+            Dot Pbeg = new Dot(
+                circle.Center.X + radius * Math.Cos(rad1),
+                circle.Center.Y - radius * Math.Sin(rad1)
+            );
+
+            Dot Pend = new Dot(
+                circle.Center.X + radius * Math.Cos(rad2),
+                circle.Center.Y - radius * Math.Sin(rad2)
+            );
+
+            DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
+        }
+    }
+
+// Допоміжний метод для перетворення градусів у радіани
+    private double degToRad(double degrees)
+    {
+        return degrees * (Math.PI / 180);
+    }
+
 
     private void DrawFigures()
     {
-        DrawLine(PxToCm(A.X), GetY(PxToCm(A.Y)), PxToCm(B.X),GetY(PxToCm(B.Y)), Brushes.Blue, 1 );
+        DrawCircle(CmToPx(centerCircle.Center.X), GetY(CmToPx(centerCircle.Center.Y)), CmToPx(centerCircle.Radius), Brushes.Black, LineThickness);
+        
+        (Dot startPoint, Dot endPoint) arcPoints3 = GetArcEndPoints(Oc, bcRadius, 70, 110);
+        (Dot startPoint, Dot endPoint) arcPoints4= GetArcEndPoints(Oc, fgRadius, 250, 290);
+        
+        arcPoints3.startPoint = RotatePoint(arcPoints3.startPoint, Oc, rotationAngle);
+        arcPoints3.endPoint = RotatePoint(arcPoints3.endPoint, Oc, rotationAngle);
+        arcPoints4.startPoint = RotatePoint(arcPoints4.startPoint, Oc, rotationAngle);
+        arcPoints4.endPoint = RotatePoint(arcPoints4.endPoint, Oc, rotationAngle);
+        
+        if (bcRadius < _largeCircleRadius || fgRadius < _largeCircleRadius)
+        {
+            double adjustedStartAngle3 = (70 + rotationAngle) % 360;
+            double adjustedEndAngle3 = (110 + rotationAngle) % 360;
+            arcPoints3 = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle3, adjustedEndAngle3);
+                
+            double adjustedStartAngle4 = (250 + rotationAngle) % 360;
+            double adjustedEndAngle4 = (290 + rotationAngle) % 360;
+            arcPoints4 = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle4, adjustedEndAngle4);
+                
+            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(centerCircle.Radius), bc.StartAngle, bc.EndAngle, Brushes.Black, LineThickness );
+            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(centerCircle.Radius), fg.StartAngle, fg.EndAngle, Brushes.Black, LineThickness ); }
+        else
+        {
+            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(bc.Radius), bc.StartAngle, bc.EndAngle, Brushes.Black, LineThickness );
+            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(fg.Radius), fg.StartAngle, fg.EndAngle, Brushes.Black, LineThickness );
+        }
+
+        if (_centerLineLength/2 < _largeCircleRadius + leftCircle.Radius)
+        {
+            _centerLineLength = (_largeCircleRadius + leftCircle.Radius)*2;
+        }
+        else if (_centerLineLength/2 < _largeCircleRadius + rightCircle.Radius)
+        {
+            _centerLineLength = (_largeCircleRadius + rightCircle.Radius)*2;
+        }
+        
+        DrawCircle(CmToPx(leftCircle.Center.X), GetY(CmToPx(leftCircle.Center.Y)), CmToPx(leftCircle.Radius), Brushes.Black, LineThickness);
+        DrawCircle(CmToPx(rightCircle.Center.X), GetY(CmToPx(rightCircle.Center.Y)), CmToPx(rightCircle.Radius), Brushes.Black, LineThickness);
+        
+        (Dot startPoint, Dot endPoint) arcPoints1 = GetArcEndPoints(Ol, deRadius, 310, 360);
+        (Dot startPoint, Dot endPoint) arcPoints11 = GetArcEndPoints(Ol, deRadius, 0, 50);
+        (Dot startPoint, Dot endPoint) arcPoints2= GetArcEndPoints(Or, haRadius, 130, 230);
+
+        
+        DrawArc(CmToPx(de1.Center.X), GetY(CmToPx(de1.Center.Y)),CmToPx(de1.Radius), de1.StartAngle, de1.EndAngle, Brushes.Black, LineThickness );
+        DrawArc(CmToPx(de2.Center.X), GetY(CmToPx(de2.Center.Y)),CmToPx(de2.Radius), de2.StartAngle, de2.EndAngle, Brushes.Black, LineThickness );
+        DrawArc(CmToPx(ha.Center.X), GetY(CmToPx(ha.Center.Y)),CmToPx(ha.Radius), ha.StartAngle, ha.EndAngle, Brushes.Black, LineThickness );
+        
+        UpdateLineCoordinates(arcPoints11.endPoint, arcPoints3.startPoint);
+        UpdateLineCoordinates(arcPoints3.endPoint, arcPoints2.startPoint);
+        UpdateLineCoordinates(arcPoints2.endPoint, arcPoints4.startPoint);
+        UpdateLineCoordinates(arcPoints4.endPoint, arcPoints1.startPoint);
+        
+    }
+    
+    private void UpdateLineCoordinates(Dot startPoint, Dot endPoint)
+    {
+        if (!startPoint.Equals(endPoint))
+            DrawLine(startPoint.X, startPoint.Y, endPoint.X, endPoint.Y, Brushes.Black, 2);
+    }
+    
+    private Dot RotatePoint(Dot point, Dot center, double angle)
+    {
+        double radians = angle * Math.PI / 180; // Перетворюємо градуси в радіани
+        double cosTheta = Math.Cos(radians);
+        double sinTheta = Math.Sin(radians);
+
+        // Зміщуємо точку відносно центру
+        double dx = point.X - center.X;
+        double dy = point.Y - center.Y;
+
+        // Застосовуємо матрицю обертання
+        double xNew = cosTheta * dx - sinTheta * dy + center.X;
+        double yNew = sinTheta * dx + cosTheta * dy + center.X;
+
+        return new Dot(xNew, yNew);
+    }
+    
+    private (Dot startPoint, Dot endPoint) GetArcEndPoints(Dot center, double radius, double startAngle, double endAngle)
+    {
+        double x1 = center.X + radius * Math.Cos(startAngle * Math.PI / 180);
+        double y1 = center.Y + radius * Math.Sin(startAngle * Math.PI / 180);
+        double x2 = center.X + radius * Math.Cos(endAngle * Math.PI / 180);
+        double y2 = center.Y + radius * Math.Sin(endAngle * Math.PI / 180);
+        return (new Dot(x1, y1), new Dot(x2, y2));
+    }
+    
+
+    private double GetY(double y)
+    {
+        return DrawingCanvas.Height - y;
     }
 
-    private double GetY(double Y)
+    private static double PxToCm(double coord)
     {
-        return DrawingCanvas.Height - Y;
+        return coord / _pxPerCm;
     }
 
-    private double PxToCm(double coord)
+    private static double CmToPx(double coord)
     {
-        return coord * pxPerCm;
+        return coord * _pxPerCm;
     }
 }

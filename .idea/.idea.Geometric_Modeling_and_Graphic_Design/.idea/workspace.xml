@@ -9,24 +9,55 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Arc.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/BaseShape.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Circle.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Dot.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Line.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/projectSettingsUpdater.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" beforeDir="false" afterPath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/MainWindow.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/ref/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/ref/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/refint/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/refint/Lab1.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1_MarkupCompile.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1_MarkupCompile.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/MainWindow.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/MainWindow.g.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Lab1.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Lab1.csproj.nuget.dgspec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/Lab1.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Lab1.csproj.nuget.g.props" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/project.assets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/project.nuget.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/project.packagespec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/rider.project.model.nuget.info" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/rider.project.restore.info" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Arc.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Arc.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Circle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Circle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Line.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/Core/Models/Line.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/App.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/App.g.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.g.resources" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.g.resources" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.genruntimeconfig.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test_MarkupCompile.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test_MarkupCompile.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.baml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.baml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.g.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Lab1Test.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Lab1Test.csproj.nuget.dgspec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Lab1Test.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Lab1Test.csproj.nuget.g.props" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/project.assets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/project.nuget.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/project.packagespec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/project.packagespec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/rider.project.model.nuget.info" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/rider.project.model.nuget.info" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/rider.project.restore.info" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/rider.project.restore.info" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,13 +110,6 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
-  },
-  "keyToStringList": {
-    "rider.external.source.directories": [
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache",
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache",
-      "C:\\Users\\dimar\\AppData\\Local\\Symbols\\src"
-    ]
   }
 }]]></component>
   <component name="RunManager" selected=".NET Project.Lab1Test">
@@ -145,6 +169,7 @@
       <workItem from="1727461277030" duration="5320000" />
       <workItem from="1727690374229" duration="1790000" />
       <workItem from="1727791735207" duration="13172000" />
+      <workItem from="1727881913304" duration="13036000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -171,6 +196,7 @@
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="TODO: Struct lines by lenght and coords" />
     <MESSAGE value="Finished Rotation and Sizing updating" />
@@ -180,30 +206,43 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab1/MainWindow.xaml.cs</url>
-          <line>126</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>194</line>
+          <properties documentPath="C:\Users\xakod\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawCircle'">
             <startOffsets>
-              <option value="5223" />
+              <option value="6803" />
             </startOffsets>
             <endOffsets>
-              <option value="5224" />
+              <option value="6804" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="6" />
+          <option name="timeStamp" value="9" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab1/MainWindow.xaml.cs</url>
-          <line>111</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>226</line>
+          <properties documentPath="C:\Users\xakod\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
             <startOffsets>
-              <option value="4286" />
+              <option value="7740" />
             </startOffsets>
             <endOffsets>
-              <option value="4287" />
+              <option value="7741" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="7" />
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>327</line>
+          <properties documentPath="C:\Users\xakod\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'CmToPx'">
+            <startOffsets>
+              <option value="12925" />
+            </startOffsets>
+            <endOffsets>
+              <option value="12926" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="11" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
