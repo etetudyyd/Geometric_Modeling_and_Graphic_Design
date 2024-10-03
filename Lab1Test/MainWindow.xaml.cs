@@ -15,7 +15,7 @@ namespace Lab1Test;
 public partial class MainWindow : Window
 {
 
-    private static double _pxPerCm = 20;
+    private static double _pxPerCm = 3;
     private static double _centerLineLength = 135;
     private const double LineThickness = 0.5;
     private const double AxisThickness = 2;
@@ -30,38 +30,6 @@ public partial class MainWindow : Window
     private static double deRadius = 20;
     private static double fgRadius = 50;
     private static double haRadius = 20;
-    
-    
-    
-    private static Dot Oc = new Dot(150, 150);
-    private static Dot Ol = new Dot(Oc.X - _centerLineLength/2, Oc.Y);
-    private static Dot Or = new Dot(Oc.X + _centerLineLength/2, Oc.Y);
-    
-    
-    private static Dot A = new Dot(1, 1);
-    private static Dot B = new Dot(1, 30);
-    private static Dot C = new Dot(30, 30);
-    private static Dot D = new Dot(30, 1);
-    private static Dot E = new Dot();
-    private static Dot F = new Dot();
-    private static Dot G = new Dot();
-    private static Dot H = new Dot();
-    
-
-    private Circle centerCircle = new Circle(Oc, _largeCircleRadius);
-    private Circle leftCircle = new Circle(Ol, _leftCircleRadius);
-    private Circle rightCircle = new Circle(Or, _rightCircleRadius);
-    
-    private Line ab = new Line(A, B, Brushes.Black, LineThickness);
-    private Arc bc = new Arc(70, 110, Oc,bcRadius);
-    private Line cd = new Line(C, D, Brushes.Black, LineThickness);
-    private Arc de1 = new Arc(310, 360, Or, deRadius);
-    private Arc de2 = new Arc(0, 50, Or, deRadius);
-    private Line ef = new Line(E, F, Brushes.Black, LineThickness);
-    private Arc fg = new Arc(250, 290, Oc,fgRadius);
-    private Line gh = new Line(G, H, Brushes.Black, LineThickness);
-    private Arc ha = new Arc(130, 230, Ol,haRadius);
-    
     
     public MainWindow()
     {
@@ -94,12 +62,6 @@ public partial class MainWindow : Window
         DrawFigures(); // Малюємо фігури
     }
     
-
-    private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
-    {
-        DrawCoordinateSystem(); // Перемальовуємо сітку при зміні розміру
-        DrawFigures(); // Перемальовуємо фігури при зміні розміру
-    }
     
     private void DrawingCanvas_MouseMove(object sender, MouseEventArgs e)
     {
@@ -225,34 +187,14 @@ public partial class MainWindow : Window
 
     private void DrawFigures()
     {
-        DrawCircle(CmToPx(centerCircle.Center.X), GetY(CmToPx(centerCircle.Center.Y)), CmToPx(centerCircle.Radius), Brushes.Black, LineThickness);
+        Dot Oc = new Dot(150, 150);
+        Dot Ol = new Dot(Oc.X - _centerLineLength/2, Oc.Y);
+        Dot Or = new Dot(Oc.X + _centerLineLength/2, Oc.Y);
         
-        (Dot startPoint, Dot endPoint) arcPoints3 = GetArcEndPoints(Oc, bcRadius, 70, 110);
-        (Dot startPoint, Dot endPoint) arcPoints4= GetArcEndPoints(Oc, fgRadius, 250, 290);
-        
-        arcPoints3.startPoint = RotatePoint(arcPoints3.startPoint, Oc, rotationAngle);
-        arcPoints3.endPoint = RotatePoint(arcPoints3.endPoint, Oc, rotationAngle);
-        arcPoints4.startPoint = RotatePoint(arcPoints4.startPoint, Oc, rotationAngle);
-        arcPoints4.endPoint = RotatePoint(arcPoints4.endPoint, Oc, rotationAngle);
-        
-        if (bcRadius < _largeCircleRadius || fgRadius < _largeCircleRadius)
-        {
-            double adjustedStartAngle3 = (70 + rotationAngle) % 360;
-            double adjustedEndAngle3 = (110 + rotationAngle) % 360;
-            arcPoints3 = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle3, adjustedEndAngle3);
-                
-            double adjustedStartAngle4 = (250 + rotationAngle) % 360;
-            double adjustedEndAngle4 = (290 + rotationAngle) % 360;
-            arcPoints4 = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle4, adjustedEndAngle4);
-                
-            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(centerCircle.Radius), bc.StartAngle, bc.EndAngle, Brushes.Black, LineThickness );
-            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(centerCircle.Radius), fg.StartAngle, fg.EndAngle, Brushes.Black, LineThickness ); }
-        else
-        {
-            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(bc.Radius), bc.StartAngle, bc.EndAngle, Brushes.Black, LineThickness );
-            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(fg.Radius), fg.StartAngle, fg.EndAngle, Brushes.Black, LineThickness );
-        }
-
+        Circle centerCircle = new Circle(Oc, _largeCircleRadius);
+        Circle leftCircle = new Circle(Ol, _leftCircleRadius);
+        Circle rightCircle = new Circle(Or, _rightCircleRadius);
+   
         if (_centerLineLength/2 < _largeCircleRadius + leftCircle.Radius)
         {
             _centerLineLength = (_largeCircleRadius + leftCircle.Radius)*2;
@@ -262,29 +204,93 @@ public partial class MainWindow : Window
             _centerLineLength = (_largeCircleRadius + rightCircle.Radius)*2;
         }
         
+        Ol = RotatePoint(new Dot(Oc.X - _centerLineLength/2, Oc.Y), Oc, rotationAngle);
+        Or = RotatePoint(new Dot(Oc.X + _centerLineLength/2, Oc.Y), Oc, rotationAngle);
+        
+        
+        leftCircle = new Circle(Ol, _leftCircleRadius);
+        rightCircle = new Circle(Or, _rightCircleRadius);
+        
+        Arc bc = new Arc(70, 110, Oc, bcRadius);
+        Arc de1 = new Arc(310, 360, Or, deRadius);
+        Arc de2 = new Arc(0, 50, Or, deRadius);
+        Arc fg = new Arc(250, 290, Oc,fgRadius);
+        Arc ha = new Arc(130, 230, Ol,haRadius);
+        
+        
+        
+        DrawCircle(CmToPx(centerCircle.Center.X), GetY(CmToPx(centerCircle.Center.Y)), CmToPx(centerCircle.Radius), Brushes.Black, LineThickness);
+        
+        var bcDots = GetArcEndPoints(bc.Center, fg.Radius, bc.StartAngle, bc.EndAngle);
+        Dot G = bcDots.startPoint;
+        Dot F = bcDots.endPoint;
+        
+        var fgDots= GetArcEndPoints(fg.Center, bc.Radius, fg.StartAngle, fg.EndAngle);
+        Dot C = fgDots.startPoint;
+        Dot B = fgDots.endPoint;
+        
+        bcDots.startPoint = RotatePoint( G, bc.Center, rotationAngle);
+        bcDots.endPoint = RotatePoint(F,  bc.Center, rotationAngle);
+        fgDots.startPoint = RotatePoint(C, fg.Center, rotationAngle);
+        fgDots.endPoint = RotatePoint(B, fg.Center, rotationAngle);
+        
+        if (bc.Radius < _largeCircleRadius || fg.Radius < _largeCircleRadius)
+        {
+            double adjustedStartAngle3 = (70 + rotationAngle) % 360;
+            double adjustedEndAngle3 = (110 + rotationAngle) % 360;
+            bcDots = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle3, adjustedEndAngle3);
+            G = bcDots.startPoint;
+            F = bcDots.endPoint;
+            double adjustedStartAngle4 = (250 + rotationAngle) % 360;
+            double adjustedEndAngle4 = (290 + rotationAngle) % 360;
+            fgDots = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle4, adjustedEndAngle4);
+            C = fgDots.startPoint;
+            B = fgDots.endPoint;  
+            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(centerCircle.Radius), adjustedStartAngle3, adjustedEndAngle3, Brushes.Black, LineThickness );
+            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(centerCircle.Radius), adjustedStartAngle4, adjustedEndAngle4, Brushes.Black, LineThickness ); }
+        else
+        {
+        
+            DrawArc(CmToPx(bc.Center.X), GetY(CmToPx(bc.Center.Y)),CmToPx(bc.Radius), bc.StartAngle, bc.EndAngle, Brushes.Black, LineThickness );
+            DrawArc(CmToPx(fg.Center.X), GetY(CmToPx(fg.Center.Y)),CmToPx(fg.Radius), fg.StartAngle, fg.EndAngle, Brushes.Black, LineThickness );
+        }
+        
+        
+       
+
+        
         DrawCircle(CmToPx(leftCircle.Center.X), GetY(CmToPx(leftCircle.Center.Y)), CmToPx(leftCircle.Radius), Brushes.Black, LineThickness);
         DrawCircle(CmToPx(rightCircle.Center.X), GetY(CmToPx(rightCircle.Center.Y)), CmToPx(rightCircle.Radius), Brushes.Black, LineThickness);
-        
-        (Dot startPoint, Dot endPoint) arcPoints1 = GetArcEndPoints(Ol, deRadius, 310, 360);
-        (Dot startPoint, Dot endPoint) arcPoints11 = GetArcEndPoints(Ol, deRadius, 0, 50);
-        (Dot startPoint, Dot endPoint) arcPoints2= GetArcEndPoints(Or, haRadius, 130, 230);
-
         
         DrawArc(CmToPx(de1.Center.X), GetY(CmToPx(de1.Center.Y)),CmToPx(de1.Radius), de1.StartAngle, de1.EndAngle, Brushes.Black, LineThickness );
         DrawArc(CmToPx(de2.Center.X), GetY(CmToPx(de2.Center.Y)),CmToPx(de2.Radius), de2.StartAngle, de2.EndAngle, Brushes.Black, LineThickness );
         DrawArc(CmToPx(ha.Center.X), GetY(CmToPx(ha.Center.Y)),CmToPx(ha.Radius), ha.StartAngle, ha.EndAngle, Brushes.Black, LineThickness );
         
-        UpdateLineCoordinates(arcPoints11.endPoint, arcPoints3.startPoint);
-        UpdateLineCoordinates(arcPoints3.endPoint, arcPoints2.startPoint);
-        UpdateLineCoordinates(arcPoints2.endPoint, arcPoints4.startPoint);
-        UpdateLineCoordinates(arcPoints4.endPoint, arcPoints1.startPoint);
+        var deDots1 = GetArcEndPoints(de1.Center, de1.Radius, de1.StartAngle, de1.EndAngle);
+        var deDots11 = GetArcEndPoints(de2.Center, de2.Radius, de2.StartAngle, de2.EndAngle);
+        var haDots2= GetArcEndPoints(ha.Center, ha.Radius, ha.StartAngle, ha.EndAngle);
         
+        Dot D = haDots2.endPoint;
+        Dot A = deDots1.startPoint;
+        Dot H = deDots11.endPoint;
+        Dot E = haDots2.startPoint;
+        
+        Line ab = new Line(A, B, Brushes.Black, LineThickness);
+        Line cd = new Line(C, D, Brushes.Black, LineThickness);
+        Line ef = new Line(E, F, Brushes.Black, LineThickness);
+        Line gh = new Line(G, H, Brushes.Black, LineThickness);
+        
+        UpdateLineCoordinates(gh.StartDot, gh.EndDot);
+        UpdateLineCoordinates(ef.StartDot, ef.EndDot);
+        UpdateLineCoordinates(ab.StartDot, ab.EndDot);
+        UpdateLineCoordinates(cd.StartDot, cd.EndDot);
+     
     }
     
     private void UpdateLineCoordinates(Dot startPoint, Dot endPoint)
     {
         if (!startPoint.Equals(endPoint))
-            DrawLine(startPoint.X, startPoint.Y, endPoint.X, endPoint.Y, Brushes.Black, 2);
+            DrawLine(startPoint.X, startPoint.Y, endPoint.X, endPoint.Y, Brushes.Black, LineThickness);
     }
     
     private Dot RotatePoint(Dot point, Dot center, double angle)
@@ -306,11 +312,21 @@ public partial class MainWindow : Window
     
     private (Dot startPoint, Dot endPoint) GetArcEndPoints(Dot center, double radius, double startAngle, double endAngle)
     {
-        double x1 = center.X + radius * Math.Cos(startAngle * Math.PI / 180);
-        double y1 = center.Y + radius * Math.Sin(startAngle * Math.PI / 180);
-        double x2 = center.X + radius * Math.Cos(endAngle * Math.PI / 180);
-        double y2 = center.Y + radius * Math.Sin(endAngle * Math.PI / 180);
+        double x1 = CmToPx(center.X) + CmToPx(radius) * Math.Cos(startAngle * Math.PI / 180);
+        double y1 = GetY(CmToPx(center.Y)) + CmToPx(radius) * Math.Sin(startAngle * Math.PI / 180);
+        double x2 = CmToPx(center.X) + CmToPx(radius) * Math.Cos(endAngle * Math.PI / 180);
+        double y2 = GetY(CmToPx(center.Y)) + CmToPx(radius) * Math.Sin(endAngle * Math.PI / 180);
         return (new Dot(x1, y1), new Dot(x2, y2));
+    }
+    
+    private void ApplyRotation_Click(object sender, RoutedEventArgs e)
+    {
+        // Отримуємо кут обертання з поля вводу
+        double.TryParse(RotationAngleInput.Text, out rotationAngle);
+
+        // Оновлюємо фігури після зміни кута обертання
+        DrawCoordinateSystem();
+        DrawFigures();
     }
     
 

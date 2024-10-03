@@ -3,8 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Coordinate System" Height="760" Width="1200"
         WindowStartupLocation="CenterScreen"
-        Loaded="Window_Loaded"
-        SizeChanged="MainWindow_SizeChanged">
+        Loaded="Window_Loaded">
 
     <Grid Background="Bisque">
         
@@ -20,7 +19,7 @@
             <!-- Поле для пікселів на сантиметр -->
             <WrapPanel>
                 <TextBlock Margin="5">Пікселі на см (px/cm):</TextBlock>
-                <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="35"/>
+                <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="3"/>
             </WrapPanel>
 
             <!-- Поле для діаметра великого кола -->
@@ -67,7 +66,7 @@
             
             <StackPanel Margin="0,20">
                 <TextBox x:Name="RotationAngleInput" Width="50" Text="0" />
-            <!--    <Button Content="Застосувати обертання" Click="ApplyRotation_Click" /> -->
+            <Button Content="Застосувати обертання" Click="ApplyRotation_Click" />
 
             </StackPanel>
             
