@@ -226,6 +226,19 @@ namespace Lab1
             }
             else
             {
+                double adjustedStartAngle1 = (310 + rotationAngle) % 360;
+                double adjustedEndAngle1 = (360 + rotationAngle) % 360;
+                arcPoints1 = GetArcEndPoints(circleSmall1Center, deRadius, adjustedStartAngle1, adjustedEndAngle1);
+
+                double adjustedStartAngle11 = (0 + rotationAngle) % 360;
+                double adjustedEndAngle11 = (50 + rotationAngle) % 360;
+                arcPoints11 = GetArcEndPoints(circleSmall1Center, deRadius, adjustedStartAngle11, adjustedEndAngle11);
+
+                double adjustedStartAngle2 = (130 + rotationAngle) % 360;
+                double adjustedEndAngle2 = (230 + rotationAngle) % 360;
+                arcPoints2 = GetArcEndPoints(circleSmall2Center, haRadius, adjustedStartAngle2, adjustedEndAngle2);
+
+                
                 DrawArc(arcPoints1.startPoint, arcPoints1.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
                 DrawArc(arcPoints11.startPoint, arcPoints11.endPoint, circleSmall1Center, deRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
                 DrawArc(arcPoints2.startPoint, arcPoints2.endPoint, circleSmall2Center, haRadius, false, SweepDirection.Clockwise, Brushes.Black, 1);
