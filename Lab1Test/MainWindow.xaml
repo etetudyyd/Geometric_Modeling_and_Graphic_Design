@@ -8,9 +8,9 @@
     <Grid Background="Bisque">
         
         <!-- Полотно для малювання -->
-        <ScrollViewer Margin="15" HorizontalAlignment="Left" Height="700" Width="700" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Margin="15" HorizontalAlignment="Left" MinHeight="700" Width="910" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <Canvas Name="DrawingCanvas" Background="White"  
-                Height="1050" Width="1050" MouseMove="DrawingCanvas_MouseMove">
+                Height="1400" Width="1400" MouseMove="DrawingCanvas_MouseMove">
         </Canvas>
         </ScrollViewer>
         <!-- Панель для налаштувань -->
@@ -44,7 +44,7 @@
                 <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
             </WrapPanel>
             
-            <StackPanel Margin="30">
+            <StackPanel Margin="20">
             
             <TextBlock>Radius</TextBlock>
             
@@ -62,15 +62,24 @@
             </WrapPanel>
             </StackPanel>
             <!-- Кнопка для застосування змін -->
-            <Button Content="Застосувати" Click="ApplySettings_Click" Margin="5"/>
+            <Button Content="Apply" Width="100" Click="ApplySettings_Click"/>
             
-            <StackPanel Margin="0,20">
-                <TextBox x:Name="RotationAngleInput" Width="50" Text="0" />
-            <Button Content="Застосувати обертання" Click="ApplyRotation_Click" />
-
+            <StackPanel Margin="20,20">
+                <TextBlock Margin="5">Rotation:</TextBlock>
+                <WrapPanel>
+                    <TextBlock Margin="5">X</TextBlock>
+                    <TextBox x:Name="RotationXInput" Width="50" Text="150" Margin="5" />    
+                    <TextBlock Margin="5">Angle</TextBlock>
+                    <TextBox x:Name="RotationAngleInput" Width="50" Text="0" Margin="5"/>   
+                </WrapPanel>
+                <WrapPanel>
+                    <TextBlock Margin="5">Y</TextBlock>
+                    <TextBox x:Name="RotationYInput" Width="50" Text="250" Margin="5" /> 
+                    
+                <Button Margin="5" Content="Rotate" Width="90" Click="ApplyRotation_Click" />
+                </WrapPanel>
+           
             </StackPanel>
-            
-            <!-- Текстові блоки для відображення результатів -->
             </StackPanel>
         
     </Grid>

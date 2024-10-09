@@ -6,6 +6,7 @@ using System.Windows.Shapes;
 using Line = System.Windows.Shapes.Line;
 using Point = System.Windows.Point;
 using System.Collections.Generic;
+using System.Windows.Media.Animation;
 
 namespace Lab1
 {
@@ -110,6 +111,45 @@ namespace Lab1
         // Метод для малювання фігур (кола, дуги, лінії)
         private void DrawFigures()
         {
+            // Створюємо об'єкт фігури, наприклад, еліпс або прямокутник
+            Ellipse myShape = new Ellipse
+            {
+                Width = 100,
+                Height = 100,
+                Fill = Brushes.Blue
+            };
+
+// Встановлюємо початкові координати (наприклад, Canvas.SetLeft/SetTop для Canvas-панелі)
+            Canvas.SetLeft(myShape, 100);
+            Canvas.SetTop(myShape, 100);
+
+// Вказуємо кут обертання і координати точки, навколо якої виконується обертання
+            double angleInDegrees = 45; // Кут обертання
+            double px = 150;            // Координата точки X
+            double py = 150;            // Координата точки Y
+
+// Створюємо об'єкт RotateTransform
+            RotateTransform rotate = new RotateTransform(angleInDegrees, px, py);
+
+// Застосовуємо обертання до фігури
+            myShape.RenderTransform = rotate;
+
+            // Створюємо анімацію для кута обертання
+            DoubleAnimation rotationAnimation = new DoubleAnimation
+            {
+                From = 0,
+                To = 360,
+                Duration = new Duration(TimeSpan.FromSeconds(5)),
+                RepeatBehavior = RepeatBehavior.Forever // Повторювати анімацію нескінченно
+            };
+
+// Анімуємо кут обертання фігури
+            rotate.BeginAnimation(RotateTransform.AngleProperty, rotationAnimation);
+
+// Додаємо фігуру на канву або будь-яку іншу панель
+            DrawingCanvas.Children.Add(myShape);
+
+             /*
             // Центр великого кола
             Point circleLargeCenter = new Point(DrawingCanvas.Width / 2, DrawingCanvas.Height / 2);
             
@@ -252,6 +292,7 @@ namespace Lab1
             UpdateLineCoordinates(arcPoints3.endPoint, arcPoints2.startPoint);
             UpdateLineCoordinates(arcPoints2.endPoint, arcPoints4.startPoint);
             UpdateLineCoordinates(arcPoints4.endPoint, arcPoints1.startPoint);
+            */
         }
 
         private void UpdateLineCoordinates(Point startPoint, Point endPoint)
