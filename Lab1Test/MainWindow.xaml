@@ -24,27 +24,27 @@
 
             <!-- Поле для діаметра великого кола -->
             <WrapPanel>
-                <TextBlock Margin="5">Діаметр великого кола:</TextBlock>
+                <TextBlock Margin="5">Радіус центрального кола:</TextBlock>
                 <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="35"/>
             </WrapPanel>
 
             <!-- Поле для діаметра малого кола -->
             <WrapPanel>
-                <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
+                <TextBlock Margin="5">Радіус лівого кола:</TextBlock>
                 <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
             <WrapPanel>
-                <TextBlock Margin="5">Діаметр малого кола:</TextBlock>
+                <TextBlock Margin="5">Радіус правого кола:</TextBlock>
                 <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
             <WrapPanel>
-                <TextBlock Margin="5">Довжина центральної лінії:</TextBlock>
+                <TextBlock Margin="5">Довжина лінії між колами:</TextBlock>
                 <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
             </WrapPanel>
             
-            <StackPanel Margin="20">
+            <StackPanel Margin="20, 10">
             
             <TextBlock>Radius</TextBlock>
             
@@ -64,7 +64,7 @@
             <!-- Кнопка для застосування змін -->
             <Button Content="Apply" Width="100" Click="ApplySettings_Click"/>
             
-            <StackPanel Margin="20,20">
+            <StackPanel Margin="20,10">
                 <TextBlock Margin="5">Rotation:</TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">X</TextBlock>
@@ -78,9 +78,22 @@
                     
                 <Button Margin="5" Content="Rotate" Width="90" Click="ApplyRotation_Click" />
                 </WrapPanel>
+            </StackPanel>
+            
+            <StackPanel Margin="20,10">
+                <TextBlock Margin="5">Location:</TextBlock>
+                <WrapPanel>
+                    <TextBlock Margin="5">X</TextBlock>
+                    <TextBox x:Name="LocationXInput" Width="50" Text="150" Margin="5" />    
+                    <TextBlock Margin="5">Y</TextBlock>
+                    <TextBox x:Name="LocationYInput" Width="50" Text="250" Margin="5" /> 
+                </WrapPanel>
+                <WrapPanel HorizontalAlignment="Center">
+                    <Button   Margin="5" Content="Locate" Width="90" Click="ApplyLocation_Click" />
+                </WrapPanel>
            
             </StackPanel>
+            
             </StackPanel>
-        
     </Grid>
 </Window>

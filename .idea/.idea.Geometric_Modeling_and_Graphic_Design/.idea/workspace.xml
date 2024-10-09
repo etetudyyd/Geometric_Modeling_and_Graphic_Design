@@ -8,20 +8,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
+    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="Rotating accepted">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/MainWindow.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/bin/Debug/net8.0-windows/Lab1.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/ref/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/ref/Lab1.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/refint/Lab1.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/refint/Lab1.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
@@ -81,7 +69,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     ".NET Project.Lab1.executor": "Run",
-    ".NET Project.Lab1Test.executor": "Debug",
+    ".NET Project.Lab1Test.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
     "node.js.detected.package.eslint": "true",
@@ -158,7 +146,7 @@
       <workItem from="1727791735207" duration="13172000" />
       <workItem from="1728305989818" duration="3478000" />
       <workItem from="1728312316857" duration="10022000" />
-      <workItem from="1728411364421" duration="4449000" />
+      <workItem from="1728411364421" duration="6234000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -184,7 +172,15 @@
       <option name="project" value="LOCAL" />
       <updated>1728313998045</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Rotating accepted">
+      <option name="closed" value="true" />
+      <created>1728482244766</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1728482244766</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -197,7 +193,8 @@
     <MESSAGE value="TODO: Struct lines by lenght and coords" />
     <MESSAGE value="Finished Rotation and Sizing updating" />
     <MESSAGE value="Rotating confirmed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Rotating confirmed" />
+    <MESSAGE value="Rotating accepted" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rotating accepted" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -230,55 +227,29 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>192</line>
+          <line>195</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
             <startOffsets>
-              <option value="6311" />
+              <option value="6388" />
             </startOffsets>
             <endOffsets>
-              <option value="6312" />
+              <option value="6389" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>405</line>
+          <line>410</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'RotatePoint'">
             <startOffsets>
-              <option value="16443" />
+              <option value="16542" />
             </startOffsets>
             <endOffsets>
-              <option value="16444" />
+              <option value="16543" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="9" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>216</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
-            <startOffsets>
-              <option value="7348" />
-            </startOffsets>
-            <endOffsets>
-              <option value="7426" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>217</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
-            <startOffsets>
-              <option value="7435" />
-            </startOffsets>
-            <endOffsets>
-              <option value="7513" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="11" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

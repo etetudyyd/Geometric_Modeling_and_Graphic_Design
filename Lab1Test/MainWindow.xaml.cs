@@ -25,6 +25,9 @@ public partial class MainWindow : Window
     private double rotationX = 150;
     private double rotationY = 150;
     
+    private double locationX = 150;
+    private double locationY = 150;
+    
     private static double _largeCircleRadius = 35;
     private static double _leftCircleRadius = 10;
     private static double _rightCircleRadius = 10;
@@ -193,7 +196,7 @@ public partial class MainWindow : Window
     {
         Dot p = new Dot(rotationX, rotationY);
         
-        Dot Oc = new Dot(150, 150);
+        Dot Oc = new Dot(locationX, locationY);
         Dot Ol = new Dot(Oc.X - _centerLineLength/2, Oc.Y);
         Dot Or = new Dot(Oc.X + _centerLineLength/2, Oc.Y);
         
@@ -216,7 +219,7 @@ public partial class MainWindow : Window
         
         Ol = RotatePoint(new Dot(Oc.X - _centerLineLength/2, Oc.Y), p, rotationAngle);
         Or = RotatePoint(new Dot(Oc.X + _centerLineLength/2, Oc.Y), p, rotationAngle);
-        Oc = RotatePoint(new Dot(150, 150), p, rotationAngle);
+        Oc = RotatePoint(new Dot(locationX, locationY), p, rotationAngle);
         
         
         leftCircle = new Circle(Ol, _leftCircleRadius);
@@ -448,6 +451,16 @@ public partial class MainWindow : Window
         double.TryParse(RotationAngleInput.Text, out rotationAngle);
         double.TryParse(RotationXInput.Text, out rotationX);
         double.TryParse(RotationYInput.Text, out rotationY);
+        // Оновлюємо фігури після зміни кута обертання
+        DrawCoordinateSystem();
+        DrawFigures();
+    }
+    
+    private void ApplyLocation_Click(object sender, RoutedEventArgs e)
+    {
+        // Отримуємо кут обертання з поля вводу
+        double.TryParse(LocationXInput.Text, out locationX);
+        double.TryParse(LocationYInput.Text, out locationY);
         // Оновлюємо фігури після зміни кута обертання
         DrawCoordinateSystem();
         DrawFigures();
