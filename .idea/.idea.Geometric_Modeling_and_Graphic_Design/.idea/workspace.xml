@@ -56,6 +56,7 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.CoreLib/src/System/Runtime/ExceptionServices/ExceptionDispatchInfo.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.Uri/src/System/Uri.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7c1ab578e66a1b766b609c418417d9320b7743bbc9065d1639c5b570c87d3/DependencyObject.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" root0="SKIP_HIGHLIGHTING" />
@@ -71,28 +72,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Project.Lab1.executor&quot;: &quot;Run&quot;,
-    &quot;.NET Project.Lab1Test.executor&quot;: &quot;Run&quot;,
-    &quot;.NET Project.Test.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Project.Lab1.executor": "Run",
+    ".NET Project.Lab1Test.executor": "Run",
+    ".NET Project.Test.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;rider.external.source.directories&quot;: [
-      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache&quot;,
-      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache&quot;,
-      &quot;C:\\Users\\dimar\\AppData\\Local\\Symbols\\src&quot;
+  "keyToStringList": {
+    "rider.external.source.directories": [
+      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache",
+      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache",
+      "C:\\Users\\dimar\\AppData\\Local\\Symbols\\src"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected=".NET Project.Lab1Test">
     <configuration name="Lab1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -155,7 +156,10 @@
       <workItem from="1728411364421" duration="13292000" />
       <workItem from="1728565354471" duration="2847000" />
       <workItem from="1728650832250" duration="10640000" />
-      <workItem from="1728664169379" duration="12713000" />
+      <workItem from="1728664169379" duration="12917000" />
+      <workItem from="1728812428711" duration="6910000" />
+      <workItem from="1728935643585" duration="3166000" />
+      <workItem from="1729000518139" duration="10204000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -197,7 +201,15 @@
       <option name="project" value="LOCAL" />
       <updated>1728484299600</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Net Affines transformaetion accepted. TODO Dot of figure turn into martix and use affine matrix to dislocate it">
+      <option name="closed" value="true" />
+      <created>1728678041010</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1728678041010</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -212,7 +224,8 @@
     <MESSAGE value="Rotating confirmed" />
     <MESSAGE value="Rotating accepted" />
     <MESSAGE value="Alocation accepted" />
-    <option name="LAST_COMMIT_MESSAGE" value="Alocation accepted" />
+    <MESSAGE value="Net Affines transformaetion accepted. TODO Dot of figure turn into martix and use affine matrix to dislocate it" />
+    <option name="LAST_COMMIT_MESSAGE" value="Net Affines transformaetion accepted. TODO Dot of figure turn into martix and use affine matrix to dislocate it" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -245,29 +258,42 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>306</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
-            <startOffsets>
-              <option value="9878" />
-            </startOffsets>
-            <endOffsets>
-              <option value="9879" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="8" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>518</line>
+          <line>575</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'RotatePoint'">
             <startOffsets>
-              <option value="20026" />
+              <option value="23073" />
             </startOffsets>
             <endOffsets>
-              <option value="20027" />
+              <option value="23074" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>302</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'AffineTransformation'">
+            <startOffsets>
+              <option value="9987" />
+            </startOffsets>
+            <endOffsets>
+              <option value="9988" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>240</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawCircle'">
+            <startOffsets>
+              <option value="7950" />
+            </startOffsets>
+            <endOffsets>
+              <option value="7951" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="11" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -19,7 +19,10 @@
             <!-- Поле для пікселів на сантиметр -->
             <WrapPanel>
                 <TextBlock Margin="5">Пікселі на см (px/cm):</TextBlock>
-                <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="3"/>
+                <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="35"/>
+            </WrapPanel>
+            <WrapPanel HorizontalAlignment="Center">
+                <Button   Margin="5" Content="Apply" Width="90" Click="ApplySettingsPxPerCm_Click" />
             </WrapPanel>
 
             <!-- Поле для діаметра великого кола -->
@@ -95,20 +98,21 @@
                 </WrapPanel>
             </StackPanel>
             
+          
             <StackPanel Margin="20,10">
                 <TextBlock Margin="5">AffineTransformation:</TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">xX</TextBlock>
-                    <TextBox x:Name="xXInput" Width="50" Text="10" Margin="5" />    
+                    <TextBox x:Name="xXInput" Width="50" Text="2" Margin="5" />    
                     <TextBlock Margin="5">yX</TextBlock>
-                    <TextBox x:Name="yXInput" Width="50" Text="0" Margin="5" /> 
+                    <TextBox x:Name="yXInput" Width="50" Text="2" Margin="5" /> 
                     <TextBlock Background="Azure" Width="50" Margin="10, 5, 5, 5">0</TextBlock>
                 </WrapPanel>
                 <WrapPanel>
                     <TextBlock Margin="5">xY</TextBlock>
                     <TextBox x:Name="xYInput" Width="50" Text="0" Margin="5" />    
                     <TextBlock Margin="5">yY</TextBlock>
-                    <TextBox x:Name="yYInput" Width="50" Text="10" Margin="5" />
+                    <TextBox x:Name="yYInput" Width="50" Text="3" Margin="5" />
                     <TextBlock Background="Azure" Width="50" Margin="10, 5, 5, 5">0</TextBlock>
                 </WrapPanel>
                 <WrapPanel>
