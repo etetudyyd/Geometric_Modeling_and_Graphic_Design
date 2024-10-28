@@ -19,7 +19,7 @@
             <!-- Поле для пікселів на сантиметр -->
             <WrapPanel>
                 <TextBlock Margin="5">Пікселі на см (px/cm):</TextBlock>
-                <TextBox Name="PxPerCmInput" Width="50" Margin="5" Text="35"/>
+                <TextBox x:Name="PxPerCmInput" Width="50" Margin="5"/>
             </WrapPanel>
             <WrapPanel HorizontalAlignment="Center">
                 <Button   Margin="5" Content="Apply" Width="90" Click="ApplySettingsPxPerCm_Click" />
