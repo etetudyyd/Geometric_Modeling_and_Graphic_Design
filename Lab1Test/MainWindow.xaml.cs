@@ -143,33 +143,23 @@ public partial class MainWindow : Window
     #endregion
     
     private void Window_Loaded(object sender, RoutedEventArgs e)
-    {
-        DrawFigures(); // Малюємо фігури
-        DrawCoordinateSystem(); // Малюємо координатну систему після завантаження
-         
+    { 
+        ApplyCoordinateSystemTransformation();
+        DrawCoordinateSystem();
+        DrawFigures();
     }
     
     
     private void DrawingCanvas_MouseMove(object sender, MouseEventArgs e)
     {
         Point mousePosition = e.GetPosition(DrawingCanvas);
-        double height = DrawingCanvas.ActualHeight;
 
-        // Перетворюємо координати миші для відображення відносно лівого нижнього кута
         double xCoord = mousePosition.X - _margin;
-       // double yCoord = height - mousePosition.Y - _margin;
        double yCoord = mousePosition.Y - _margin;
 
-        // Враховуємо змінні xX, xY, yX, yY при перетворенні координат
-        //double transformedXCoord = (xCoord - xY) / xX; // Віднімаємо xY та ділимо на xX
-        //double transformedYCoord = (yCoord - yY) / yX; // Віднімаємо yY та ділимо на yX
-
-        // Перетворюємо у сантиметри, враховуючи значення _pxPerCm
         double xCoordCm = xCoord / _pxPerCm;
         double yCoordCm = yCoord / _pxPerCm;
-
-        // Відображаємо координати в заголовку вікна
-        // X:{transformedXCoord:0.00}, Y: {transformedYCoord:0.00}
+        
         Title = $"X/px: {xCoord:0.00}, Y/px: {yCoord:0.00}       X/cm: {xCoordCm:0.00}, Y/cm: {yCoordCm:0.00}    ";
     }
 
@@ -205,7 +195,7 @@ public partial class MainWindow : Window
         transformGroup.Children.Add(new ScaleTransform(1, -1));
 
         // Зсунути Canvas вниз, щоб вісь X була внизу
-        transformGroup.Children.Add(new TranslateTransform(0, -DrawingCanvas.ActualHeight));
+        transformGroup.Children.Add(new TranslateTransform(0, DrawingCanvas.ActualHeight));
 
         DrawingCanvas.RenderTransform = transformGroup;
     }
@@ -213,6 +203,7 @@ public partial class MainWindow : Window
     
      private void DrawCoordinateSystem()
     {
+        //DrawingCanvas.RenderTransform = Transform.Identity;
         //ApplyCoordinateSystemTransformation();
         // Очищаємо Canvas перед малюванням
         DrawingCanvas.Children.Clear();
@@ -223,31 +214,31 @@ public partial class MainWindow : Window
         double yCount = _margin;
         double yCounter = 0;
 
-        for (double x = _margin; x <= width; x += _pxPerCm*xX)
+        for (double x = _margin; x <= width - _margin; x += _pxPerCm*xX)
         {
             DrawLine(x, yCount, x + CmToPx(xX), yCount + CmToPx(yX), Brushes.LimeGreen, AxisThickness);
-            yCount -= CmToPx(yX);
+            yCount += CmToPx(yX);
             yCounter++;
         }
         
-        for (double y = height - _margin; y >= _margin; y -= _pxPerCm * yY)
+        for (double y = _margin; y <= height - _margin; y += _pxPerCm * yY)
         {
-            DrawLine(_margin, y, width - _margin, y - yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
+            DrawLine(_margin, y, width - _margin, y + yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
         }
         
         double xCount = _margin;
         double xCounter = 0;
 
-        for (double y = height-_margin; y >= _margin; y -= _pxPerCm * yY)
+        for (double y = _margin; y <= height-_margin; y += _pxPerCm * yY)
         {
-            DrawLine(xCount, y, xCount + CmToPx(xY), y - CmToPx(yY), Brushes.Red, AxisThickness);
+            DrawLine(xCount, y, xCount + CmToPx(xY), y + CmToPx(yY), Brushes.Red, AxisThickness);
             xCount += CmToPx(xY);
             xCounter++;
         }
 
         for (double x = _margin; x <= width; x += _pxPerCm * xX)
         {
-            DrawLine(x - xCounter*CmToPx(xY), _margin, x, height - _margin, Brushes.LightGray, LineThickness); // Вертикальні лінії
+            DrawLine(x, _margin, x + xCounter*CmToPx(xY), height - _margin, Brushes.LightGray, LineThickness); // Вертикальні лінії
         }
        
        
@@ -258,107 +249,7 @@ public partial class MainWindow : Window
 
         DrawDot(ShapeCmToPx(xY), GetY(ShapeCmToPx(yY)), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
     }
-     
-     /* private void DrawCoordinateSystem()
-    {
-        // Очищаємо Canvas перед малюванням
-        DrawingCanvas.Children.Clear();
-        
-        double width = DrawingCanvas.ActualWidth;
-        double height = DrawingCanvas.ActualHeight;
-        
-        double yCount = height - _margin;
-        double yCounter = -1;
-
-        for (double x = _margin; x <= width; x += _pxPerCm*xX)
-        {
-            DrawLine(x, yCount, x + CmToPx(xX), yCount - CmToPx(yX), Brushes.LimeGreen, AxisThickness);
-            yCount -= CmToPx(yX);
-            yCounter++;
-        }
-        
-        for (double y = height - _margin; y >= _margin; y -= _pxPerCm * yY)
-        {
-            DrawLine(_margin, y, width - _margin, y - yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
-        }
-        
-        double xCount = _margin;
-        double xCounter = -1;
-
-        for (double y = height-_margin; y >= _margin; y -= _pxPerCm * yY)
-        {
-            DrawLine(xCount, y, xCount + CmToPx(xY), y - CmToPx(yY), Brushes.Red, AxisThickness);
-            xCount += CmToPx(xY);
-            xCounter++;
-        }
-
-        for (double x = _margin; x <= width; x += _pxPerCm * xX)
-        {
-            DrawLine(x - xCounter*CmToPx(xY), height - _margin, x, _margin, Brushes.LightGray, LineThickness); // Вертикальні лінії
-        }
-       
-       
-        // Додаємо точки на осях
-        DrawDot(ShapeCmToPx(x0), GetY(ShapeCmToPx(y0)), CmToPx(2)/_pxPerCm,  Brushes.Black, AxisThickness);
-        
-        DrawDot(ShapeCmToPx(xX), GetY(ShapeCmToPx(yX)), CmToPx(2/_pxPerCm), Brushes.LimeGreen, AxisThickness);
-
-        DrawDot(ShapeCmToPx(xY), GetY(ShapeCmToPx(yY)), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
-    }*/
     
-    
-     /*
-    
-    private void DrawCoordinateSystem()
-    {
-        // Очищаємо Canvas перед малюванням
-        DrawingCanvas.Children.Clear();
-    
-        double width = DrawingCanvas.ActualWidth;
-        double height = DrawingCanvas.ActualHeight;
-    
-        double gridXSpacing = _pxPerCm * _gridScaleX;
-        double gridYSpacing = _pxPerCm * _gridScaleY;
-
-        // Малюємо горизонтальні лінії сітки
-        for (double y = height - _margin; y >= _margin; y -= gridYSpacing)
-        {
-            DrawLine(_margin, y, width - _margin, y, Brushes.LightGray, LineThickness);
-        }
-    
-        // Малюємо вертикальні лінії сітки
-        for (double x = _margin; x <= width; x += gridXSpacing)
-        {
-            DrawLine(x, _margin, x, height - _margin, Brushes.LightGray, LineThickness);
-        }
-
-        // Додаємо осі
-        double yCount = height - _margin;
-        double yCounter = 0;
-
-        for (double x = _margin; x <= width; x += _pxPerCm * xX)
-        {
-            DrawLine(x, yCount, x + CmToPx(xX), yCount - CmToPx(yX), Brushes.LimeGreen, AxisThickness);
-            yCount -= CmToPx(yX);
-            yCounter++;
-        }
-
-        double xCount = _margin;
-        double xCounter = 0;
-
-        for (double y = height - _margin; y >= _margin; y -= _pxPerCm * yY)
-        {
-            DrawLine(xCount, y, xCount + CmToPx(xY), y - CmToPx(yY), Brushes.Red, AxisThickness);
-            xCount += CmToPx(xY);
-            xCounter++;
-        }
-
-        // Додаємо точки на осях
-        DrawDot(ShapeCmToPx(x0), GetY(ShapeCmToPx(y0)), CmToPx(2) / _pxPerCm, Brushes.Black, AxisThickness);
-        DrawDot(ShapeCmToPx(xX), GetY(ShapeCmToPx(yX)), CmToPx(2) / _pxPerCm, Brushes.LimeGreen, AxisThickness);
-        DrawDot(ShapeCmToPx(xY), GetY(ShapeCmToPx(yY)), CmToPx(2) / _pxPerCm, Brushes.Red, AxisThickness);
-    }
-*/
  
     private void DrawArc(double x, double y, double radius, double startAngle, double endAngle, Brush color, double thickness,double[][] matrixAffine)
     {
@@ -379,8 +270,8 @@ public partial class MainWindow : Window
                 arc.Center.Y - arc.Radius * Math.Sin(rad2)
             );
             
-            Pbeg = AffineTransformationCircle(Pbeg, matrixAffine);
-            Pend = AffineTransformationCircle(Pend, matrixAffine);
+            Pbeg = AffineTransformation(Pbeg, matrixAffine);
+            Pend = AffineTransformation(Pend, matrixAffine);
             
             DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
         }
@@ -388,10 +279,8 @@ public partial class MainWindow : Window
 
     private void DrawCircle(double x, double y, double radius, Brush color, double thickness, double[][] matrixAffine)
     {
-        // Створюємо об'єкт Circle з центром у (x, y) та заданим радіусом
         Circle circle = new Circle(new Dot(x, y), radius);
-
-        // Пройдемо по колу, малюючи кожен сегмент як лінію
+        
         for (int i = 360; i > 0; --i)
         {
             double rad1 = degToRad(i);
@@ -407,8 +296,8 @@ public partial class MainWindow : Window
                 circle.Center.Y - radius * Math.Sin(rad2)
             );
 
-            Pbeg = AffineTransformationCircle(Pbeg, matrixAffine);
-            Pend = AffineTransformationCircle(Pend, matrixAffine);
+            Pbeg = AffineTransformation(Pbeg, matrixAffine);
+            Pend = AffineTransformation(Pend, matrixAffine);
             
             DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
         }
@@ -416,10 +305,8 @@ public partial class MainWindow : Window
     
     private void DrawDot(double x, double y, double radius, Brush color, double thickness)
     {
-        // Створюємо об'єкт Circle з центром у (x, y) та заданим радіусом
         Circle circle = new Circle(new Dot(x, y), radius);
-
-        // Пройдемо по колу, малюючи кожен сегмент як лінію
+        
         for (int i = 0; i < 360; ++i)
         {
             double rad1 = degToRad(i);
@@ -438,22 +325,13 @@ public partial class MainWindow : Window
             DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
         }
     }
-
-// Допоміжний метод для перетворення градусів у радіани
+    
     private double degToRad(double degrees)
     {
         return degrees * (Math.PI / 180);
     }
 
     private Dot AffineTransformation(Dot point, double[][] transformationMatrix)
-    {
-        double newX = transformationMatrix[0][0] * point.X + transformationMatrix[1][0] * point.Y + transformationMatrix[2][0]*1;
-        double newY = transformationMatrix[0][1] * point.X + transformationMatrix[1][1] * point.Y + transformationMatrix[2][1]*1;
-        
-        return new Dot(newX, newY);
-    }
-    
-    private Dot AffineTransformationCircle(Dot point, double[][] transformationMatrix)
     {
         double newX = transformationMatrix[0][0] * point.X + transformationMatrix[1][0] * point.Y + transformationMatrix[2][0]*1;
         double newY = transformationMatrix[0][1] * point.X + transformationMatrix[1][1] * point.Y + transformationMatrix[2][1]*1;
@@ -516,6 +394,7 @@ public partial class MainWindow : Window
         Arc ha = new Arc(130, 230, Ol,haRadius);
         
         DrawCircle(ShapeCmToPx(Oc.X), GetY(ShapeCmToPx(Oc.Y)), CmToPx(centerCircle.Radius), Brushes.Black, LineThickness, matrixAffine);
+        //DrawArc(ShapeCmToPx(Oc.X), GetY(ShapeCmToPx(Oc.Y)), CmToPx(centerCircle.Radius), 0, 120, Brushes.Black, LineThickness, matrixAffine);
         
         var bcDots = GetArcEndPoints(bc.Center, bc.Radius, bc.StartAngle, bc.EndAngle);
         var fgDots= GetArcEndPoints(fg.Center, fg.Radius, fg.StartAngle, fg.EndAngle);
@@ -541,8 +420,8 @@ public partial class MainWindow : Window
             G = fgDots.startPoint;
             F = fgDots.endPoint;
             
-            DrawArc(ShapeCmToPx(bc.Center.X), GetY(ShapeCmToPx(bc.Center.Y)),CmToPx(centerCircle.Radius), adjustedStartAngle3, adjustedEndAngle3, Brushes.Black, LineThickness, matrixAffine);
-            DrawArc(ShapeCmToPx(fg.Center.X), GetY(ShapeCmToPx(fg.Center.Y)),CmToPx(centerCircle.Radius), adjustedStartAngle4, adjustedEndAngle4, Brushes.Black, LineThickness, matrixAffine );
+            DrawRotatedArc(bc, rotationAngle, centerCircle.Radius, matrixAffine);
+            DrawRotatedArc(fg, rotationAngle, centerCircle.Radius, matrixAffine);
         }
         else
         {
@@ -554,7 +433,7 @@ public partial class MainWindow : Window
             G = fgDots.startPoint;
             F = fgDots.endPoint;
             
-            DrawRotatedArc(bc,rotationAngle, bc.Radius, matrixAffine);
+            DrawRotatedArc(bc, rotationAngle, bc.Radius, matrixAffine);
             DrawRotatedArc(fg, rotationAngle, fg.Radius, matrixAffine);
         }
         
@@ -592,8 +471,6 @@ public partial class MainWindow : Window
              DrawRotatedArc(de1, rotationAngle, rightCircle.Radius, matrixAffine);
              DrawRotatedArc(de2, rotationAngle, rightCircle.Radius, matrixAffine);
              DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine);
-             
-             
         }
         
         else if (ha.Radius < leftCircle.Radius && de1.Radius > rightCircle.Radius)
@@ -646,32 +523,27 @@ public partial class MainWindow : Window
             DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine);
         }
 
-        H = AffineTransformationCircle(H, matrixAffine);
-        E = AffineTransformationCircle(E, matrixAffine);
-        D = AffineTransformationCircle(D, matrixAffine);
-        A = AffineTransformationCircle(A, matrixAffine);
-        C = AffineTransformationCircle(C, matrixAffine);
-        B = AffineTransformationCircle(B, matrixAffine);
-        G = AffineTransformationCircle(G, matrixAffine);
-        F = AffineTransformationCircle(F, matrixAffine);
-        
-
+        H = AffineTransformation(H, matrixAffine);
+        E = AffineTransformation(E, matrixAffine);
+        D = AffineTransformation(D, matrixAffine);
+        A = AffineTransformation(A, matrixAffine);
+        C = AffineTransformation(C, matrixAffine);
+        B = AffineTransformation(B, matrixAffine);
+        G = AffineTransformation(G, matrixAffine);
+        F = AffineTransformation(F, matrixAffine);
 
         Line ab = new Line(A, B, Brushes.Blue, LineThickness);
         Line cd = new Line(C, D, Brushes.Green, LineThickness);
         Line ef = new Line(E, F, Brushes.Red, LineThickness);
         Line gh = new Line(G, H, Brushes.DeepPink, LineThickness);
         
-
         UpdateLineCoordinates(ab.StartDot, ab.EndDot, ab.Stroke);
         UpdateLineCoordinates(cd.StartDot, cd.EndDot, cd.Stroke);
         UpdateLineCoordinates(ef.StartDot, ef.EndDot, ef.Stroke);
         UpdateLineCoordinates(gh.StartDot, gh.EndDot, gh.Stroke);
 
-
         GetData();
         
-
     }
 
     private void GetData()
@@ -737,13 +609,13 @@ public partial class MainWindow : Window
     
     private Dot RotatePoint(Dot point, Dot center, double angle)
     {
-        double angleInRadians = angle * Math.PI / 180;
+        double angleInRadians = -angle * Math.PI / 180;
         
         double cosA = Math.Cos(angleInRadians);
         double sinA = Math.Sin(angleInRadians);
 
-        double newX = center.X + (point.X - center.X) * cosA - (point.Y - center.Y) * sinA;
-        double newY = center.Y + (point.X - center.X) * sinA + (point.Y - center.Y) * cosA;
+        double newX = center.X + (point.X - center.X) * cosA + (point.Y - center.Y) * sinA;
+        double newY = center.Y + (point.X - center.X) * sinA - (point.Y - center.Y) * cosA;
 
         return new Dot(newX, newY);
     }
