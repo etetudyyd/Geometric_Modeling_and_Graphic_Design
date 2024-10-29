@@ -9,10 +9,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
+    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="Compete Affine Transformation TODO Projecting Transformation">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/Lab1.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" afterDir="false" />
@@ -20,8 +19,11 @@
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.g.resources" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.g.resources" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.baml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.baml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/MainWindow.g.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" afterDir="false" />
@@ -173,7 +175,7 @@
       <workItem from="1729683614490" duration="51000" />
       <workItem from="1729853488968" duration="11951000" />
       <workItem from="1730123002906" duration="14656000" />
-      <workItem from="1730194374031" duration="6490000" />
+      <workItem from="1730194374031" duration="8202000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -255,7 +257,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730146248229</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Compete Affine Transformation TODO Projecting Transformation">
+      <option name="closed" value="true" />
+      <created>1730201610734</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1730201610734</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -275,7 +285,8 @@
     <MESSAGE value="Affine correction" />
     <MESSAGE value="skip" />
     <MESSAGE value="Revers tranform Y and correcting netXY" />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="Compete Affine Transformation TODO Projecting Transformation" />
+    <option name="LAST_COMMIT_MESSAGE" value="Compete Affine Transformation TODO Projecting Transformation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

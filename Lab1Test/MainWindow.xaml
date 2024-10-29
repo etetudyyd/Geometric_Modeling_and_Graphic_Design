@@ -126,6 +126,8 @@
                     <Button   Margin="5" Content="Transform" Width="90" Click="ApplyAffineTransformation_Click" />
                 </WrapPanel>
             </StackPanel>
+            
+            
             </StackPanel>
     </Grid>
 </Window>
