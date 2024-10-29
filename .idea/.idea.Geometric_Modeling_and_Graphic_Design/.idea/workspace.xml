@@ -9,7 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="Compete Affine Transformation TODO Projecting Transformation">
+    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="x0 y0 competed still TODO Projective Transformations">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" afterDir="false" />
@@ -175,7 +175,7 @@
       <workItem from="1729683614490" duration="51000" />
       <workItem from="1729853488968" duration="11951000" />
       <workItem from="1730123002906" duration="14656000" />
-      <workItem from="1730194374031" duration="8202000" />
+      <workItem from="1730194374031" duration="16917000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -265,7 +265,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730201610734</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="x0 y0 competed still TODO Projective Transformations">
+      <option name="closed" value="true" />
+      <created>1730203322532</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1730203322532</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -286,7 +294,8 @@
     <MESSAGE value="skip" />
     <MESSAGE value="Revers tranform Y and correcting netXY" />
     <MESSAGE value="Compete Affine Transformation TODO Projecting Transformation" />
-    <option name="LAST_COMMIT_MESSAGE" value="Compete Affine Transformation TODO Projecting Transformation" />
+    <MESSAGE value="x0 y0 competed still TODO Projective Transformations" />
+    <option name="LAST_COMMIT_MESSAGE" value="x0 y0 competed still TODO Projective Transformations" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

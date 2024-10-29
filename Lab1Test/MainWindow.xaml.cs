@@ -33,6 +33,20 @@ public partial class MainWindow : Window
     private double x0 = 0;
     private double y0 = 0;
     
+    private double xXw = 150;
+    private double xYw = 0;
+    private double wX = 1;
+    
+    private double yXw = 0;
+    private double yYw = 150;
+    private double wY = 1;
+    
+    private double x0w = 0;
+    private double y0w = 0; 
+    private double w0 = 350;
+    
+    
+    
     private static double _largeCircleRadius = 3.5;
     private static double _leftCircleRadius = 1.0;
     private static double _rightCircleRadius = 1.0;
@@ -118,6 +132,28 @@ public partial class MainWindow : Window
         
         
     }
+    
+    private void ApplyProjectiveTransformation_Click(object sender, RoutedEventArgs e)
+    {
+        // Отримуємо значення з полів вводу і перетворюємо їх у відповідні типи
+        double.TryParse(xXwInput.Text, out xXw);
+        double.TryParse(yXwInput.Text, out yXw);
+        double.TryParse(xYwInput.Text, out xYw);
+        double.TryParse(yYwInput.Text, out yYw);
+        double.TryParse(x0wInput.Text, out x0w);
+        double.TryParse(y0wInput.Text, out y0w);
+        
+        
+        double.TryParse(wYInput.Text, out wY);
+        double.TryParse(wXInput.Text, out wX);
+        double.TryParse(w0Input.Text, out w0);
+        
+        
+        DrawCoordinateSystem();
+        DrawFigures();
+        
+        
+    }
  
     
     private void ApplyDefault_Click(object sender, RoutedEventArgs e)
@@ -136,6 +172,40 @@ public partial class MainWindow : Window
         deRadius = 20;
         fgRadius = 50;
         haRadius = 20;
+       
+        DrawCoordinateSystem();
+        DrawFigures();
+    }
+    
+    private void ApplyAffineDefault_Click(object sender, RoutedEventArgs e)
+    {
+        // Отримуємо значення з полів вводу і перетворюємо їх у відповідні типи
+        xX = 1;
+        yX = 0;
+        xY = 0;
+        yY = 1;
+        x0 = 0;
+        y0 = 0;
+       
+        DrawCoordinateSystem();
+        DrawFigures();
+    }
+    
+    private void ApplyProjectiveDefault_Click(object sender, RoutedEventArgs e)
+    {
+        // Отримуємо значення з полів вводу і перетворюємо їх у відповідні типи
+        xXw = 350;
+        yXw = 0;
+        wX = 1;
+        
+        xYw = 0;
+        yYw = 350;
+        wY = 1;
+        
+        
+        x0w = 0;
+        y0w = 0;
+        w0 = 350;
        
         DrawCoordinateSystem();
         DrawFigures();
@@ -200,44 +270,99 @@ public partial class MainWindow : Window
     
      private void DrawCoordinateSystem()
     {
-        //DrawingCanvas.RenderTransform = Transform.Identity;
-        //ApplyCoordinateSystemTransformation();
-        // Очищаємо Canvas перед малюванням
         DrawingCanvas.Children.Clear();
-        
+    /*    
+        double[][] matrixProjective =
+        [
+            [xXw * wX, yXw * wX, wX],
+            [xYw * wY, yYw * wY, wY],
+            [x0w * w0, y0w * w0, w0]
+        ];
+    */    
         double width = DrawingCanvas.ActualWidth;
         double height = DrawingCanvas.ActualHeight;
         
+        /*
         double yCount = _margin+CmToPx(y0);
         double yCounter = 0;
 
-        for (double x = _margin+CmToPx(x0); x <= width - _margin; x += _pxPerCm*xX)
+        for (double x = _margin+CmToPx(x0); x <= width - _margin && yCounter <= xXw*wX; x += _pxPerCm*xX)
         {
             DrawLine(x, yCount, x + CmToPx(xX), yCount + CmToPx(yX), Brushes.LimeGreen, AxisThickness);
             yCount += CmToPx(yX);
             yCounter++;
         }
-        
-        for (double y = _margin+CmToPx(y0); y <= height - _margin; y += _pxPerCm * yY)
-        {
-            DrawLine(_margin, y, width - _margin, y + yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
-        }
+
+        double initalYcount = yCounter;
         
         double xCount = _margin+CmToPx(x0);
         double xCounter = 0;
 
-        for (double y = _margin+CmToPx(y0); y <= height-_margin; y += _pxPerCm * yY)
+        for (double y = _margin+CmToPx(y0); y <= height-_margin && xCounter <= yYw*wY; y += _pxPerCm * yY)
         {
             DrawLine(xCount, y, xCount + CmToPx(xY), y + CmToPx(yY), Brushes.Red, AxisThickness);
             xCount += CmToPx(xY);
             xCounter++;
         }
+        double initalXcount = xCounter;
 
-        for (double x = _margin+CmToPx(x0); x <= width; x += _pxPerCm * xX)
+        yCounter = 0;
+        
+        for (double y = _margin+CmToPx(y0); y <= height - _margin && yCounter <= yYw*wY; y += _pxPerCm * yY)
         {
-            DrawLine(x, _margin, x + xCounter*CmToPx(xY), height - _margin, Brushes.LightGray, LineThickness); // Вертикальні лінії
+            DrawLine(_margin+CmToPx(x0), y, initalYcount*_pxPerCm, y + yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
+            yCounter++;//Горизонтальні лінії
         }
-       
+        
+        
+        xCounter = 0;
+        
+        for (double x = _margin+CmToPx(x0); x <= width && xCounter <= xXw*wX; x += _pxPerCm * xX)
+        {
+            DrawLine(x, _margin+CmToPx(y0), x + xCounter*CmToPx(xY), initalXcount*_pxPerCm, Brushes.LightGray, LineThickness);
+            xCounter++; // Вертикальні лінії
+        }
+       */
+        
+        double yCount = _margin + CmToPx(y0);
+        double yCounter = 0;
+
+        for (double x = _margin + CmToPx(x0); x <= width - _margin && yCounter <= xXw * wX; x += _pxPerCm * xX)
+        {
+            DrawLine(x, yCount, x + CmToPx(xX * wX), yCount + CmToPx(yX * wY), Brushes.LimeGreen, AxisThickness);
+            yCount += CmToPx(yX * wY);
+            yCounter++;
+        }
+
+        double initialYCount = yCounter;
+
+        double xCount = _margin + CmToPx(x0);
+        double xCounter = 0;
+
+        for (double y = _margin + CmToPx(y0); y <= height - _margin && xCounter <= yYw * wY; y += _pxPerCm * yY)
+        {
+            DrawLine(xCount, y, xCount + CmToPx(xY * wX), y + CmToPx(yY * wY), Brushes.Red, AxisThickness);
+            xCount += CmToPx(xY * wX);
+            xCounter++;
+        }
+
+        double initialXCount = xCounter;
+
+        yCounter = 0;
+
+        for (double y = _margin + CmToPx(y0); y <= height - _margin && yCounter <= yYw * wY; y += _pxPerCm * yY)
+        {
+            DrawLine(_margin + CmToPx(x0), y,  xXw*350+x0w, y0w, Brushes.LightGray, LineThickness); //initialYCount * _pxPerCm, y + yCounter * CmToPx(yX * wY), Brushes.LightGray, LineThickness);
+            yCounter++; // Горизонтальні лінії
+        }
+
+        xCounter = 0;
+
+        for (double x = _margin + CmToPx(x0); x <= width - _margin && xCounter <= xXw * wX; x += _pxPerCm * xX)
+        {
+            DrawLine(x, _margin + CmToPx(y0), x0w, yYw*350+y0w, Brushes.LightGray, LineThickness);//x + xCounter * CmToPx(xY * wX), initialXCount * _pxPerCm, Brushes.LightGray, LineThickness);
+            xCounter++; // Вертикальні лінії
+        }
        
         // Додаємо точки на осях
         DrawDot(ShapeCmToPx(x0), ShapeCmToPx(y0), CmToPx(2)/_pxPerCm,  Brushes.Black, AxisThickness);
@@ -245,6 +370,10 @@ public partial class MainWindow : Window
         DrawDot(ShapeCmToPx(xX+x0), ShapeCmToPx(yX+y0), CmToPx(2/_pxPerCm), Brushes.LimeGreen, AxisThickness);
 
         DrawDot(ShapeCmToPx(xY+x0), ShapeCmToPx(yY+y0), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
+        
+        DrawDot(ShapeCmToPx(xXw*4+x0w), ShapeCmToPx(yXw*4+y0w), CmToPx(2/_pxPerCm), Brushes.LimeGreen, AxisThickness);
+
+        DrawDot(ShapeCmToPx(xYw*4+x0w), ShapeCmToPx(yYw*4+y0w), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
     }
     
  
@@ -335,6 +464,14 @@ public partial class MainWindow : Window
         
         return new Dot(newX, newY);
     }
+    
+    private Dot ProjectiveTransformation(Dot point, double[][] transformationMatrix)
+    {
+        double newX = transformationMatrix[0][0] * point.X + transformationMatrix[1][0] * point.Y + transformationMatrix[2][0]*CmToPx(1);
+        double newY = transformationMatrix[0][1] * point.X + transformationMatrix[1][1] * point.Y + transformationMatrix[2][1]*CmToPx(1);
+        
+        return new Dot(newX, newY);
+    }
 
 
     private void DrawFigures()
@@ -346,19 +483,21 @@ public partial class MainWindow : Window
             [x0, y0, 1]
         ];
         
-
+        double[][] matrixProjective =
+        [
+            [xXw * wX, yXw * wX, wX],
+            [xYw * wY, yYw * wY, wY],
+            [x0w * w0, y0w * w0, w0]
+        ];
         
         Dot p = new Dot(rotationX, rotationY);
-        //p = AffineTransformation(p, matrixAffine);
-
         Dot Oc = new Dot(locationX, locationY);
-
-       // Dot transformOc = new Dot(locationX, locationY);//transformOc.X, transformOc.Y);
-        //transformOc = AffineTransformation(transformOc, matrixAffine);
         Dot Ol = new Dot(Oc.X - _centerLineLength/2, Oc.Y);
         Ol = AffineTransformation(Ol, matrixAffine);
+       // Ol = ProjectiveTransformation(Ol, matrixProjective);
         Dot Or = new Dot(Oc.X + _centerLineLength/2, Oc.Y);
         Or = AffineTransformation(Or, matrixAffine);
+        //Or = ProjectiveTransformation(Or, matrixProjective);
 
         
         Circle centerCircle = new Circle(Oc, _largeCircleRadius);
@@ -567,6 +706,18 @@ public partial class MainWindow : Window
         yXInput.Text = yX.ToString();
         x0Input.Text = x0.ToString();
         y0Input.Text = y0.ToString();
+
+        xXwInput.Text = xXw.ToString();
+        xYwInput.Text = xYw.ToString();
+        wXInput.Text = wX.ToString();
+        
+        yXwInput.Text = yXw.ToString();
+        yYwInput.Text = yYw.ToString();
+        wYInput.Text = wY.ToString();
+
+        x0wInput.Text = wX.ToString();
+        y0wInput.Text = wY.ToString();
+        w0Input.Text = w0.ToString();
 
     }
     

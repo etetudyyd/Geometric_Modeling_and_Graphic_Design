@@ -1,0 +1,11 @@
+﻿<Window x:Class="AffineTransformationExample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Affine Transformation" Height="500" Width="600">
+    <Grid>
+        <!-- Canvas для малювання -->
+        <Canvas x:Name="DrawingCanvas" Background="White" 
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
+                Margin="20" />
+    </Grid>
+</Window>

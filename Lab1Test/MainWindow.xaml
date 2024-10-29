@@ -8,17 +8,19 @@
     <Grid Background="Bisque">
         
         <!-- Полотно для малювання -->
-        <ScrollViewer Margin="15" HorizontalAlignment="Left" MinHeight="700" Width="910" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Margin="15" HorizontalAlignment="Left" MinHeight="700" Width="875" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <Canvas Name="DrawingCanvas" Background="White"  
                 Height="5000" Width="5000" MouseMove="DrawingCanvas_MouseMove">
         </Canvas>
         </ScrollViewer>
         <!-- Панель для налаштувань -->
-        <StackPanel HorizontalAlignment="Right" Margin="0,30,5,30" VerticalAlignment="Top">
+        <ScrollViewer Margin="0,30,5,30" HorizontalAlignment="Right" VerticalAlignment="Top"
+                      Height="Auto" Width="280" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
             
             <!-- Поле для пікселів на сантиметр -->
             <WrapPanel>
-                <TextBlock Margin="5">Пікселі на см (px/cm):</TextBlock>
+                <TextBlock Margin="5">PxPerCm(px/cm):</TextBlock>
                 <TextBox x:Name="PxPerCmInput" Width="50" Margin="5"/>
             </WrapPanel>
             <WrapPanel HorizontalAlignment="Center">
@@ -27,23 +29,23 @@
 
             <!-- Поле для діаметра великого кола -->
             <WrapPanel>
-                <TextBlock Margin="5">Радіус центрального кола:</TextBlock>
+                <TextBlock Margin="5">Radius Center Circle(Oc):</TextBlock>
                 <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="35"/>
             </WrapPanel>
 
             <!-- Поле для діаметра малого кола -->
             <WrapPanel>
-                <TextBlock Margin="5">Радіус лівого кола:</TextBlock>
+                <TextBlock Margin="5">Radius Left Circle(Ol):</TextBlock>
                 <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
             <WrapPanel>
-                <TextBlock Margin="5">Радіус правого кола:</TextBlock>
+                <TextBlock Margin="5">Radius Right Circle(Or):</TextBlock>
                 <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="10"/>
             </WrapPanel>
             
             <WrapPanel>
-                <TextBlock Margin="5">Довжина лінії між колами:</TextBlock>
+                <TextBlock Margin="5">Between Circle`s Lenght:</TextBlock>
                 <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
             </WrapPanel>
             
@@ -103,31 +105,63 @@
                 <TextBlock Margin="5">AffineTransformation:</TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">xX</TextBlock>
-                    <TextBox x:Name="xXInput" Width="50" Text="1" Margin="5" />    
+                    <TextBox x:Name="xXInput" Width="40" Text="1" Margin="5" />    
                     <TextBlock Margin="5">yX</TextBlock>
-                    <TextBox x:Name="yXInput" Width="50" Text="0" Margin="5" /> 
-                    <TextBlock Background="Azure" Width="50" Margin="10, 5, 5, 5">0</TextBlock>
+                    <TextBox x:Name="yXInput" Width="40" Text="0" Margin="5" /> 
+                    <TextBlock Background="Azure" Width="40" Margin="10, 5, 5, 5">0</TextBlock>
                 </WrapPanel>
                 <WrapPanel>
                     <TextBlock Margin="5">xY</TextBlock>
-                    <TextBox x:Name="xYInput" Width="50" Text="0" Margin="5" />    
+                    <TextBox x:Name="xYInput" Width="40" Text="0" Margin="5" />    
                     <TextBlock Margin="5">yY</TextBlock>
-                    <TextBox x:Name="yYInput" Width="50" Text="1" Margin="5" />
-                    <TextBlock Background="Azure" Width="50" Margin="10, 5, 5, 5">0</TextBlock>
+                    <TextBox x:Name="yYInput" Width="40" Text="1" Margin="5" />
+                    <TextBlock Background="Azure" Width="40" Margin="10, 5, 5, 5">0</TextBlock>
                 </WrapPanel>
                 <WrapPanel>
                     <TextBlock Margin="5">x0</TextBlock>
-                    <TextBox x:Name="x0Input" Width="50" Text="0" Margin="5" />    
+                    <TextBox x:Name="x0Input" Width="40" Text="0" Margin="5" />    
                     <TextBlock Margin="5">y0</TextBlock>
-                    <TextBox x:Name="y0Input" Width="50" Text="0" Margin="5" /> 
-                    <TextBlock Background="Azure" Width="50" Margin="10, 5, 5, 5">1</TextBlock>
+                    <TextBox x:Name="y0Input" Width="40" Text="0" Margin="5" /> 
+                    <TextBlock Background="Azure" Width="40" Margin="10, 5, 5, 5">1</TextBlock>
                 </WrapPanel>
                 <WrapPanel HorizontalAlignment="Center">
+                    <Button   Margin="5" Content="Reset" Width="90" Click="ApplyAffineDefault_Click" />
                     <Button   Margin="5" Content="Transform" Width="90" Click="ApplyAffineTransformation_Click" />
                 </WrapPanel>
             </StackPanel>
             
-            
+            <StackPanel Margin="20,10">
+                <TextBlock Margin="5">ProjectiveTransformation:</TextBlock>
+                <WrapPanel>
+                    <TextBlock Margin="5">xX</TextBlock>
+                    <TextBox x:Name="xXwInput" Width="40"  Margin="5" />    
+                    <TextBlock Margin="5">yX</TextBlock>
+                    <TextBox x:Name="yXwInput" Width="40"  Margin="5" /> 
+                    <TextBlock Margin="5">wX</TextBlock>
+                    <TextBox x:Name="wXInput" Width="40"  Margin="5" /> 
+                </WrapPanel>
+                <WrapPanel>
+                    <TextBlock Margin="5">xY</TextBlock>
+                    <TextBox x:Name="xYwInput" Width="40"  Margin="5" />    
+                    <TextBlock Margin="5">yY</TextBlock>
+                    <TextBox x:Name="yYwInput" Width="40"  Margin="5" />
+                    <TextBlock Margin="5">wY</TextBlock>
+                    <TextBox x:Name="wYInput" Width="40"  Margin="5" /> 
+                </WrapPanel>
+                <WrapPanel>
+                    <TextBlock Margin="5">x0</TextBlock>
+                    <TextBox x:Name="x0wInput" Width="40"  Margin="5" />    
+                    <TextBlock Margin="5">y0</TextBlock>
+                    <TextBox x:Name="y0wInput" Width="40" Margin="5" /> 
+                    <TextBlock Margin="5">wX</TextBlock>
+                    <TextBox x:Name="w0Input" Width="40" Margin="5" /> 
+                </WrapPanel>
+                <WrapPanel HorizontalAlignment="Center">
+                    <Button   Margin="5" Content="Reset" Width="90" Click="ApplyProjectiveDefault_Click" />
+                    <Button   Margin="5" Content="Transform" Width="90" Click="ApplyProjectiveTransformation_Click" />
+                </WrapPanel>
             </StackPanel>
+            </StackPanel>
+            </ScrollViewer>
     </Grid>
 </Window>
