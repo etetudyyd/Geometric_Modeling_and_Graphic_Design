@@ -6,113 +6,175 @@
         Loaded="Window_Loaded">
 
     <Window.Resources>
-        <!-- Конвертер для управления видимостью -->
+        <!-- Конвертер для управління видимістю -->
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <!-- Стиль для кнопок -->
+        <Style TargetType="Button">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Background" Value="#007ACC"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="Margin" Value="5"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Effect">
+        <Setter.Value>
+            <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="2"/>
+        </Setter.Value>
+    </Setter>
+    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+    <Setter Property="RenderTransform">
+        <Setter.Value>
+            <ScaleTransform ScaleX="1" ScaleY="1"/>
+        </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="5">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+
+    <Style.Triggers>
+        <!-- Анимация при нажатии -->
+        <EventTrigger RoutedEvent="Button.PreviewMouseDown">
+            <BeginStoryboard>
+                <Storyboard>
+                    <!-- Анимация уменьшения кнопки -->
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                     To="0.95" Duration="0:0:0.1"/>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                     To="0.95" Duration="0:0:0.1"/>
+                    <!-- Анимация затемнения фона при нажатии -->
+                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                    To="#005A9E" Duration="0:0:0.1"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+        <!-- Возврат к исходному состоянию при отпускании -->
+        <EventTrigger RoutedEvent="Button.PreviewMouseUp">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                     To="1" Duration="0:0:0.1"/>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                     To="1" Duration="0:0:0.1"/>
+                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                    To="#007ACC" Duration="0:0:0.1"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Style.Triggers>
+</Style>
+
     </Window.Resources>
 
-    
-    <Grid Background="Bisque">
-        
+    <Grid Background="#F2F2F2">
         <!-- Полотно для малювання -->
         <ScrollViewer Margin="15" HorizontalAlignment="Left" MinHeight="700" Width="875" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-        <Canvas Name="DrawingCanvas" Background="White"  
-                Height="5000" Width="5000" MouseMove="DrawingCanvas_MouseMove">
-        </Canvas>
+            <Canvas Name="DrawingCanvas" Background="White"  
+                    Height="5000" Width="5000" MouseMove="DrawingCanvas_MouseMove"/>
         </ScrollViewer>
+
         <!-- Панель для налаштувань -->
         <ScrollViewer Margin="0,30,5,30" HorizontalAlignment="Right" VerticalAlignment="Top"
                       Height="Auto" Width="280" VerticalScrollBarVisibility="Auto">
-        <StackPanel>
-            
-            <!-- Поле для пікселів на сантиметр -->
-            <WrapPanel>
-                <TextBlock Margin="5">PxPerCm(px/cm):</TextBlock>
-                <TextBox x:Name="PxPerCmInput" Width="50" Margin="5"/>
-            </WrapPanel>
-            <WrapPanel HorizontalAlignment="Center">
-                <Button   Margin="5" Content="Apply" Width="90" Click="ApplySettingsPxPerCm_Click" />
-            </WrapPanel>
+            <StackPanel Background="White" Effect="{DynamicResource ShadowEffect}">
+                <!-- Заголовок налаштувань -->
+                <TextBlock FontSize="16" FontWeight="Bold" Foreground="#333" Margin="0,0,0,15" Text="Settings"/>
 
-            <!-- Поле для діаметра великого кола -->
-            <WrapPanel>
-                <TextBlock Margin="5">Radius Center Circle(Oc):</TextBlock>
-                <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="35"/>
-            </WrapPanel>
-
-            <!-- Поле для діаметра малого кола -->
-            <WrapPanel>
-                <TextBlock Margin="5">Radius Left Circle(Ol):</TextBlock>
-                <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="10"/>
-            </WrapPanel>
-            
-            <WrapPanel>
-                <TextBlock Margin="5">Radius Right Circle(Or):</TextBlock>
-                <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="10"/>
-            </WrapPanel>
-            
-            <WrapPanel>
-                <TextBlock Margin="5">Between Circle`s Lenght:</TextBlock>
-                <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
-            </WrapPanel>
-            
-            <Button Margin="5" Content="Set default figure" Width="100" Click="ApplyDefault_Click"/>
-            
-            <StackPanel Margin="20, 10">
-            
-            <TextBlock>Radius</TextBlock>
-            
-            <WrapPanel>
-                <TextBlock Margin="5">BC:</TextBlock>
-                <TextBox Name="Fg" Width="50" Margin="5" Text="50"/>
-                <TextBlock Margin="5">DE:</TextBlock>
-                <TextBox Name="De" Width="50" Margin="5" Text="20"/>
-            </WrapPanel>
-            <WrapPanel>
-                <TextBlock Margin="5">FG:</TextBlock>
-                <TextBox Name="Bc" Width="50" Margin="5" Text="50"/>
-                <TextBlock Margin="5">HA:</TextBlock>
-                <TextBox Name="Ha" Width="50" Margin="5" Text="20"/>
-            </WrapPanel>
-            </StackPanel>
-            <!-- Кнопка для застосування змін -->
-            <Button Content="Apply" Width="100" Click="ApplySettings_Click"/>
-            
-            <StackPanel Margin="20,10">
-                <TextBlock Margin="5">Rotation:</TextBlock>
+                <!-- Поле для пікселів на сантиметр -->
                 <WrapPanel>
-                    <TextBlock Margin="5">X</TextBlock>
-                    <TextBox x:Name="RotationXInput" Width="50" Text="150" Margin="5" />    
-                    <TextBlock Margin="5">Angle</TextBlock>
-                    <TextBox x:Name="RotationAngleInput" Width="50" Text="0" Margin="5"/>   
-                </WrapPanel>
-                <WrapPanel>
-                    <TextBlock Margin="5">Y</TextBlock>
-                    <TextBox x:Name="RotationYInput" Width="50" Text="250" Margin="5" /> 
-                    
-                <Button Margin="5" Content="Rotate" Width="90" Click="ApplyRotation_Click" />
-                </WrapPanel>
-            </StackPanel>
-            
-            <StackPanel Margin="20,10">
-                <TextBlock Margin="5">Location:</TextBlock>
-                <WrapPanel>
-                    <TextBlock Margin="5">X</TextBlock>
-                    <TextBox x:Name="LocationXInput" Width="50" Text="150" Margin="5" />    
-                    <TextBlock Margin="5">Y</TextBlock>
-                    <TextBox x:Name="LocationYInput" Width="50" Text="250" Margin="5" /> 
+                    <TextBlock Margin="5" FontWeight="SemiBold">PxPerCm (px/cm):</TextBlock>
+                    <TextBox x:Name="PxPerCmInput" Width="50" Margin="5"/>
                 </WrapPanel>
                 <WrapPanel HorizontalAlignment="Center">
-                    <Button   Margin="5" Content="Locate" Width="90" Click="ApplyLocation_Click" />
+                    <Button Content="Apply" Width="90" Click="ApplySettingsPxPerCm_Click" />
                 </WrapPanel>
-            </StackPanel>
-            
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <CheckBox x:Name="AffineCheckBox" Content="Affine" Margin="5,5" Checked="AffineCheckBox_Checked" Unchecked="AffineCheckBox_Unchecked"/>
-                <CheckBox x:Name="ProjectiveCheckBox" Content="Projective" Margin="5,5" Checked="ProjectiveCheckBox_Checked" Unchecked="ProjectiveCheckBox_Unchecked"/>
-            </StackPanel>
+                
+                <!-- Поле для діаметра великого кола -->
+                <WrapPanel>
+                    <TextBlock Margin="5" FontWeight="SemiBold">Radius Center Circle (Oc):</TextBlock>
+                    <TextBox Name="LargeCircleDiametrInput" Width="50" Margin="5" Text="35"/>
+                </WrapPanel>
 
-          
-            <StackPanel x:Name="Affine" Margin="20,10" Visibility="{Binding ElementName=AffineCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">
+                <!-- Поле для діаметра малого кола -->
+                <WrapPanel>
+                    <TextBlock Margin="5" FontWeight="SemiBold">Radius Left Circle (Ol):</TextBlock>
+                    <TextBox Name="SmallCircle1DiametrInput" Width="50" Margin="5" Text="10"/>
+                </WrapPanel>
+                
+                <WrapPanel>
+                    <TextBlock Margin="5" FontWeight="SemiBold">Radius Right Circle (Or):</TextBlock>
+                    <TextBox Name="SmallCircle2DiametrInput" Width="50" Margin="5" Text="10"/>
+                </WrapPanel>
+                
+                <WrapPanel>
+                    <TextBlock Margin="5" FontWeight="SemiBold">Between Circle`s Length:</TextBlock>
+                    <TextBox Name="LineLengthInput" Width="50" Margin="5" Text="135"/>
+                </WrapPanel>
+                
+                <WrapPanel>
+                    <TextBlock Margin="5">BC:</TextBlock>
+                    <TextBox Name="Fg" Width="50" Margin="5" Text="50"/>
+                    <TextBlock Margin="5">DE:</TextBlock>
+                    <TextBox Name="De" Width="50" Margin="5" Text="20"/>
+                </WrapPanel>
+                
+                <WrapPanel>
+                    <TextBlock Margin="5">FG:</TextBlock>
+                    <TextBox Name="Bc" Width="50" Margin="5" Text="50"/>
+                    <TextBlock Margin="5">HA:</TextBlock>
+                    <TextBox Name="Ha" Width="50" Margin="5" Text="20"/>
+                </WrapPanel>
+                
+                <WrapPanel HorizontalAlignment="Left">
+                    <Button Content="Apply" Width="90" Click="ApplySettings_Click" />
+                    <Button Content="Set Default Figure" Width="130" Click="ApplyDefault_Click"/>
+                </WrapPanel>
+                
+                <StackPanel Margin="20,10">
+                    <TextBlock Margin="5">Rotation:</TextBlock>
+                    <WrapPanel>
+                        <TextBlock Margin="5">X</TextBlock>
+                        <TextBox x:Name="RotationXInput" Width="50" Text="150" Margin="5" />    
+                        <TextBlock Margin="5">Angle</TextBlock>
+                        <TextBox x:Name="RotationAngleInput" Width="50" Text="0" Margin="5"/>   
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock Margin="5">Y</TextBlock>
+                        <TextBox x:Name="RotationYInput" Width="50" Text="250" Margin="5" /> 
+                    
+                        <Button Margin="5" Content="Rotate" Width="90" Click="ApplyRotation_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            
+                <StackPanel Margin="20,10">
+                    <TextBlock Margin="5">Location:</TextBlock>
+                    <WrapPanel>
+                        <TextBlock Margin="5">X</TextBlock>
+                        <TextBox x:Name="LocationXInput" Width="50" Text="150" Margin="5" />    
+                        <TextBlock Margin="5">Y</TextBlock>
+                        <TextBox x:Name="LocationYInput" Width="50" Text="250" Margin="5" /> 
+                    </WrapPanel>
+                    <WrapPanel HorizontalAlignment="Center">
+                        <Button   Margin="5" Content="Locate" Width="90" Click="ApplyLocation_Click" />
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Додаткові налаштування -->
+                <TextBlock Margin="10,15,0,5" FontWeight="Bold">Additional Settings</TextBlock>
+                
+                <!-- Налаштування Affine та Projective -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                    <CheckBox x:Name="AffineCheckBox" Content="Affine" Margin="5" Checked="AffineCheckBox_Checked" Unchecked="AffineCheckBox_Unchecked"/>
+                    <CheckBox x:Name="ProjectiveCheckBox" Content="Projective" Margin="5" Checked="ProjectiveCheckBox_Checked" Unchecked="ProjectiveCheckBox_Unchecked"/>
+                </StackPanel>
+
+                  <StackPanel x:Name="Affine" Margin="20,10" Visibility="{Binding ElementName=AffineCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">
                 <TextBlock Margin="5">AffineTransformation:</TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">xX</TextBlock>
@@ -176,3 +238,5 @@
             </ScrollViewer>
     </Grid>
 </Window>
+          
+
