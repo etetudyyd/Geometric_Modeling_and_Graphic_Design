@@ -5,6 +5,12 @@
         WindowStartupLocation="CenterScreen"
         Loaded="Window_Loaded">
 
+    <Window.Resources>
+        <!-- Конвертер для управления видимостью -->
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Window.Resources>
+
+    
     <Grid Background="Bisque">
         
         <!-- Полотно для малювання -->
@@ -57,13 +63,13 @@
             
             <WrapPanel>
                 <TextBlock Margin="5">BC:</TextBlock>
-                <TextBox Name="Bc" Width="50" Margin="5" Text="50"/>
+                <TextBox Name="Fg" Width="50" Margin="5" Text="50"/>
                 <TextBlock Margin="5">DE:</TextBlock>
                 <TextBox Name="De" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
             <WrapPanel>
                 <TextBlock Margin="5">FG:</TextBlock>
-                <TextBox Name="Fg" Width="50" Margin="5" Text="50"/>
+                <TextBox Name="Bc" Width="50" Margin="5" Text="50"/>
                 <TextBlock Margin="5">HA:</TextBlock>
                 <TextBox Name="Ha" Width="50" Margin="5" Text="20"/>
             </WrapPanel>
@@ -100,8 +106,13 @@
                 </WrapPanel>
             </StackPanel>
             
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <CheckBox x:Name="AffineCheckBox" Content="Affine" Margin="5,5" Checked="AffineCheckBox_Checked" Unchecked="AffineCheckBox_Unchecked"/>
+                <CheckBox x:Name="ProjectiveCheckBox" Content="Projective" Margin="5,5" Checked="ProjectiveCheckBox_Checked" Unchecked="ProjectiveCheckBox_Unchecked"/>
+            </StackPanel>
+
           
-            <StackPanel Margin="20,10">
+            <StackPanel x:Name="Affine" Margin="20,10" Visibility="{Binding ElementName=AffineCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">
                 <TextBlock Margin="5">AffineTransformation:</TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">xX</TextBlock>
@@ -130,8 +141,8 @@
                 </WrapPanel>
             </StackPanel>
             
-            <StackPanel Margin="20,10">
-                <TextBlock Margin="5">ProjectiveTransformation:</TextBlock>
+            <StackPanel x:Name="Projective" Margin="20,10" Visibility="{Binding ElementName=ProjectiveCheckBox, Path=IsChecked, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Margin="5">ProjectiveTransformation: </TextBlock>
                 <WrapPanel>
                     <TextBlock Margin="5">xX</TextBlock>
                     <TextBox x:Name="xXwInput" Width="40"  Margin="5" />    

@@ -1,0 +1,157 @@
+private void DrawCoordinateSystem()
+    {
+        DrawingCanvas.Children.Clear();
+    /*    
+        double[][] matrixProjective =
+        [
+            [xXw * wX, yXw * wX, wX],
+            [xYw * wY, yYw * wY, wY],
+            [x0w * w0, y0w * w0, w0]
+        ];
+    */    
+        double width = DrawingCanvas.ActualWidth;
+        double height = DrawingCanvas.ActualHeight;
+        
+        /*
+        double yCount = _margin+CmToPx(y0);
+        double yCounter = 0;
+
+        for (double x = _margin+CmToPx(x0); x <= width - _margin && yCounter <= xXw*wX; x += _pxPerCm*xX)
+        {
+            DrawLine(x, yCount, x + CmToPx(xX), yCount + CmToPx(yX), Brushes.LimeGreen, AxisThickness);
+            yCount += CmToPx(yX);
+            yCounter++;
+        }
+
+        double initalYcount = yCounter;
+        
+        double xCount = _margin+CmToPx(x0);
+        double xCounter = 0;
+
+        for (double y = _margin+CmToPx(y0); y <= height-_margin && xCounter <= yYw*wY; y += _pxPerCm * yY)
+        {
+            DrawLine(xCount, y, xCount + CmToPx(xY), y + CmToPx(yY), Brushes.Red, AxisThickness);
+            xCount += CmToPx(xY);
+            xCounter++;
+        }
+        double initalXcount = xCounter;
+
+        yCounter = 0;
+        
+        for (double y = _margin+CmToPx(y0); y <= height - _margin && yCounter <= yYw*wY; y += _pxPerCm * yY)
+        {
+            DrawLine(_margin+CmToPx(x0), y, initalYcount*_pxPerCm, y + yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
+            yCounter++;//Горизонтальні лінії
+        }
+        
+        
+        xCounter = 0;
+        
+        for (double x = _margin+CmToPx(x0); x <= width && xCounter <= xXw*wX; x += _pxPerCm * xX)
+        {
+            DrawLine(x, _margin+CmToPx(y0), x + xCounter*CmToPx(xY), initalXcount*_pxPerCm, Brushes.LightGray, LineThickness);
+            xCounter++; // Вертикальні лінії
+        }
+       */
+        
+        double yCount = _margin + CmToPx(y0);
+        double yCounter = 0;
+
+        for (double x = _margin + CmToPx(x0); x <= width - _margin/* && yCounter <= xXw * wX*/; x += _pxPerCm * xX)
+        {
+            DrawLine(x, yCount, x + CmToPx(xX * wX), yCount + CmToPx(yX * wY), Brushes.LimeGreen, AxisThickness);
+            yCount += CmToPx(yX * wY);
+            yCounter++;
+        }
+
+        double initialYCount = yCounter;
+
+        double xCount = _margin + CmToPx(x0);
+        double xCounter = 0;
+
+        for (double y = _margin + CmToPx(y0); y <= height - _margin && xCounter <= yYw * wY; y += _pxPerCm * yY)
+        {
+            DrawLine(xCount, y, xCount + CmToPx(xY * wX), y + CmToPx(yY * wY), Brushes.Red, AxisThickness);
+            xCount += CmToPx(xY * wX);
+            xCounter++;
+        }
+
+        double initialXCount = xCounter;
+
+        yCounter = 0;
+
+        for (double y = _margin + CmToPx(y0); y <= height - _margin && yCounter <= yYw * wY; y += _pxPerCm * yY)
+        {
+            DrawLine(_margin + CmToPx(x0), y,  xXw*1+x0w, y0w, Brushes.LightGray, LineThickness);// initialYCount * _pxPerCm, y + yCounter * CmToPx(yX * wY), Brushes.LightGray, LineThickness);
+            yCounter++; // Горизонтальні лінії
+        }
+
+        xCounter = 0;
+
+        for (double x = _margin + CmToPx(x0); x <= width - _margin && xCounter <= xXw * wX; x += _pxPerCm * xX)
+        {
+            DrawLine(x, _margin + CmToPx(y0), x0w, yYw*1+y0w, Brushes.LightGray, LineThickness);//x + xCounter * CmToPx(xY * wX), initialXCount * _pxPerCm, Brushes.LightGray, LineThickness);
+            xCounter++; // Вертикальні лінії
+        }
+       
+        // Додаємо точки на осях
+        DrawDot(ShapeCmToPx(x0), ShapeCmToPx(y0), CmToPx(2)/_pxPerCm,  Brushes.Black, AxisThickness);
+        
+        DrawDot(ShapeCmToPx(xX+x0), ShapeCmToPx(yX+y0), CmToPx(2/_pxPerCm), Brushes.LimeGreen, AxisThickness);
+
+        DrawDot(ShapeCmToPx(xY+x0), ShapeCmToPx(yY+y0), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
+        
+        DrawDot(ShapeCmToPx(xXw*4+x0w), ShapeCmToPx(yXw*4+y0w), CmToPx(2/_pxPerCm), Brushes.LimeGreen, AxisThickness);
+
+        DrawDot(ShapeCmToPx(xYw*4+x0w), ShapeCmToPx(yYw*4+y0w), CmToPx(2/_pxPerCm), Brushes.Red, AxisThickness);
+    }
+    
+    
+    
+    
+    
+    
+    /*
+            double yCount = _margin+CmToPx(y0);
+            double yCounter = 0;
+    
+            for (double x = _margin+CmToPx(x0); x <= width - _margin && yCounter <= xXw*wX; x += _pxPerCm*xX)
+            {
+                DrawLine(x, yCount, x + CmToPx(xX), yCount + CmToPx(yX), Brushes.LimeGreen, AxisThickness);
+                yCount += CmToPx(yX);
+                yCounter++;
+            }
+    
+            double initalYcount = yCounter;
+            
+            double xCount = _margin+CmToPx(x0);
+            double xCounter = 0;
+    
+            for (double y = _margin+CmToPx(y0); y <= height-_margin && xCounter <= yYw*wY; y += _pxPerCm * yY)
+            {
+                DrawLine(xCount, y, xCount + CmToPx(xY), y + CmToPx(yY), Brushes.Red, AxisThickness);
+                xCount += CmToPx(xY);
+                xCounter++;
+            }
+            double initalXcount = xCounter;
+    
+            yCounter = 0;
+            
+            for (double y = _margin+CmToPx(y0); y <= height - _margin && yCounter <= yYw*wY; y += _pxPerCm * yY)
+            {
+                DrawLine(_margin+CmToPx(x0), y, initalYcount*_pxPerCm, y + yCounter*CmToPx(yX), Brushes.LightGray, LineThickness);
+                yCounter++;//Горизонтальні лінії
+            }
+            
+            
+            xCounter = 0;
+            
+            for (double x = _margin+CmToPx(x0); x <= width && xCounter <= xXw*wX; x += _pxPerCm * xX)
+            {
+                DrawLine(x, _margin+CmToPx(y0), x + xCounter*CmToPx(xY), initalXcount*_pxPerCm, Brushes.LightGray, LineThickness);
+                xCounter++; // Вертикальні лінії
+            }
+           
+            
+           
+            */
