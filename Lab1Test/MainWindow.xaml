@@ -136,7 +136,7 @@
                     <Button Content="Set Default Figure" Width="130" Click="ApplyDefault_Click"/>
                 </WrapPanel>
                 
-                <StackPanel Margin="20,10">
+                <StackPanel Margin="20,8,20,2">
                     <TextBlock Margin="5">Rotation:</TextBlock>
                     <WrapPanel>
                         <TextBlock Margin="5">X</TextBlock>
@@ -152,18 +152,39 @@
                     </WrapPanel>
                 </StackPanel>
             
-                <StackPanel Margin="20,10">
+                <StackPanel Margin="10,5">
                     <TextBlock Margin="5">Location:</TextBlock>
                     <WrapPanel>
                         <TextBlock Margin="5">X</TextBlock>
                         <TextBox x:Name="LocationXInput" Width="50" Text="150" Margin="5" />    
                         <TextBlock Margin="5">Y</TextBlock>
                         <TextBox x:Name="LocationYInput" Width="50" Text="250" Margin="5" /> 
-                    </WrapPanel>
-                    <WrapPanel HorizontalAlignment="Center">
                         <Button   Margin="5" Content="Locate" Width="90" Click="ApplyLocation_Click" />
                     </WrapPanel>
                 </StackPanel>
+                
+                <StackPanel Margin="10,5">
+                    <CheckBox x:Name="ReflectionCheckBox" Content="Reflection:" Margin="5" Checked="AffineCheckBox_Checked" Unchecked="AffineCheckBox_Unchecked"/>
+                    <WrapPanel>
+                        <TextBlock Margin="5">X</TextBlock>
+                        <TextBox x:Name="ReflectionXInput" Width="50" Text="150" Margin="5" />    
+                        <TextBlock Margin="5">Y</TextBlock>
+                        <TextBox x:Name="ReflectionYInput" Width="50" Text="250" Margin="5" />
+                        <Button   Margin="5" Content="Locate" Width="90" Click="ApplyReflection_Click" />
+                    </WrapPanel>
+                </StackPanel>
+                
+                <StackPanel Margin="10,5">
+                    <TextBlock Margin="5">Scaling:</TextBlock>
+                    <WrapPanel>
+                        <TextBlock Margin="5">Sx</TextBlock>
+                        <TextBox x:Name="SxInput" Width="50" Text="150" Margin="5" />    
+                        <TextBlock Margin="5">Sy</TextBlock>
+                        <TextBox x:Name="SyInput" Width="50" Text="250" Margin="5" />
+                        <Button   Margin="5" Content="Apply" Width="90" Click="ApplyScaling_Click" />
+                    </WrapPanel>
+                </StackPanel>
+                
 
                 <!-- Додаткові налаштування -->
                 <TextBlock Margin="10,15,0,5" FontWeight="Bold">Additional Settings</TextBlock>

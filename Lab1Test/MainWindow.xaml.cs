@@ -1,7 +1,8 @@
 ﻿using System.Globalization; 
 using System.Windows; 
 using System.Windows.Input; 
-using System.Windows.Media; 
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Lab1Test.Core.Models; 
 using Line = Lab1Test.Core.Models.Line; 
 using Point = System.Windows.Point; 
@@ -41,6 +42,11 @@ public partial class MainWindow : Window
     private static double deRadius = 2.0;
     private static double fgRadius = 5.0;
     private static double haRadius = 2.0;
+
+    private double Sx = 1;
+    private double Sy = 1;
+    private double RefX = 15;
+    private double RefY = 10;
 
     public MainWindow()
     {
@@ -119,6 +125,26 @@ public partial class MainWindow : Window
         double.TryParse(wYInput.Text, out wY);
         double.TryParse(wXInput.Text, out wX);
         double.TryParse(w0Input.Text, out w0);
+        DrawCoordinateSystem();
+        DrawFigures();
+    }
+    
+    private void ApplyReflection_Click(object sender, RoutedEventArgs e)
+    {
+        double.TryParse(ReflectionXInput.Text, out RefX);
+        double.TryParse(ReflectionYInput.Text, out RefY);
+        
+        DrawCoordinateSystem();
+        DrawFigures();
+    }
+    
+    private void ApplyScaling_Click(object sender, RoutedEventArgs e)
+    {
+// Отримуємо значення з полів вводу і перетворюємо їх у відповідні типи 
+        
+        double.TryParse(SxInput.Text, out Sx);
+        double.TryParse(SyInput.Text, out Sy);
+        
         DrawCoordinateSystem();
         DrawFigures();
     }
@@ -212,10 +238,8 @@ public partial class MainWindow : Window
 
     private void ApplyCoordinateSystemTransformation()
     {
-// Реверс Y-координати 
         TransformGroup transformGroup = new TransformGroup();
         transformGroup.Children.Add(new ScaleTransform(1, -1));
-// Зсунути Canvas вниз, щоб вісь X була внизу 
         transformGroup.Children.Add(new TranslateTransform(0, DrawingCanvas.ActualHeight));
         DrawingCanvas.RenderTransform = transformGroup;
     }
@@ -229,8 +253,10 @@ public partial class MainWindow : Window
             [xYw * wY, yYw * wY, wY],
             [x0w * w0, y0w * w0, w0]
         ];
+        
         double width = DrawingCanvas.ActualWidth;
         double height = DrawingCanvas.ActualHeight;
+        
         if (AffineCheckBox.IsChecked == true ||
             (AffineCheckBox.IsChecked == false && ProjectiveCheckBox.IsChecked == false))
         {
@@ -270,7 +296,6 @@ public partial class MainWindow : Window
             double cellCountY = yYw;
             for (int i = 0; i <= cellCountX; i++)
             {
-// Лінії по X 
                 if (i == 0)
                 {
                     DrawProjectiveLine(matrixProjective, 0, i * gridSize, cellCountX * gridSize, i * gridSize,
@@ -282,7 +307,6 @@ public partial class MainWindow : Window
                 {
                     DrawProjectiveLine(matrixProjective, 0, i * gridSize, cellCountX * gridSize, i * gridSize,
                         Brushes.LightGray, LineThickness);
-// Лінії по Y 
                     DrawProjectiveLine(matrixProjective, i * gridSize, 0, i * gridSize, cellCountY * gridSize,
                         Brushes.LightGray, LineThickness);
                 }
@@ -316,7 +340,7 @@ public partial class MainWindow : Window
     }
 
     private void DrawArc(double x, double y, double radius, double startAngle, double endAngle, Brush color,
-        double thickness, double[][] matrixAffine, double[][] matrixProjective)
+        double thickness, double[][] matrixAffine, double[][] matrixProjective, double[][] matrixScale)
     {
         Arc arc = new Arc(startAngle, endAngle, new Dot(x, y), radius);
         for (int i = (int)startAngle; i < endAngle; ++i)
@@ -331,6 +355,10 @@ public partial class MainWindow : Window
                 arc.Center.X + arc.Radius * Math.Cos(rad2),
                 arc.Center.Y - arc.Radius * Math.Sin(rad2)
             );
+
+            Pbeg = ScalePoint(Pbeg, matrixScale);
+            Pend = ScalePoint(Pend, matrixScale);
+            
             if (AffineCheckBox.IsChecked == true)
             {
                 Pbeg = AffineTransformation(Pbeg, matrixAffine);
@@ -347,7 +375,7 @@ public partial class MainWindow : Window
     }
 
     private void DrawCircle(double x, double y, double radius, Brush color, double thickness, double[][] matrixAffine,
-        double[][] matrixProjective)
+        double[][] matrixProjective, double[][] matrixScale)
     {
         Circle circle = new Circle(new Dot(x, y), radius);
         for (int i = 360; i > 0; --i)
@@ -362,6 +390,10 @@ public partial class MainWindow : Window
                 circle.Center.X + radius * Math.Cos(rad2),
                 circle.Center.Y - radius * Math.Sin(rad2)
             );
+            
+            Pbeg = ScalePoint(Pbeg, matrixScale);
+            Pend = ScalePoint(Pend, matrixScale);
+            
             if (AffineCheckBox.IsChecked == true)
             {
                 Pbeg = AffineTransformation(Pbeg, matrixAffine);
@@ -424,6 +456,20 @@ public partial class MainWindow : Window
 
     private void DrawFigures()
     {
+        double[][] scaleMatrix =
+        [
+            [Sx,  0, 0],
+            [ 0, Sy, 0],
+            [ 0,  0, 1]
+        ];
+     
+        double[][] reflectMatrix =
+        [
+            [-1, 0, 0],
+            [0, -1, 0],
+            [2*RefX, 2*RefY, 1]
+        ];
+        
         double[][] matrixAffine =
         [
             [xX, yX, 0],
@@ -436,6 +482,7 @@ public partial class MainWindow : Window
             [xYw * wY, yYw * wY, wY],
             [x0w * w0, y0w * w0, w0]
         ];
+        
         Dot p = new Dot(rotationX, rotationY);
         Dot Oc = new Dot(locationX, locationY);
         Dot Ol = new Dot(Oc.X - _centerLineLength / 2, Oc.Y);
@@ -462,8 +509,13 @@ public partial class MainWindow : Window
         Circle leftCircle = new Circle(Ol, _leftCircleRadius);
         Circle rightCircle = new Circle(Or, _rightCircleRadius);
         Circle rotateDot = new Circle(p, 1);
+        
         DrawCircle(ShapeCmToPx(rotateDot.Center.X), ShapeCmToPx(rotateDot.Center.Y),
-            CmToPx(rotateDot.Radius / _pxPerCm), Brushes.BlueViolet, LineThickness, matrixAffine, matrixProjective);
+            CmToPx(rotateDot.Radius / _pxPerCm), Brushes.BlueViolet, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
+        
+        DrawCircle(ShapeCmToPx(RefX), ShapeCmToPx(RefY),
+            
+            CmToPx(rotateDot.Radius / _pxPerCm), Brushes.Blue, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
         if (_centerLineLength / 2 < _largeCircleRadius + leftCircle.Radius)
         {
             _centerLineLength = (_largeCircleRadius + leftCircle.Radius) * 2;
@@ -475,26 +527,48 @@ public partial class MainWindow : Window
 
         Ol = RotatePoint(new Dot(Oc.X - _centerLineLength / 2, Oc.Y), p, rotationAngle);
         Or = RotatePoint(new Dot(Oc.X + _centerLineLength / 2, Oc.Y), p, rotationAngle);
-        Oc = RotatePoint(new Dot(locationX, locationY), p, rotationAngle);
+        Oc = RotatePoint(new Dot(Oc.X, Oc.Y), p, rotationAngle);
+        
+        if (ReflectionCheckBox.IsChecked == true)
+        {
+            Ol = ReflectPoint(new Dot(Oc.X + _centerLineLength / 2, Ol.Y), reflectMatrix);
+            Or = ReflectPoint(new Dot(Oc.X - _centerLineLength / 2, Or.Y), reflectMatrix);
+            Oc = ReflectPoint(new Dot(Oc.X, Oc.Y), reflectMatrix);
+        }
+
         leftCircle = new Circle(Ol, _leftCircleRadius);
         rightCircle = new Circle(Or, _rightCircleRadius);
+        centerCircle = new Circle(Oc, _largeCircleRadius);
+        
         Arc bc = new Arc(70, 110, Oc, bcRadius);
         Arc de1 = new Arc(310, 360, Or, deRadius);
         Arc de2 = new Arc(0, 50, Or, deRadius);
         Arc fg = new Arc(250, 290, Oc, fgRadius);
         Arc ha = new Arc(130, 230, Ol, haRadius);
+        
         DrawCircle(ShapeCmToPx(Oc.X), ShapeCmToPx(Oc.Y), CmToPx(centerCircle.Radius), Brushes.Black, LineThickness,
-            matrixAffine, matrixProjective);
+            matrixAffine, matrixProjective, scaleMatrix);
+        
         var bcDots = GetArcEndPoints(bc.Center, bc.Radius, bc.StartAngle, bc.EndAngle);
         var fgDots = GetArcEndPoints(fg.Center, fg.Radius, fg.StartAngle, fg.EndAngle);
+        
         Dot C = RotatePoint(bcDots.startPoint, p, rotationAngle);
         Dot B = RotatePoint(bcDots.endPoint, p, rotationAngle);
         Dot G = RotatePoint(fgDots.startPoint, p, rotationAngle);
         Dot F = RotatePoint(fgDots.endPoint, p, rotationAngle);
+        if (ReflectionCheckBox.IsChecked == true)
+        {
+            C = ReflectPoint(bcDots.startPoint, reflectMatrix);
+            B = ReflectPoint(bcDots.endPoint, reflectMatrix);
+            G = ReflectPoint(fgDots.startPoint, reflectMatrix);
+            F = ReflectPoint(fgDots.endPoint, reflectMatrix);
+        }
+
         double adjustedStartAngle3 = (bc.StartAngle - rotationAngle) % 360;
         double adjustedEndAngle3 = (bc.EndAngle - rotationAngle) % 360;
         double adjustedStartAngle4 = (fg.StartAngle - rotationAngle) % 360;
         double adjustedEndAngle4 = (fg.EndAngle - rotationAngle) % 360;
+        
         if (bc.Radius < _largeCircleRadius || fg.Radius < _largeCircleRadius)
         {
             bcDots = GetArcEndPoints(Oc, _largeCircleRadius, adjustedStartAngle3, adjustedEndAngle3);
@@ -503,8 +577,8 @@ public partial class MainWindow : Window
             B = bcDots.endPoint;
             G = fgDots.startPoint;
             F = fgDots.endPoint;
-            DrawRotatedArc(bc, rotationAngle, centerCircle.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(fg, rotationAngle, centerCircle.Radius, matrixAffine, matrixProjective);
+            DrawRotatedArc(bc, rotationAngle, centerCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(fg, rotationAngle, centerCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
         else
         {
@@ -514,39 +588,54 @@ public partial class MainWindow : Window
             B = bcDots.endPoint;
             G = fgDots.startPoint;
             F = fgDots.endPoint;
-            DrawRotatedArc(bc, rotationAngle, bc.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(fg, rotationAngle, fg.Radius, matrixAffine, matrixProjective);
+            DrawRotatedArc(bc, rotationAngle, bc.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(fg, rotationAngle, fg.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
 
-        DrawCircle(ShapeCmToPx(Ol.X), ShapeCmToPx(Ol.Y), CmToPx(leftCircle.Radius), Brushes.Green, LineThickness,
-            matrixAffine, matrixProjective);
-        DrawCircle(ShapeCmToPx(Or.X), ShapeCmToPx(Or.Y), CmToPx(rightCircle.Radius), Brushes.Red, LineThickness,
-            matrixAffine, matrixProjective);
+        DrawCircle(ShapeCmToPx(Ol.X), ShapeCmToPx(Ol.Y), CmToPx(leftCircle.Radius), Brushes.Black, LineThickness,
+            matrixAffine, matrixProjective, scaleMatrix);
+        DrawCircle(ShapeCmToPx(Or.X), ShapeCmToPx(Or.Y), CmToPx(rightCircle.Radius), Brushes.Black, LineThickness,
+            matrixAffine, matrixProjective, scaleMatrix);
+        
         var deDots1 = GetArcEndPoints(de1.Center, de1.Radius, de1.StartAngle, de1.EndAngle);
         var deDots11 = GetArcEndPoints(de2.Center, de2.Radius, de2.StartAngle, de2.EndAngle);
         var haDots2 = GetArcEndPoints(ha.Center, ha.Radius, ha.StartAngle, ha.EndAngle);
+        
         double adjustedStartAngle1 = (310 - rotationAngle) % 360;
         double adjustedEndAngle1 = (360 - rotationAngle) % 360;
         double adjustedStartAngle11 = (0 - rotationAngle) % 360;
         double adjustedEndAngle11 = (50 - rotationAngle) % 360;
         double adjustedStartAngle2 = (130 - rotationAngle) % 360;
         double adjustedEndAngle2 = (230 - rotationAngle) % 360;
+        
         Dot H = RotatePoint(haDots2.endPoint, p, rotationAngle);
         Dot E = RotatePoint(deDots1.startPoint, p, rotationAngle);
         Dot D = RotatePoint(deDots11.endPoint, p, rotationAngle);
         Dot A = RotatePoint(haDots2.startPoint, p, rotationAngle);
+
+        if (ReflectionCheckBox.IsChecked == true)
+        {
+            H = ReflectPoint(haDots2.endPoint, reflectMatrix);
+            E = ReflectPoint(deDots1.startPoint, reflectMatrix);
+            D = ReflectPoint(deDots11.endPoint, reflectMatrix);
+            A = ReflectPoint(haDots2.startPoint, reflectMatrix);
+        }
+       
+     
         if (de1.Radius < rightCircle.Radius && ha.Radius > leftCircle.Radius)
         {
             deDots1 = GetArcEndPoints(de1.Center, rightCircle.Radius, adjustedStartAngle1, adjustedEndAngle1);
             deDots11 = GetArcEndPoints(de2.Center, rightCircle.Radius, adjustedStartAngle11, adjustedEndAngle11);
             haDots2 = GetArcEndPoints(ha.Center, ha.Radius, adjustedStartAngle2, adjustedEndAngle2);
+            
             H = haDots2.endPoint;
             E = deDots1.startPoint;
             D = deDots11.endPoint;
             A = haDots2.startPoint;
-            DrawRotatedArc(de1, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(de2, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine, matrixProjective);
+            
+            DrawRotatedArc(de1, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(de2, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
         else if (ha.Radius < leftCircle.Radius && de1.Radius > rightCircle.Radius)
         {
@@ -557,9 +646,9 @@ public partial class MainWindow : Window
             E = deDots1.startPoint;
             D = deDots11.endPoint;
             A = haDots2.startPoint;
-            DrawRotatedArc(de1, rotationAngle, de1.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(de2, rotationAngle, de2.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(ha, rotationAngle, leftCircle.Radius, matrixAffine, matrixProjective);
+            DrawRotatedArc(de1, rotationAngle, de1.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(de2, rotationAngle, de2.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(ha, rotationAngle, leftCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
         else if (ha.Radius < rightCircle.Radius && de1.Radius < leftCircle.Radius)
         {
@@ -570,9 +659,9 @@ public partial class MainWindow : Window
             E = deDots1.startPoint;
             D = deDots11.endPoint;
             A = haDots2.startPoint;
-            DrawRotatedArc(de1, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(de2, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(ha, rotationAngle, leftCircle.Radius, matrixAffine, matrixProjective);
+            DrawRotatedArc(de1, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(de2, rotationAngle, rightCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(ha, rotationAngle, leftCircle.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
         else
         {
@@ -583,9 +672,9 @@ public partial class MainWindow : Window
             E = deDots1.startPoint;
             D = deDots11.endPoint;
             A = haDots2.startPoint;
-            DrawRotatedArc(de1, rotationAngle, de1.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(de2, rotationAngle, de2.Radius, matrixAffine, matrixProjective);
-            DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine, matrixProjective);
+            DrawRotatedArc(de1, rotationAngle, de1.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(de2, rotationAngle, de2.Radius, matrixAffine, matrixProjective, scaleMatrix);
+            DrawRotatedArc(ha, rotationAngle, ha.Radius, matrixAffine, matrixProjective, scaleMatrix);
         }
 
         if (AffineCheckBox.IsChecked == true)
@@ -610,11 +699,21 @@ public partial class MainWindow : Window
             G = ProjectiveTransformation(G, matrixProjective);
             F = ProjectiveTransformation(F, matrixProjective);
         }
+        
+        H = ScalePoint(H, scaleMatrix);
+        E = ScalePoint(E, scaleMatrix);
+        D = ScalePoint(D, scaleMatrix);
+        A = ScalePoint(A, scaleMatrix);
+        C = ScalePoint(C, scaleMatrix);
+        B = ScalePoint(B, scaleMatrix);
+        G = ScalePoint(G, scaleMatrix);
+        F = ScalePoint(F, scaleMatrix);
 
-        Line ab = new Line(A, B, Brushes.Blue, LineThickness);
-        Line cd = new Line(C, D, Brushes.Green, LineThickness);
-        Line ef = new Line(E, F, Brushes.Red, LineThickness);
-        Line gh = new Line(G, H, Brushes.DeepPink, LineThickness);
+        Line ab = new Line(A, B, Brushes.Black, LineThickness);
+        Line cd = new Line(C, D, Brushes.Black, LineThickness);
+        Line ef = new Line(E, F, Brushes.Black, LineThickness);
+        Line gh = new Line(G, H, Brushes.Black, LineThickness);
+        
         UpdateLineCoordinates(ab.StartDot, ab.EndDot, ab.Stroke);
         UpdateLineCoordinates(cd.StartDot, cd.EndDot, cd.Stroke);
         UpdateLineCoordinates(ef.StartDot, ef.EndDot, ef.Stroke);
@@ -652,12 +751,16 @@ public partial class MainWindow : Window
         x0wInput.Text = x0w.ToString();
         y0wInput.Text = y0w.ToString();
         w0Input.Text = w0.ToString();
+        SxInput.Text = Sx.ToString();
+        SyInput.Text = Sy.ToString();
+        ReflectionXInput.Text = RefX.ToString();
+        ReflectionYInput.Text = RefY.ToString();
     }
 
     #region Line and Coords operations
 
     private void DrawRotatedArc(Arc arc, double rotationAngle, double radius, double[][] matrixAffine,
-        double[][] matrixProjective)
+        double[][] matrixProjective, double [][] scaleMatrix)
     {
 // Оновлюємо кути дуги 
         double adjustedStartAngle = (arc.StartAngle + rotationAngle) % 360;
@@ -669,15 +772,15 @@ public partial class MainWindow : Window
         {
 // Малюємо дві частини дуги: від стартового кута до 360 і від 0 до кінцевого кута 
             DrawArc(ShapeCmToPx(arc.Center.X), ShapeCmToPx(arc.Center.Y), CmToPx(radius), adjustedStartAngle, 360,
-                Brushes.Black, LineThickness, matrixAffine, matrixProjective);
+                Brushes.Black, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
             DrawArc(ShapeCmToPx(arc.Center.X), ShapeCmToPx(arc.Center.Y), CmToPx(radius), 0, adjustedEndAngle,
-                Brushes.Black, LineThickness, matrixAffine, matrixProjective);
+                Brushes.Black, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
         }
         else
         {
 // Малюємо дугу в межах стартового та кінцевого кута 
             DrawArc(ShapeCmToPx(arc.Center.X), ShapeCmToPx(arc.Center.Y), CmToPx(radius), adjustedStartAngle,
-                adjustedEndAngle, Brushes.Black, LineThickness, matrixAffine, matrixProjective);
+                adjustedEndAngle, Brushes.Black, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
         }
     }
 
@@ -694,6 +797,30 @@ public partial class MainWindow : Window
         double sinA = Math.Sin(angleInRadians);
         double newX = center.X + (point.X - center.X) * cosA - (point.Y - center.Y) * sinA;
         double newY = center.Y + (point.X - center.X) * sinA + (point.Y - center.Y) * cosA;
+        return new Dot(newX, newY);
+    }
+
+    private Dot ReflectPoint(Dot point, double[][] reflectMatrix)
+    {
+        
+        double  newX = 2*RefX - point.X;
+        double  newY = 2*RefY - point.Y;
+        /*
+        double newX = reflectMatrix[0][0] * point.X + reflectMatrix[1][0] * point.Y +
+                      reflectMatrix[2][0];
+        double newY = reflectMatrix[0][1] * point.X + reflectMatrix[1][1] * point.Y +
+                      reflectMatrix[2][1];
+        */
+        return new Dot(newX, newY);
+    }
+
+    private Dot ScalePoint(Dot point, double[][] scaleMatrix)
+    {
+        double newX = scaleMatrix[0][0] * point.X + scaleMatrix[1][0] * point.Y +
+                      scaleMatrix[2][0];
+        double newY = scaleMatrix[0][1] * point.X + scaleMatrix[1][1] * point.Y +
+                      scaleMatrix[2][1];
+        
         return new Dot(newX, newY);
     }
 
