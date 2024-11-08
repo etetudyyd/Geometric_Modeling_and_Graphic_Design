@@ -10,7 +10,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="" />
+    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2_MarkupCompile.cache" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -45,6 +52,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/99dc9a5dcdf6a517f64da8d78ee7784cdbc98e266fca64dcc9d63c5f26b2b9e/ColumnDefinition.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/dimar/RiderProjects/Geometric_Modeling_and_Graphic_Design/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/MainWindow.xaml" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -189,6 +197,8 @@
       <workItem from="1730806557765" duration="9990000" />
       <workItem from="1730843696873" duration="12726000" />
       <workItem from="1730891576954" duration="7062000" />
+      <workItem from="1731083815549" duration="2985000" />
+      <workItem from="1731097566776" duration="3699000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -326,7 +336,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730899349617</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Create gridScale modification, pxpercm was set">
+      <option name="closed" value="true" />
+      <created>1731086316187</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1731086316187</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -353,7 +371,8 @@
     <MESSAGE value="Finished Version 2.0 Fixed Visual" />
     <MESSAGE value="Finished Lab1/ Creating Lab2" />
     <MESSAGE value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
-    <option name="LAST_COMMIT_MESSAGE" value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
+    <MESSAGE value="Create gridScale modification, pxpercm was set" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create gridScale modification, pxpercm was set" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -412,29 +431,29 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>31</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'Window_Loaded'">
-            <startOffsets>
-              <option value="677" />
-            </startOffsets>
-            <endOffsets>
-              <option value="678" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="13" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>24</line>
+          <line>32</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Constructor 'MainWindow'">
             <startOffsets>
-              <option value="554" />
+              <option value="774" />
             </startOffsets>
             <endOffsets>
-              <option value="555" />
+              <option value="775" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
+          <line>46</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigure'">
+            <startOffsets>
+              <option value="1201" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1202" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="15" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

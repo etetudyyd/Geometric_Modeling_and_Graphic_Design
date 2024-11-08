@@ -20,4 +20,28 @@ public class ShapeDrawer(Canvas canvas)
         
         canvas.Children.Add(wpfLine);
     }
+    
+    public void DrawAstroid(Astroid shape)
+    {
+        double prevX = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(0), 3);
+        double prevY = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(0), 3);
+
+        for (int i = 1; i <= shape.Segments; i++)
+        {
+            // Обчислюємо параметр t
+            double t = i * 2 * Math.PI / shape.Segments;
+
+            // Знаходимо поточні координати точки астроїди
+            double x = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(t), 3);
+            double y = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(t), 3);
+
+            // Малюємо лінію між попередньою і поточною точками
+            DrawLine(prevX, prevY, x, y, shape.Color, shape.Thickness);
+
+            // Оновлюємо координати для наступної ітерації
+            prevX = x;
+            prevY = y;
+        }
+    }
+
 }
