@@ -10,14 +10,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/CoordinateSystem.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/Dot.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
-    </list>
+    <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -195,7 +188,7 @@
       <workItem from="1730755009550" duration="991000" />
       <workItem from="1730806557765" duration="9990000" />
       <workItem from="1730843696873" duration="12726000" />
-      <workItem from="1730891576954" duration="6160000" />
+      <workItem from="1730891576954" duration="7062000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -325,7 +318,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730855727136</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic">
+      <option name="closed" value="true" />
+      <created>1730899349617</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1730899349617</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -351,7 +352,8 @@
     <MESSAGE value="Final Version" />
     <MESSAGE value="Finished Version 2.0 Fixed Visual" />
     <MESSAGE value="Finished Lab1/ Creating Lab2" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finished Lab1/ Creating Lab2" />
+    <MESSAGE value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
+    <option name="LAST_COMMIT_MESSAGE" value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

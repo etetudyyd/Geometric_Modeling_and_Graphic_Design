@@ -6,7 +6,6 @@ namespace Lab2.Core;
 
 public class ShapeDrawer(Canvas canvas)
 {
-    private readonly Canvas _canvas = canvas;
     public void DrawLine(double x1, double y1, double x2, double y2, Brush color, double thickness)
     {
         var wpfLine = new Line()
@@ -19,6 +18,6 @@ public class ShapeDrawer(Canvas canvas)
             StrokeThickness = thickness
         };
         
-        _canvas.Children.Add(wpfLine);
+        canvas.Children.Add(wpfLine);
     }
 }
