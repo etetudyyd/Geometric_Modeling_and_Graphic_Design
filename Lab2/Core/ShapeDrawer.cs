@@ -2,46 +2,65 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace Lab2.Core;
-
-public class ShapeDrawer(Canvas canvas)
+namespace Lab2.Core
 {
-    public void DrawLine(double x1, double y1, double x2, double y2, Brush color, double thickness)
+    public class ShapeDrawer
     {
-        var wpfLine = new Line()
+        private readonly Canvas _canvas;
+
+        public ShapeDrawer(Canvas canvas)
         {
-            X1 = x1,
-            Y1 = y1,
-            X2 = x2,
-            Y2 = y2,
-            Stroke = color,
-            StrokeThickness = thickness
-        };
+            _canvas = canvas;
+        }
+
+        public void DrawLine(double x1, double y1, double x2, double y2, Brush color, double thickness)
+        {
+            var wpfLine = new Line
+            {
+                X1 = x1,
+                Y1 = y1,
+                X2 = x2,
+                Y2 = y2,
+                Stroke = color,
+                StrokeThickness = thickness
+            };
+            _canvas.Children.Add(wpfLine);
+        }
+
+        public void DrawAstroid(Astroid shape)
+        {
+            double prevX = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(0), 3);
+            double prevY = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(0), 3);
+
+            for (int i = 1; i <= shape.Segments; i++)
+            {
+                double t = i * 2 * Math.PI / shape.Segments;
+                double x = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(t), 3);
+                double y = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(t), 3);
+
+                DrawLine(prevX, prevY, x, y, shape.Color, shape.Thickness);
+
+                prevX = x;
+                prevY = y;
+            }
+        }
         
-        canvas.Children.Add(wpfLine);
-    }
-    
-    public void DrawAstroid(Astroid shape)
-    {
-        double prevX = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(0), 3);
-        double prevY = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(0), 3);
-
-        for (int i = 1; i <= shape.Segments; i++)
+        public void DrawFigure(Astroid shape, CoordinateSystem coordinateSystem)
         {
-            // Обчислюємо параметр t
-            double t = i * 2 * Math.PI / shape.Segments;
+            // Clear the canvas for each frame to prevent overlapping
+            ClearCanvas();
 
-            // Знаходимо поточні координати точки астроїди
-            double x = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(t), 3);
-            double y = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(t), 3);
+            // Draw the coordinate system background
+            coordinateSystem.DrawCoordinateSystem();
 
-            // Малюємо лінію між попередньою і поточною точками
-            DrawLine(prevX, prevY, x, y, shape.Color, shape.Thickness);
+            // Draw the updated Astroid shape
+            DrawAstroid(shape);
+        }
 
-            // Оновлюємо координати для наступної ітерації
-            prevX = x;
-            prevY = y;
+
+        public void ClearCanvas()
+        {
+            _canvas.Children.Clear();
         }
     }
-
 }

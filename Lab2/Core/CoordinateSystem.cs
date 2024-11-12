@@ -1,75 +1,59 @@
+// CoordinateSystem.cs
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.TextFormatting;
 
-namespace Lab2.Core;
-
-public class CoordinateSystem(Canvas canvas, ShapeDrawer shapeDrawer)
+namespace Lab2.Core
 {
-    private readonly Canvas _canvas = canvas;
-    private readonly ShapeDrawer _shapeDrawer = shapeDrawer;
-
-    public double PxPerCm { get; set; } = 5;
-    private static readonly double LineThickness = 1;
-    private static readonly double AxisThickness = 3;
-    private double _gridlenght = 500;
-
-    public void ApplyCoordinateSystemTransformation()
+    public class CoordinateSystem
     {
-        TransformGroup transformGroup = new TransformGroup();
-        transformGroup.Children.Add(new ScaleTransform(1, -1));
-        transformGroup.Children.Add(new TranslateTransform(_canvas.ActualWidth/2, _canvas.ActualHeight/2));
-        _canvas.RenderTransform = transformGroup;
-    }
-    
-    public void DrawCoordinateSystem()
-    {
-        _canvas.Children.Clear();
+        private readonly Canvas _canvas;
+        private readonly ShapeDrawer _shapeDrawer;
+        public double PxPerCm { get; set; } = 5;
+        private const double LineThickness = 1;
+        private const double AxisThickness = 3;
+        private const double GridLength = 500;
 
-        double centerX = _canvas.ActualWidth / 2;
-        double centerY = _canvas.ActualHeight / 2;
-        double gridScale = 10;  // Масштаб сетки
-        double gridSize = PxPerCm * gridScale;  // Размер клетки
-        double cellCountX = _gridlenght;  // Количество клеток по оси X
-        double cellCountY = _gridlenght;  // Количество клеток по оси Y
-    
-        // Рисуем сетку и добавляем значения
-        for (double i = -cellCountX; i <= cellCountX; i++)
+        public CoordinateSystem(Canvas canvas, ShapeDrawer shapeDrawer)
         {
-            // Рисуем линии сетки по осям X и Y
-            _shapeDrawer.DrawLine(-centerX, i * gridSize, cellCountX * gridSize, i * gridSize,
-                Brushes.LightGray, LineThickness);
-            _shapeDrawer.DrawLine(i * gridSize, -centerY, i * gridSize, cellCountY * gridSize,
-                Brushes.LightGray, LineThickness);
-
-            // Добавляем текст в те точки, где значения сетки имеют смысл (например, целые числа)
-            if (i == 1)  // Пропускаем 0, т.к. это центральная линия, где оси пересекаются
-            {
-                // Создаем TextBlock и задаем его текст
-                TextBlock gridScaleXTextBlock = new TextBlock();
-                gridScaleXTextBlock.Text = (i * gridScale).ToString();
-                TextBlock gridScaleYTextBlock = new TextBlock();
-                gridScaleYTextBlock.Text = (i * gridScale).ToString();// Значение на сетке
-
-                // Устанавливаем позицию для текста
-                Canvas.SetLeft(gridScaleXTextBlock, i * gridSize);  // Позиция по оси X
-          
-                //Canvas.SetLeft(gridScaleYTextBlock, i * gridSize);  // Позиция по оси X
-                Canvas.SetTop(gridScaleYTextBlock, i * gridSize); 
-                // Позиция по оси Y, немного выше линии сетки
-
-                gridScaleXTextBlock.RenderTransform = new ScaleTransform(1, -1);
-                gridScaleYTextBlock.RenderTransform = new ScaleTransform(1, -1);
-                // Добавляем TextBlock на Canvas
-                _canvas.Children.Add(gridScaleXTextBlock);
-                _canvas.Children.Add(gridScaleYTextBlock);
-            }
+            _canvas = canvas;
+            _shapeDrawer = shapeDrawer;
         }
 
-        // Рисуем оси (основные оси X и Y)
-        _shapeDrawer.DrawLine(-centerX, 0, cellCountX * gridSize, 0,
-            Brushes.LimeGreen, AxisThickness);
-        _shapeDrawer.DrawLine(0, -centerY, 0, cellCountY * gridSize,
-            Brushes.Red, AxisThickness);
-    }
+        public void ApplyCoordinateSystemTransformation()
+        {
+            var transformGroup = new TransformGroup();
+            transformGroup.Children.Add(new ScaleTransform(1, -1));
+            transformGroup.Children.Add(new TranslateTransform(_canvas.ActualWidth / 2, _canvas.ActualHeight / 2));
+            _canvas.RenderTransform = transformGroup;
+        }
 
+        public void DrawCoordinateSystem()
+        {
+            _canvas.Children.Clear();
+
+            double centerX = _canvas.ActualWidth / 2;
+            double centerY = _canvas.ActualHeight / 2;
+            double gridScale = 10;
+            double gridSize = PxPerCm * gridScale;
+
+            for (double i = -GridLength; i <= GridLength; i++)
+            {
+                _shapeDrawer.DrawLine(-centerX, i * gridSize, GridLength * gridSize, i * gridSize, Brushes.LightGray, LineThickness);
+                _shapeDrawer.DrawLine(i * gridSize, -centerY, i * gridSize, GridLength * gridSize, Brushes.LightGray, LineThickness);
+
+                if (i != 0) 
+                {
+                    var gridScaleTextBlock = new TextBlock { Text = (i * gridScale).ToString() };
+                    Canvas.SetLeft(gridScaleTextBlock, centerX + i * gridSize - 10); // Adjusted for better alignment
+                    Canvas.SetTop(gridScaleTextBlock, centerY - 15); // Adjusted for better alignment
+                    gridScaleTextBlock.RenderTransform = new ScaleTransform(1, -1);
+                    _canvas.Children.Add(gridScaleTextBlock);
+                }
+            }
+
+            _shapeDrawer.DrawLine(-centerX, 0, GridLength * gridSize, 0, Brushes.LimeGreen, AxisThickness);
+            _shapeDrawer.DrawLine(0, -centerY, 0, GridLength * gridSize, Brushes.Red, AxisThickness);
+        }
+    }
 }

@@ -11,12 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Lab2/Core/Animation.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab2/Core/CoordinateSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/CoordinateSystem.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2_MarkupCompile.cache" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,13 +46,14 @@
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/coreclr/System.Private.CoreLib/src/System/RuntimeType.CoreCLR.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.CoreLib/src/System/Runtime/ExceptionServices/ExceptionDispatchInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.Uri/src/System/Uri.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/41b55a73ecec37407e264ceafaa271a56eea37e7cc5e533cd82c5164c6ebb4/ButtonBase.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/4bda76b5cc453e1edf5d5c754c4a8215edbd3d3e4f80706dcf4f52a4f68979/EventRoute.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7c1ab578e66a1b766b609c418417d9320b7743bbc9065d1639c5b570c87d3/DependencyObject.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7e36858460ded64f5578f2ac488ff1e5e994adda695aace5a89a07dcbd74fa2/ClrObjectRuntime.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/92f8a4d622ba1745f0d289a974deef58c0ca56af1231fe7efa4d2f575021d019/UIElement.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/99dc9a5dcdf6a517f64da8d78ee7784cdbc98e266fca64dcc9d63c5f26b2b9e/ColumnDefinition.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/dimar/RiderProjects/Geometric_Modeling_and_Graphic_Design/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/MainWindow.xaml" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -198,7 +199,12 @@
       <workItem from="1730843696873" duration="12726000" />
       <workItem from="1730891576954" duration="7062000" />
       <workItem from="1731083815549" duration="2985000" />
-      <workItem from="1731097566776" duration="3699000" />
+      <workItem from="1731097566776" duration="3905000" />
+      <workItem from="1731235354784" duration="5874000" />
+      <workItem from="1731277024968" duration="5972000" />
+      <workItem from="1731329201642" duration="7725000" />
+      <workItem from="1731364378915" duration="818000" />
+      <workItem from="1731407506791" duration="6356000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -344,7 +350,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731086316187</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="was drawed Shape TODO euclidian transformation">
+      <option name="closed" value="true" />
+      <created>1731102041378</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1731102041378</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -372,7 +386,8 @@
     <MESSAGE value="Finished Lab1/ Creating Lab2" />
     <MESSAGE value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
     <MESSAGE value="Create gridScale modification, pxpercm was set" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create gridScale modification, pxpercm was set" />
+    <MESSAGE value="was drawed Shape TODO euclidian transformation" />
+    <option name="LAST_COMMIT_MESSAGE" value="was drawed Shape TODO euclidian transformation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -430,30 +445,30 @@
           <option name="timeStamp" value="11" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>32</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Constructor 'MainWindow'">
-            <startOffsets>
-              <option value="774" />
-            </startOffsets>
-            <endOffsets>
-              <option value="775" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="14" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
+          <url>file://$PROJECT_DIR$/Lab2/Core/Animation.cs</url>
           <line>46</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigure'">
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\Core\Animation.cs" containingFunctionPresentation="Method 'AnimationStep'">
             <startOffsets>
-              <option value="1201" />
+              <option value="1488" />
             </startOffsets>
             <endOffsets>
-              <option value="1202" />
+              <option value="1489" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab2/Core/Animation.cs</url>
+          <line>26</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\Core\Animation.cs" containingFunctionPresentation="Method 'StartAnimation'">
+            <startOffsets>
+              <option value="861" />
+            </startOffsets>
+            <endOffsets>
+              <option value="862" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="16" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
