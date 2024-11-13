@@ -1,6 +1,7 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using Lab1Test.Core.Models;
 
 namespace Lab2.Core
 {
@@ -44,6 +45,31 @@ namespace Lab2.Core
                 prevY = y;
             }
         }
+
+        public void DrawDot(double x, double y, double radius, Brush color, double thickness)
+        {
+            Circle circle = new Circle(new Dot(x, y), radius);
+            
+            for (int i = 0; i < 360; ++i)
+            {
+                double rad1 = degToRad(i);
+                double rad2 = degToRad(i + 1);
+                Dot Pbeg = new Dot(
+                    circle.Center.X + radius * Math.Cos(rad1),
+                    circle.Center.Y + radius * Math.Sin(rad1)
+                );
+                Dot Pend = new Dot(
+                    circle.Center.X + radius * Math.Cos(rad2),
+                    circle.Center.Y - radius * Math.Sin(rad2)
+                );
+                DrawLine(Pbeg.X, Pbeg.Y, Pend.X, Pend.Y, color, thickness);
+            }
+        }
+        
+        private double degToRad(double degrees)
+        {
+            return degrees * (Math.PI / 180);
+        }
         
         public void DrawFigure(Astroid shape, CoordinateSystem coordinateSystem)
         {
@@ -56,6 +82,7 @@ namespace Lab2.Core
             // Draw the updated Astroid shape
             DrawAstroid(shape);
         }
+        
 
 
         public void ClearCanvas()

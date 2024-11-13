@@ -11,10 +11,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/Animation.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Lab2/Core/Circle.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab2/Core/Animation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/Animation.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/CoordinateSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/CoordinateSystem.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
     </list>
@@ -204,7 +203,7 @@
       <workItem from="1731277024968" duration="5972000" />
       <workItem from="1731329201642" duration="7725000" />
       <workItem from="1731364378915" duration="818000" />
-      <workItem from="1731407506791" duration="6356000" />
+      <workItem from="1731407506791" duration="9692000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -358,7 +357,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731102041378</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="Animation done">
+      <option name="closed" value="true" />
+      <created>1731420300331</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1731420300331</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -387,7 +394,8 @@
     <MESSAGE value="CoordinateSystem Lab2 was created. TODO follow the guide and draw graphic" />
     <MESSAGE value="Create gridScale modification, pxpercm was set" />
     <MESSAGE value="was drawed Shape TODO euclidian transformation" />
-    <option name="LAST_COMMIT_MESSAGE" value="was drawed Shape TODO euclidian transformation" />
+    <MESSAGE value="Animation done" />
+    <option name="LAST_COMMIT_MESSAGE" value="Animation done" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -456,19 +464,6 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="15" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab2/Core/Animation.cs</url>
-          <line>26</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\Core\Animation.cs" containingFunctionPresentation="Method 'StartAnimation'">
-            <startOffsets>
-              <option value="861" />
-            </startOffsets>
-            <endOffsets>
-              <option value="862" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="16" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

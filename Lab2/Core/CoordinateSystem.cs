@@ -41,15 +41,6 @@ namespace Lab2.Core
             {
                 _shapeDrawer.DrawLine(-centerX, i * gridSize, GridLength * gridSize, i * gridSize, Brushes.LightGray, LineThickness);
                 _shapeDrawer.DrawLine(i * gridSize, -centerY, i * gridSize, GridLength * gridSize, Brushes.LightGray, LineThickness);
-
-                if (i != 0) 
-                {
-                    var gridScaleTextBlock = new TextBlock { Text = (i * gridScale).ToString() };
-                    Canvas.SetLeft(gridScaleTextBlock, centerX + i * gridSize - 10); // Adjusted for better alignment
-                    Canvas.SetTop(gridScaleTextBlock, centerY - 15); // Adjusted for better alignment
-                    gridScaleTextBlock.RenderTransform = new ScaleTransform(1, -1);
-                    _canvas.Children.Add(gridScaleTextBlock);
-                }
             }
 
             _shapeDrawer.DrawLine(-centerX, 0, GridLength * gridSize, 0, Brushes.LimeGreen, AxisThickness);

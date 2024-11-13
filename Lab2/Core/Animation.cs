@@ -10,7 +10,7 @@ namespace Lab2.Core
         private double _minRadius;
         private double _maxRadius;
         private DispatcherTimer _animationTimer;
-        private double _animationRadiusIncrement = 5.0;  // Smaller increment for smoother animation
+        private double _animationRadiusIncrement = 1.0;  // Smaller increment for smoother animation
         private ShapeDrawer _shapeDrawer;
         private CoordinateSystem _coordinateSystem;
         private Astroid _astroid;
