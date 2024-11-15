@@ -28,23 +28,62 @@ namespace Lab2.Core
             _canvas.Children.Add(wpfLine);
         }
 
-        public void DrawAstroid(Astroid shape)
+        public void DrawRotatedAstroid(Astroid shape, Dot rotateCenter)
         {
+            // Кут обертання у радіанах
+            double angleRadians = shape.RotationAngle * Math.PI / 180;
+
+            // Матриця обертання
+            double cosAngle = Math.Cos(angleRadians);
+            double sinAngle = Math.Sin(angleRadians);
+
+            // Початкові координати астроїди
             double prevX = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(0), 3);
             double prevY = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(0), 3);
 
+            // Обчислення з урахуванням обертання
             for (int i = 1; i <= shape.Segments; i++)
             {
                 double t = i * 2 * Math.PI / shape.Segments;
+
+                // Координати точки астроїди
                 double x = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(t), 3);
                 double y = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(t), 3);
 
-                DrawLine(prevX, prevY, x, y, shape.Color, shape.Thickness);
+                // Перенесення до початку координат
+                double translatedX = x - rotateCenter.X;
+                double translatedY = y - rotateCenter.Y;
 
+                // Обертання навколо початку координат
+                double rotatedX = translatedX * cosAngle - translatedY * sinAngle;
+                double rotatedY = translatedX * sinAngle + translatedY * cosAngle;
+
+                // Повернення до вихідної системи координат
+                double finalX = rotatedX + rotateCenter.X;
+                double finalY = rotatedY + rotateCenter.Y;
+
+                // Аналогічно для попередньої точки
+                double prevTranslatedX = prevX - rotateCenter.X;
+                double prevTranslatedY = prevY - rotateCenter.Y;
+
+                double prevRotatedX = prevTranslatedX * cosAngle - prevTranslatedY * sinAngle;
+                double prevRotatedY = prevTranslatedX * sinAngle + prevTranslatedY * cosAngle;
+
+                double prevFinalX = prevRotatedX + rotateCenter.X;
+                double prevFinalY = prevRotatedY + rotateCenter.Y;
+
+                // Малювання лінії між обчисленими точками
+                DrawLine(MainWindow.CmToPx(prevFinalX), MainWindow.CmToPx(prevFinalY), MainWindow.CmToPx(finalX), MainWindow.CmToPx(finalY), shape.Color, shape.Thickness);
+
+                // Оновлення попередньої точки
                 prevX = x;
                 prevY = y;
             }
+
+            // Малювання центральної точки астроїди
+            DrawDot(shape.CenterX, shape.CenterY, 4, Brushes.Black, 1);
         }
+
 
         public void DrawDot(double x, double y, double radius, Brush color, double thickness)
         {
@@ -71,7 +110,7 @@ namespace Lab2.Core
             return degrees * (Math.PI / 180);
         }
         
-        public void DrawFigure(Astroid shape, CoordinateSystem coordinateSystem)
+        public void DrawAnimatedFigure(Astroid shape, CoordinateSystem coordinateSystem, Dot rotationCenter)
         {
             // Clear the canvas for each frame to prevent overlapping
             ClearCanvas();
@@ -80,7 +119,7 @@ namespace Lab2.Core
             coordinateSystem.DrawCoordinateSystem();
 
             // Draw the updated Astroid shape
-            DrawAstroid(shape);
+            DrawRotatedAstroid(shape, rotationCenter);
         }
         
 
