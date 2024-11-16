@@ -1,4 +1,5 @@
 using System;
+using System.Windows.Media;
 using System.Windows.Threading;
 
 namespace Lab2.Core
@@ -14,6 +15,7 @@ namespace Lab2.Core
         private CoordinateSystem _coordinateSystem;
         private Astroid _astroid;
         private Dot _rotationCenter;
+        private double _currentT;
 
         public Animation(Astroid astroid, ShapeDrawer shapeDrawer, CoordinateSystem coordinateSystem, Dot rotationCenter)
         {
@@ -23,6 +25,82 @@ namespace Lab2.Core
             _coordinateSystem = coordinateSystem;
             _rotationCenter = rotationCenter;
         }
+
+        public void StartPointAnimation(Astroid astroid, ShapeDrawer shapeDrawer)
+        {
+            _astroid = astroid;
+            _currentT = 0;
+            _animationTimer = null;
+
+            _animationTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(50) // Швидкість оновлення
+            };
+            _animationTimer.Tick += (sender, args) =>
+            {
+                // Очистити полотно
+                _coordinateSystem.DrawCoordinateSystem();
+                shapeDrawer.DrawRotatedAstroid(astroid, new Dot(0, 0)); // Малюємо фігуру
+
+                // Обчислення поточної точки
+                double x = astroid.CenterX + astroid.Radius * Math.Pow(Math.Cos(_currentT), 3);
+                double y = astroid.CenterY + astroid.Radius * Math.Pow(Math.Sin(_currentT), 3);
+
+                // Малюємо точку
+                shapeDrawer.DrawDot(MainWindow.CmToPx(x), MainWindow.CmToPx(y), 3, Brushes.Green, 1);
+
+                // Обчислення дотичної та нормалі
+                double tangentX = -3 * astroid.Radius * Math.Pow(Math.Cos(_currentT), 2) * Math.Sin(_currentT);
+                double tangentY = 3 * astroid.Radius * Math.Pow(Math.Sin(_currentT), 2) * Math.Cos(_currentT);
+
+                double normalX = -tangentY; // Нормаль перпендикулярна до дотичної
+                double normalY = tangentX;
+
+                double tangentLength = 1;
+
+                // Малюємо дотичну
+                shapeDrawer.DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x + tangentX * tangentLength),
+                    MainWindow.CmToPx(y + tangentY * tangentLength),
+                    Brushes.Red,
+                    1);
+
+                shapeDrawer.DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x - tangentX * tangentLength),
+                    MainWindow.CmToPx(y - tangentY * tangentLength),
+                    Brushes.Red,
+                    1);
+
+                // Малюємо нормаль
+                shapeDrawer.DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x + normalX * tangentLength),
+                    MainWindow.CmToPx(y + normalY * tangentLength),
+                    Brushes.Blue,
+                    1);
+
+                shapeDrawer.DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x - normalX * tangentLength),
+                    MainWindow.CmToPx(y - normalY * tangentLength),
+                    Brushes.Blue,
+                    1);
+
+                // Оновлюємо t
+                _currentT += 0.05; // Крок збільшення параметра t
+                if (_currentT > 2 * Math.PI)
+                    _currentT = 0; // Повторна анімація
+            };
+
+            _animationTimer.Start();
+        }
+
 
         public void StartAnimation(double minRadius, double maxRadius)
         {
@@ -66,8 +144,8 @@ namespace Lab2.Core
                 _astroid.CenterY,
                 _radius,
                 _astroid.RotationAngle
-                
             ), _coordinateSystem, _rotationCenter);
+            
         }
 
     }

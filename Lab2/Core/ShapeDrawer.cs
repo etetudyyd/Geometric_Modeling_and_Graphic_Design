@@ -83,6 +83,75 @@ namespace Lab2.Core
             // Малювання центральної точки астроїди
             DrawDot(shape.CenterX, shape.CenterY, 4, Brushes.Black, 1);
         }
+        
+        /*public void DrawDots(Astroid shape)
+        {
+            double prevX = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(0), 3);
+            double prevY = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(0), 3);
+
+            for (int i = 1; i <= 1; i++)
+            {
+                double t = i * 2 * Math.PI / shape.Segments;
+
+                // Поточна точка на кривій
+                double x = shape.CenterX + shape.Radius * Math.Pow(Math.Cos(t), 3);
+                double y = shape.CenterY + shape.Radius * Math.Pow(Math.Sin(t), 3);
+
+                // Обчислення похідних для дотичної
+                double dx = -3 * shape.Radius * Math.Pow(Math.Cos(t), 2) * Math.Sin(t);
+                double dy = 3 * shape.Radius * Math.Pow(Math.Sin(t), 2) * Math.Cos(t);
+
+                // Нормалізація вектора дотичної
+                double length = Math.Sqrt(dx * dx + dy * dy);
+                double tangentX = dx / length;
+                double tangentY = dy / length;
+
+                // Вектор нормалі (перпендикулярний до дотичної)
+                double normalX = -tangentY;
+                double normalY = tangentX;
+
+                // Малювання дотичної
+                double tangentLength = 10; // Довжина векторів для візуалізації
+                DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x + tangentX * tangentLength),
+                    MainWindow.CmToPx(y + tangentY * tangentLength),
+                    Brushes.Red,
+                    1);
+
+                // Малювання нормалі
+                DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x + normalX * tangentLength),
+                    MainWindow.CmToPx(y + normalY * tangentLength),
+                    Brushes.Blue,
+                    1);
+                
+                DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x - tangentX * tangentLength),
+                    MainWindow.CmToPx(y - tangentY * tangentLength),
+                    Brushes.Red,
+                    1);
+                
+                DrawLine(
+                    MainWindow.CmToPx(x),
+                    MainWindow.CmToPx(y),
+                    MainWindow.CmToPx(x - normalX * tangentLength),
+                    MainWindow.CmToPx(y - normalY * tangentLength),
+                    Brushes.Blue,
+                    1);
+                
+                DrawDot(MainWindow.CmToPx(x), MainWindow.CmToPx(y), 2, Brushes.GreenYellow, 1);
+
+                prevX = x;
+                prevY = y;
+            }
+        }
+*/
 
 
         public void DrawDot(double x, double y, double radius, Brush color, double thickness)

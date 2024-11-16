@@ -11,9 +11,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Lab2/Core/AstroidCalculations.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/Animation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/Animation.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
@@ -208,7 +218,8 @@
       <workItem from="1731407506791" duration="9692000" />
       <workItem from="1731512395448" duration="42000" />
       <workItem from="1731669266076" duration="5437000" />
-      <workItem from="1731703686468" duration="7195000" />
+      <workItem from="1731703686468" duration="12894000" />
+      <workItem from="1731751725420" duration="2766000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -378,7 +389,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731512423671</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="Added Rotation and Fixed Animation">
+      <option name="closed" value="true" />
+      <created>1731712311586</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1731712311586</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -409,7 +428,8 @@
     <MESSAGE value="was drawed Shape TODO euclidian transformation" />
     <MESSAGE value="Animation done" />
     <MESSAGE value="tech commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="tech commit" />
+    <MESSAGE value="Added Rotation and Fixed Animation" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Rotation and Fixed Animation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -468,29 +488,29 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>44</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigure'">
+          <line>68</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'StartAnimationButton_Click'">
             <startOffsets>
-              <option value="1381" />
+              <option value="2479" />
             </startOffsets>
             <endOffsets>
-              <option value="1382" />
+              <option value="2480" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="20" />
+          <option name="timeStamp" value="24" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>57</line>
-          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'ApplyRotateParameters_Click'">
+          <url>file://$PROJECT_DIR$/Lab2/Core/Animation.cs</url>
+          <line>29</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\Core\Animation.cs" containingFunctionPresentation="Method 'StartPointAnimation'">
             <startOffsets>
-              <option value="1991" />
+              <option value="1021" />
             </startOffsets>
             <endOffsets>
-              <option value="1992" />
+              <option value="1022" />
             </endOffsets>
           </properties>
-          <option name="timeStamp" value="21" />
+          <option name="timeStamp" value="25" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
