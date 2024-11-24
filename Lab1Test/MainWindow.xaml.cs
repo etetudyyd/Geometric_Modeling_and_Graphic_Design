@@ -55,8 +55,6 @@ public partial class MainWindow : Window
         DrawFigures();
     }
 
-    #region ApplySettings
-
     private void ApplySettings_Click(object sender, RoutedEventArgs e)
     {
         double.TryParse(LargeCircleDiametrInput.Text, out _largeCircleRadius);
@@ -197,8 +195,7 @@ public partial class MainWindow : Window
         DrawCoordinateSystem();
         DrawFigures();
     }
-
-    #endregion
+    
 
     private void Window_Loaded(object sender, RoutedEventArgs e)
     {
@@ -510,7 +507,7 @@ public partial class MainWindow : Window
         Circle rightCircle = new Circle(Or, _rightCircleRadius);
         Circle rotateDot = new Circle(p, 1);
         
-        DrawCircle(ShapeCmToPx(rotateDot.Center.X), ShapeCmToPx(rotateDot.Center.Y),
+        DrawCircle(ShapeCmToPx(rotateDot.Center.X), ShapeCmToPx(rotateDot.Center.Y), 
             CmToPx(rotateDot.Radius / _pxPerCm), Brushes.BlueViolet, LineThickness, matrixAffine, matrixProjective, scaleMatrix);
         
         DrawCircle(ShapeCmToPx(RefX), ShapeCmToPx(RefY),
@@ -805,12 +802,7 @@ public partial class MainWindow : Window
         
         double  newX = 2*RefX - point.X;
         double  newY = 2*RefY - point.Y;
-        /*
-        double newX = reflectMatrix[0][0] * point.X + reflectMatrix[1][0] * point.Y +
-                      reflectMatrix[2][0];
-        double newY = reflectMatrix[0][1] * point.X + reflectMatrix[1][1] * point.Y +
-                      reflectMatrix[2][1];
-        */
+        
         return new Dot(newX, newY);
     }
 
@@ -833,10 +825,8 @@ public partial class MainWindow : Window
         double y2 = ShapeCmToPx(center.Y) + CmToPx(radius) * Math.Sin(endAngle * Math.PI / 180);
         return (new Dot(x1, y1), new Dot(x2, y2));
     }
-
-    #endregion
-
-    #region Convartations
+    
+    
 
     private static double CmToPx(double coord)
     {

@@ -4,15 +4,24 @@
     <projectFile>Lab1/Lab1.csproj</projectFile>
     <projectFile>Lab1Test/Lab1Test.csproj</projectFile>
     <projectFile>Lab2/Lab2.csproj</projectFile>
+    <projectFile>Lab3/Lab3.csproj</projectFile>
     <projectFile>Test/Test.csproj</projectFile>
+    <projectFile>kriva5poryadku/kriva5poryadku.csproj</projectFile>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Lab2/Core/AstroidCalculations.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Lab3/Core/LineConnection.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" beforeDir="false" afterPath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Arc.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Circle.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Dot.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Core/Models/Line.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/Lab1Test.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/Lab1Test.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/bin/Debug/net8.0-windows/Lab1Test.pdb" afterDir="false" />
@@ -24,8 +33,6 @@
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/ref/Lab1Test.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/refint/Lab1Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab2/Core/Animation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/Animation.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/Astroid.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/Core/ShapeDrawer.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -56,6 +63,7 @@
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/coreclr/System.Private.CoreLib/src/System/RuntimeType.CoreCLR.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.CoreLib/src/System/Runtime/ExceptionServices/ExceptionDispatchInfo.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.Uri/src/System/Uri.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/1a88b4a860176dd5f825206bbebf3ee3d44ff3f058ceed9eb693c1eaa018/RoutedEventArgs.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/41b55a73ecec37407e264ceafaa271a56eea37e7cc5e533cd82c5164c6ebb4/ButtonBase.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/4bda76b5cc453e1edf5d5c754c4a8215edbd3d3e4f80706dcf4f52a4f68979/EventRoute.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/7c1ab578e66a1b766b609c418417d9320b7743bbc9065d1639c5b570c87d3/DependencyObject.cs" root0="SKIP_HIGHLIGHTING" />
@@ -64,7 +72,6 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/99dc9a5dcdf6a517f64da8d78ee7784cdbc98e266fca64dcc9d63c5f26b2b9e/ColumnDefinition.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Lab1/obj/Debug/net8.0-windows/App.g.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/dimar/RiderProjects/Geometric_Modeling_and_Graphic_Design/Lab2/Core/Animation.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/MainWindow.xaml" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
@@ -82,30 +89,32 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.Lab1.executor": "Run",
-    ".NET Project.Lab1Test.executor": "Run",
-    ".NET Project.Lab2.executor": "Debug",
-    ".NET Project.Test.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.Lab1.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab1Test.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab2.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab3.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Test.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.kriva5poryadku.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "rider.external.source.directories": [
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache",
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache",
-      "C:\\Users\\dimar\\AppData\\Local\\Symbols\\src"
+  &quot;keyToStringList&quot;: {
+    &quot;rider.external.source.directories&quot;: [
+      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache&quot;,
+      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache&quot;,
+      &quot;C:\\Users\\dimar\\AppData\\Local\\Symbols\\src&quot;
     ]
   }
-}]]></component>
-  <component name="RunManager" selected=".NET Project.Lab2">
+}</component>
+  <component name="RunManager" selected=".NET Project.kriva5poryadku">
     <configuration name="Lab1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
       <option name="PROGRAM_PARAMETERS" value="" />
@@ -151,6 +160,42 @@
       <option name="USE_MONO" value="0" />
       <option name="RUNTIME_ARGUMENTS" value="" />
       <option name="PROJECT_PATH" value="$PROJECT_DIR$/Lab2/Lab2.csproj" />
+      <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
+      <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
+      <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
+      <option name="PROJECT_KIND" value="DotNetCore" />
+      <option name="PROJECT_TFM" value="" />
+      <method v="2">
+        <option name="Build" />
+      </method>
+    </configuration>
+    <configuration name="Lab3" type="DotNetProject" factoryName=".NET Project">
+      <option name="EXE_PATH" value="" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="USE_MONO" value="0" />
+      <option name="RUNTIME_ARGUMENTS" value="" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/Lab3/Lab3.csproj" />
+      <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
+      <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
+      <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
+      <option name="PROJECT_KIND" value="DotNetCore" />
+      <option name="PROJECT_TFM" value="" />
+      <method v="2">
+        <option name="Build" />
+      </method>
+    </configuration>
+    <configuration name="kriva5poryadku" type="DotNetProject" factoryName=".NET Project">
+      <option name="EXE_PATH" value="" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="USE_MONO" value="0" />
+      <option name="RUNTIME_ARGUMENTS" value="" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/kriva5poryadku/kriva5poryadku.csproj" />
       <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
       <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
       <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
@@ -219,7 +264,18 @@
       <workItem from="1731512395448" duration="42000" />
       <workItem from="1731669266076" duration="5437000" />
       <workItem from="1731703686468" duration="12894000" />
-      <workItem from="1731751725420" duration="2766000" />
+      <workItem from="1731751725420" duration="4602000" />
+      <workItem from="1731912239119" duration="3008000" />
+      <workItem from="1731931508912" duration="6080000" />
+      <workItem from="1731960532393" duration="9149000" />
+      <workItem from="1732017683749" duration="2687000" />
+      <workItem from="1732025248270" duration="2116000" />
+      <workItem from="1732051350248" duration="134000" />
+      <workItem from="1732052836419" duration="5613000" />
+      <workItem from="1732094761809" duration="1000" />
+      <workItem from="1732322409909" duration="335000" />
+      <workItem from="1732374022652" duration="4587000" />
+      <workItem from="1732457001610" duration="438000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -397,7 +453,15 @@
       <option name="project" value="LOCAL" />
       <updated>1731712311586</updated>
     </task>
-    <option name="localTasksCounter" value="23" />
+    <task id="LOCAL-00023" summary="Lab2 Finished Version">
+      <option name="closed" value="true" />
+      <created>1731757208428</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1731757208428</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -429,7 +493,8 @@
     <MESSAGE value="Animation done" />
     <MESSAGE value="tech commit" />
     <MESSAGE value="Added Rotation and Fixed Animation" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Rotation and Fixed Animation" />
+    <MESSAGE value="Lab2 Finished Version" />
+    <option name="LAST_COMMIT_MESSAGE" value="Lab2 Finished Version" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -462,39 +527,39 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>457</line>
+          <line>454</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
             <startOffsets>
-              <option value="16853" />
+              <option value="16815" />
             </startOffsets>
             <endOffsets>
-              <option value="16854" />
+              <option value="16816" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="9" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
-          <line>803</line>
+          <line>800</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'ReflectPoint'">
             <startOffsets>
-              <option value="33632" />
+              <option value="33595" />
             </startOffsets>
             <endOffsets>
-              <option value="33633" />
+              <option value="33596" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="11" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Lab2/MainWindow.xaml.cs</url>
-          <line>68</line>
+          <line>75</line>
           <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab2\MainWindow.xaml.cs" containingFunctionPresentation="Method 'StartAnimationButton_Click'">
             <startOffsets>
-              <option value="2479" />
+              <option value="2864" />
             </startOffsets>
             <endOffsets>
-              <option value="2480" />
+              <option value="2865" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="24" />
@@ -511,6 +576,19 @@
             </endOffsets>
           </properties>
           <option name="timeStamp" value="25" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Lab1Test/MainWindow.xaml.cs</url>
+          <line>667</line>
+          <properties documentPath="C:\Users\dimar\RiderProjects\Geometric_Modeling_and_Graphic_Design\Lab1Test\MainWindow.xaml.cs" containingFunctionPresentation="Method 'DrawFigures'">
+            <startOffsets>
+              <option value="27292" />
+            </startOffsets>
+            <endOffsets>
+              <option value="27313" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="26" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

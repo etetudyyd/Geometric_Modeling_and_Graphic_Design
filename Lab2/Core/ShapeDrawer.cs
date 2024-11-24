@@ -81,7 +81,7 @@ namespace Lab2.Core
             }
 
             // Малювання центральної точки астроїди
-            DrawDot(shape.CenterX, shape.CenterY, 4, Brushes.Black, 1);
+            DrawDot(MainWindow.CmToPx(shape.CenterX), MainWindow.CmToPx(shape.CenterY), 4, Brushes.Black, 1);
         }
         
         /*public void DrawDots(Astroid shape)
