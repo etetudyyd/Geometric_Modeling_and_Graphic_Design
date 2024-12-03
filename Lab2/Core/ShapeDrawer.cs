@@ -73,7 +73,8 @@ namespace Lab2.Core
                 double prevFinalY = prevRotatedY + rotateCenter.Y;
 
                 // Малювання лінії між обчисленими точками
-                DrawLine(MainWindow.CmToPx(prevFinalX), MainWindow.CmToPx(prevFinalY), MainWindow.CmToPx(finalX), MainWindow.CmToPx(finalY), shape.Color, shape.Thickness);
+                DrawLine(MainWindow.CmToPx(prevFinalX), MainWindow.CmToPx(prevFinalY), MainWindow.CmToPx(finalX),
+                    MainWindow.CmToPx(finalY), shape.Color, shape.Thickness);
 
                 // Оновлення попередньої точки
                 prevX = x;
