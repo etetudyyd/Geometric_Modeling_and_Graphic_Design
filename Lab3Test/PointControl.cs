@@ -30,8 +30,8 @@ public class PointControl
         {
             Visual = new Ellipse
             {
-                Width = 5,
-                Height = 5,
+                Width = 6,
+                Height = 6,
                 Fill = Brushes.Green
             };
         }
