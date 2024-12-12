@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
@@ -11,18 +12,21 @@ public class PointControl
     
     public bool IsConnection { get; set; }
     public Ellipse Visual { get; set; }
+    
+    public Canvas DrawingCanvas { get; set; }
 
     public PointControl(double x, double y, bool isConnection, Canvas canvas)
     {
         X = x;
         Y = y;
+        DrawingCanvas = canvas;
 
         if (isConnection)
         {
             Visual = new Ellipse
             {
-                Width = 7,
-                Height = 7,
+                Width = 10,
+                Height = 10,
                 Fill = Brushes.Black
             };
         }
@@ -30,8 +34,8 @@ public class PointControl
         {
             Visual = new Ellipse
             {
-                Width = 6,
-                Height = 6,
+                Width = 8,
+                Height = 8,
                 Fill = Brushes.Green
             };
         }
@@ -39,6 +43,17 @@ public class PointControl
         Canvas.SetLeft(Visual, X - Visual.Width / 2);
         Canvas.SetTop(Visual, Y - Visual.Height / 2);
         canvas.Children.Add(Visual);
+    }
+    
+    public static Point operator +(PointControl p1, PointControl p2)
+    {
+        return new Point(p1.X + p2.X, p1.Y + p2.Y);
+    }
+
+    // Перевантаження оператора -
+    public static Point operator -(PointControl p1, PointControl p2)
+    {
+        return new Point(p1.X - p2.X, p1.Y - p2.Y);
     }
 
 
