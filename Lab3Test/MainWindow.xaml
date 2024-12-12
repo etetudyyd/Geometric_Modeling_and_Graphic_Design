@@ -63,6 +63,9 @@
                     VerticalAlignment="Top" 
                     Margin="10" />
            
+            <CheckBox Margin="10" FontSize="10" Name="SmoothCheckBox" IsChecked="False" >
+                    <TextBlock MaxWidth="100" TextWrapping="Wrap">Гладкість 2 порядку при редагуванні</TextBlock>
+            </CheckBox>
         </StackPanel>
         
     </Grid>

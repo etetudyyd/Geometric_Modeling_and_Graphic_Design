@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "kriva5poryadku", "kriva5por
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab3Test", "Lab3Test\Lab3Test.csproj", "{07C22097-7148-442D-AF73-79D76AE3E101}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab4", "Lab4\Lab4.csproj", "{7A908122-1731-492B-A97B-F333C4B4460C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{07C22097-7148-442D-AF73-79D76AE3E101}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{07C22097-7148-442D-AF73-79D76AE3E101}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{07C22097-7148-442D-AF73-79D76AE3E101}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A908122-1731-492B-A97B-F333C4B4460C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A908122-1731-492B-A97B-F333C4B4460C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A908122-1731-492B-A97B-F333C4B4460C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A908122-1731-492B-A97B-F333C4B4460C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
