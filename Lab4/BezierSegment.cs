@@ -56,6 +56,17 @@ public class BezierSegment
         return new Point(X, Y);
     }
     
+    public void Update(Point p0, Point p1, Point p2, Point p3, Point p4, Point p5)
+    {
+        P0 = p0;
+        P1 = p1;
+        P2 = p2;
+        P3 = p3;
+        P4 = p4;
+        P5 = p5;
+        Draw(); // Перемалювати криву
+    }
+    
     public void Draw()
     {
         CurveLine.Points.Clear();
@@ -80,6 +91,6 @@ public class BezierSegment
     
     private static double DistanceBetween(Point p1, Point p2)
     {
-        return Math.Sqrt(Math.Pow(p2.X - p1.X, 2) + Math.Pow(p2.Y - p1.Y, 2));
+        return Sqrt(Pow(p2.X - p1.X, 2) + Pow(p2.Y - p1.Y, 2));
     }
 }

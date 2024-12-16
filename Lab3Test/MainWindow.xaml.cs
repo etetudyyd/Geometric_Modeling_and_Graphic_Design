@@ -1,13 +1,7 @@
-﻿﻿using System.Text;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
@@ -31,6 +25,7 @@ public partial class MainWindow : Window
     
     public MainWindow()
     {
+        
         InitializeComponent();
         
         InitializePoints();
@@ -180,6 +175,8 @@ public partial class MainWindow : Window
         GenerateCurvePoints(point26, point29);
         GenerateCurvePoints(point27, point29);
         Points.Add(point30);
+        
+        WritePointsToFile(Points, "C:\\Users\\dimar\\RiderProjects\\Geometric_Modeling_and_Graphic_Design\\Lab3Test\\points.txt");
 
         foreach (var point in Points)
         {
@@ -248,12 +245,12 @@ private void Animation()
                     
                         var arcPoints = new List<PointControl>
                         {
-                            finalPointList[i - 5],
-                            finalPointList[i - 4], // Точка 1
-                            finalPointList[i - 3], // Точка 2
-                            finalPointList[i - 2], // Точка 3
-                            finalPointList[i - 1], // Точка 4
-                            finalPointList[i]      // Точка 5
+                            finalPointList[i],
+                            finalPointList[i - 1], // Точка 1
+                            finalPointList[i - 2], // Точка 2
+                            finalPointList[i - 3], // Точка 3
+                            finalPointList[i - 4], // Точка 4
+                            finalPointList[i - 5]      // Точка 5
                         };
             
                     CreateCurve(arcPoints); 
@@ -463,6 +460,28 @@ private void Animation()
         return points;
     }
 
+    static void WritePointsToFile(List<PointControl> points, string filePath)
+    {
+        try
+        {
+            // Створюємо StreamWriter для запису в файл
+            using (StreamWriter writer = new StreamWriter(filePath))
+            {
+                foreach (var point in points)
+                {
+                    // Записуємо координати кожної точки у файл
+                    writer.WriteLine($"{point.X},{point.Y}");
+                }
+            }
+
+            Console.WriteLine("Точки успішно записані у файл.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Сталася помилка: {ex.Message}");
+        }
+    }
+    
     private void DrawingCanvas_MouseMove(object sender, MouseEventArgs e)
     {
         var mousePosition = e.GetPosition(DrawingCanvas);
@@ -484,49 +503,88 @@ private void Animation()
         {
             selectedPoint = Points.First(p => p.Visual == ellipse);
             isDragging = true;
+            DraggingPoint = ellipse;
             lastPosition = e.GetPosition(DrawingCanvas);
             ellipse.CaptureMouse();
         }
     }
 
-    private void RemoveAllLinesFromCanvas(Canvas canvas)
-    {
-        // Створюємо список для збереження ліній, які потрібно видалити
-        var linesToRemove = new List<UIElement>();
-
-        // Перебираємо всі дочірні елементи Canvas
-        foreach (var child in canvas.Children)
-        {
-            if (child is Line) // Перевіряємо, чи це елемент типу Line
-            {
-                linesToRemove.Add(child as UIElement);
-            }
-        }
-
-        // Видаляємо всі знайдені лінії
-        foreach (var line in linesToRemove)
-        {
-            canvas.Children.Remove(line);
-        }
-    }
+    public Ellipse DraggingPoint { get; set; }
 
 
+   
+    
     private void Point_MouseMove(object sender, MouseEventArgs e)
     {
         if (isDragging && selectedPoint != null)
         {
+           
             Point currentPosition = e.GetPosition(DrawingCanvas);
             double offsetX = currentPosition.X - lastPosition.X;
             double offsetY = currentPosition.Y - lastPosition.Y;
 
             selectedPoint.UpdatePosition(selectedPoint.X + offsetX, selectedPoint.Y + offsetY);
             lastPosition = currentPosition;
-
+            
+            
             // Оновлюємо всі криві
             foreach (var curve in Curves)
             {
                 curve.Draw();
             }
+        }
+    }
+
+    private void EnsureSmoothness(int updatedIndex)
+    {
+
+        int index = updatedIndex;
+
+        while (updatedIndex > 5)
+        {
+            updatedIndex -= 5;
+        }
+
+        for (int i = 1; i < Curves.Count - 1; i++)
+        {
+            var previusCurve = Curves[i - 1];
+            var thisCurve = Curves[i];
+            var nextCurve = Curves[i + 1];
+
+            Vector tangent;
+
+            if (updatedIndex == 4)
+            {
+                // Друга умова гладкості: напрямок та довжина дотичних
+                tangent = new Vector(thisCurve.ControlPoints[5].X - thisCurve.ControlPoints[4].X,
+                    thisCurve.ControlPoints[5].Y - thisCurve.ControlPoints[4].Y);
+                // Дотична до першої кривої
+                Points[index + 2] = new PointControl(nextCurve.ControlPoints[0].X + tangent.X,
+                    nextCurve.ControlPoints[0].Y + tangent.Y,
+                    nextCurve.ControlPoints[1].IsConnection, DrawingCanvas); // Коригуємо r4^(2)
+            }
+
+            if (updatedIndex == 1)
+            {
+                // Друга умова гладкості: напрямок та довжина дотичних
+                tangent = new Vector(thisCurve.ControlPoints[0].X - thisCurve.ControlPoints[1].X,
+                    thisCurve.ControlPoints[0].Y - thisCurve.ControlPoints[1].Y);
+
+                Console.WriteLine($"id-4 {Points[index - 2].X} ; {Points[index - 2].Y}");
+                Console.WriteLine($"id-2 {Points[index + 2].X} ; {Points[index + 2].Y}");
+                // Дотична до першої кривої
+
+                Points[index - 2] = new PointControl(previusCurve.ControlPoints[0].X - tangent.X
+                    , previusCurve.ControlPoints[0].Y - tangent.Y,
+                    previusCurve.ControlPoints[4].IsConnection, DrawingCanvas); // Коригуємо r4^(2)
+
+                Console.WriteLine(
+                    $"id-4 final {Points[index - 2].X} ; {Points[index - 2].Y}"); // Дотична до першої кривої
+                Console.WriteLine(
+                    $"id-2 final {Points[index + 2].X} ; {Points[index + 2].Y}"); // Дотична до першої кривої
+
+            }
+
         }
     }
 
