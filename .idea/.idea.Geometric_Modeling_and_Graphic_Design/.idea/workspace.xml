@@ -10,16 +10,13 @@
     <projectFile>Test/Test.csproj</projectFile>
     <projectFile>kriva5poryadku/kriva5poryadku.csproj</projectFile>
     <projectFile>lr4/lr4.csproj</projectFile>
+    <projectFile>lr7/lr7.csproj</projectFile>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/lr4/BezierCurves.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lr4/Image/computer.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lr4/Transformations.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lr4/points.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" beforeDir="false" afterPath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
@@ -28,39 +25,23 @@
       <change beforePath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2.AssemblyInfoInputs.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab3/obj/Debug/net8.0-windows/Lab3.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3/obj/Debug/net8.0-windows/Lab3.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab3/obj/Debug/net8.0-windows/Lab3.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3/obj/Debug/net8.0-windows/Lab3.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/MainWindow.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/bin/Debug/net8.0-windows/Lab3Test.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/Lab3Test.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/ref/Lab3Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/ref/Lab3Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/refint/Lab3Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab3Test/obj/Debug/net8.0-windows/refint/Lab3Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/BezierSegment.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/BezierSegment.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/MainWindow.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab3Test.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/bin/Debug/net8.0-windows/Lab4.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4.sourcelink.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4_MarkupCompile.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/Lab4_MarkupCompile.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/MainWindow.baml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/ref/Lab4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/ref/Lab4.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/refint/Lab4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Lab4/obj/Debug/net8.0-windows/refint/Lab4.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/kriva5poryadku.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/kriva5poryadku.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/kriva5poryadku.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/kriva5poryadku.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.exe" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/bin/Debug/net8.0-windows/lr4.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/ref/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/ref/lr4.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/refint/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/refint/lr4.dll" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,6 +77,7 @@
     <setting file="file://$USER_HOME$/AppData/Local/Symbols/src/dotnet/runtime/087e15321bb712ef6fe8b0ba6f8bd12facf92629/src/libraries/System.Private.Uri/src/System/Uri.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/1a88b4a860176dd5f825206bbebf3ee3d44ff3f058ceed9eb693c1eaa018/RoutedEventArgs.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/1bfdcd477725b4455d3bac55f5903b1bb3a7f5739acf52dfb1a657b79db76/ArcSegment.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/38ad98c9d60c1739a82dce92fa559af31b833496d8d3fba4a86361ff05bf017/XamlReader.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/41b55a73ecec37407e264ceafaa271a56eea37e7cc5e533cd82c5164c6ebb4/ButtonBase.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/4bcd7de5db06a7e43a940c7d0ccad55d8c8b846cbccaf76122ae22f7c2be58/BezierSegment.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/4bda76b5cc453e1edf5d5c754c4a8215edbd3d3e4f80706dcf4f52a4f68979/EventRoute.cs" root0="SKIP_HIGHLIGHTING" />
@@ -110,6 +92,7 @@
     <setting file="file://$PROJECT_DIR$/Test/MainWindow.xaml" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Test/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -135,7 +118,8 @@
     ".NET Project.Lab4.executor": "Run",
     ".NET Project.Test.executor": "Run",
     ".NET Project.kriva5poryadku.executor": "Run",
-    ".NET Project.lr4.executor": "Debug",
+    ".NET Project.lr4.executor": "Run",
+    ".NET Project.lr7.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "master",
     "node.js.detected.package.eslint": "true",
@@ -153,7 +137,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected=".NET Project.lr4">
+  <component name="RunManager" selected=".NET Project.lr7">
     <configuration name="Lab1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
       <option name="PROGRAM_PARAMETERS" value="" />
@@ -298,6 +282,24 @@
         <option name="Build" />
       </method>
     </configuration>
+    <configuration name="lr7" type="DotNetProject" factoryName=".NET Project">
+      <option name="EXE_PATH" value="" />
+      <option name="PROGRAM_PARAMETERS" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="USE_MONO" value="0" />
+      <option name="RUNTIME_ARGUMENTS" value="" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/lr7/lr7.csproj" />
+      <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
+      <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
+      <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
+      <option name="PROJECT_KIND" value="DotNetCore" />
+      <option name="PROJECT_TFM" value="" />
+      <method v="2">
+        <option name="Build" />
+      </method>
+    </configuration>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -394,7 +396,8 @@
       <workItem from="1733993124778" duration="3976000" />
       <workItem from="1734120031876" duration="16025000" />
       <workItem from="1734297797491" duration="8172000" />
-      <workItem from="1734370278012" duration="5177000" />
+      <workItem from="1734370278012" duration="8542000" />
+      <workItem from="1734397322769" duration="2081000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -644,7 +647,15 @@
       <option name="project" value="LOCAL" />
       <updated>1733964952626</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="lr4 finished version">
+      <option name="closed" value="true" />
+      <created>1734381505689</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1734381505689</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -654,8 +665,6 @@
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Alocation accepted" />
-    <MESSAGE value="Net Affines transformaetion accepted. TODO Dot of figure turn into martix and use affine matrix to dislocate it" />
     <MESSAGE value="Affine almost done. Need to affine circle and arcs" />
     <MESSAGE value="Affine correction" />
     <MESSAGE value="skip" />
@@ -679,7 +688,9 @@
     <MESSAGE value="Finished version lab3" />
     <MESSAGE value="Finished 3 lab" />
     <MESSAGE value="TODO lr4" />
-    <option name="LAST_COMMIT_MESSAGE" value="TODO lr4" />
+    <MESSAGE value="Merge remote-tracking branch 'origin/master'" />
+    <MESSAGE value="lr4 finished version" />
+    <option name="LAST_COMMIT_MESSAGE" value="lr4 finished version" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -14,6 +14,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab4", "Lab4\Lab4.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "lr4", "lr4\lr4.csproj", "{07D63318-676B-4647-AA82-A5D7093D7528}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "lr7", "lr7\lr7.csproj", "{68F72AC5-C6AA-4183-9C57-B699DE76F47C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -48,5 +50,9 @@ Global
 		{07D63318-676B-4647-AA82-A5D7093D7528}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{07D63318-676B-4647-AA82-A5D7093D7528}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{07D63318-676B-4647-AA82-A5D7093D7528}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68F72AC5-C6AA-4183-9C57-B699DE76F47C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68F72AC5-C6AA-4183-9C57-B699DE76F47C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68F72AC5-C6AA-4183-9C57-B699DE76F47C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68F72AC5-C6AA-4183-9C57-B699DE76F47C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
