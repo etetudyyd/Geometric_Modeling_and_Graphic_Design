@@ -18,7 +18,6 @@
   <component name="ChangeListManager">
     <list default="true" id="38cf3c92-857a-46ed-86cd-5f5eecd400b5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Geometric_Modeling_and_Graphic_Design/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" beforeDir="false" afterPath="$PROJECT_DIR$/Geometric_Modeling_and_Graphic_Design.sln" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Lab1Test/obj/Debug/net8.0-windows/Lab1Test.AssemblyInfoInputs.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Lab2/obj/Debug/net8.0-windows/Lab2.AssemblyInfo.cs" afterDir="false" />
@@ -42,6 +41,28 @@
       <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/lr4.sourcelink.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/ref/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/ref/lr4.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/refint/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/refint/lr4.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/MainWindow.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/MainWindow.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.exe" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr4.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.exe" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/bin/Debug/net8.0-windows/lr7.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/MainWindow.baml" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/MainWindow.baml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/MainWindow.g.cs" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/MainWindow.g.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/apphost.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.g.resources" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.g.resources" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.sourcelink.json" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7.sourcelink.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/lr7_MarkupCompile.lref" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/ref/lr7.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/ref/lr7.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/refint/lr7.dll" beforeDir="false" afterPath="$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/refint/lr7.dll" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,6 +114,7 @@
     <setting file="file://$PROJECT_DIR$/Test/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/kriva5poryadku/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/lr4/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/lr7/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -108,35 +130,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.Lab1.executor": "Run",
-    ".NET Project.Lab1Test.executor": "Run",
-    ".NET Project.Lab2.executor": "Run",
-    ".NET Project.Lab3.executor": "Run",
-    ".NET Project.Lab3Test.executor": "Run",
-    ".NET Project.Lab4.executor": "Run",
-    ".NET Project.Test.executor": "Run",
-    ".NET Project.kriva5poryadku.executor": "Run",
-    ".NET Project.lr4.executor": "Run",
-    ".NET Project.lr7.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.Lab1.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab1Test.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab2.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab3.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab3Test.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Lab4.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.Test.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.kriva5poryadku.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.lr4.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.lr7.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "rider.external.source.directories": [
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache",
-      "C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache",
-      "C:\\Users\\dimar\\AppData\\Local\\Symbols\\src"
+  &quot;keyToStringList&quot;: {
+    &quot;rider.external.source.directories&quot;: [
+      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\DecompilerCache&quot;,
+      &quot;C:\\Users\\dimar\\AppData\\Roaming\\JetBrains\\Rider2024.1\\resharper-host\\SourcesCache&quot;,
+      &quot;C:\\Users\\dimar\\AppData\\Local\\Symbols\\src&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Project.lr7">
     <configuration name="Lab1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -398,6 +420,8 @@
       <workItem from="1734297797491" duration="8172000" />
       <workItem from="1734370278012" duration="8542000" />
       <workItem from="1734397322769" duration="2081000" />
+      <workItem from="1734526189411" duration="91000" />
+      <workItem from="1734650183777" duration="5667000" />
     </task>
     <task id="LOCAL-00001" summary="TODO: Struct lines by lenght and coords">
       <option name="closed" value="true" />
@@ -655,7 +679,15 @@
       <option name="project" value="LOCAL" />
       <updated>1734381505689</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="lr_7 todo">
+      <option name="closed" value="true" />
+      <created>1734526255410</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1734526255410</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -665,7 +697,6 @@
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Affine almost done. Need to affine circle and arcs" />
     <MESSAGE value="Affine correction" />
     <MESSAGE value="skip" />
     <MESSAGE value="Revers tranform Y and correcting netXY" />
@@ -690,7 +721,8 @@
     <MESSAGE value="TODO lr4" />
     <MESSAGE value="Merge remote-tracking branch 'origin/master'" />
     <MESSAGE value="lr4 finished version" />
-    <option name="LAST_COMMIT_MESSAGE" value="lr4 finished version" />
+    <MESSAGE value="lr_7 todo" />
+    <option name="LAST_COMMIT_MESSAGE" value="lr_7 todo" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

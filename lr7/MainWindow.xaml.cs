@@ -1,113 +1,122 @@
-﻿using System.Text;
+﻿using System;
+using System.Collections.Generic;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
-using lr4;
 
-namespace lr7;
-
-public partial class MainWindow : Window
+namespace lr7
 {
-        private List<Line> Lines = new List<Line>();
-        private double _angle = 60; // Кут повороту
-        private double _currentAngle = 0; // Початковий напрямок
-        private Point _currentPosition; // Початкова позиція для малювання
-        private double CenterX;
-        private double CenterY;
-        private double MouseDX = 0;
-        private double MouseDY = 0;
-        
-        
+    public partial class MainWindow : Window
+    {
+        private const double Angle = 22.5; // Кут повороту в градусах
 
-        public double GRIDNUM
-        {
-            get => gridnum;
-
-            set
-            {
-                if (value > 0)
-                    gridnum = value;
-            }
-        }
-        private double gridnum = 50;
-        
         public MainWindow()
         {
             InitializeComponent();
-            DrawSierpinskiArrowhead();
+            MainCanvas.LayoutTransform = new ScaleTransform(1, -1);
+            DrawFractal(1, 300); // За замовчуванням 1 ітерація і довжина лінії 300
         }
 
-        private void DrawSierpinskiArrowhead()
+        private void GenerateButton_Click(object sender, RoutedEventArgs e)
         {
-            // Початкові значення
-            string axiom = "F"; 
-            int iterations = 5; // Глибина фракталу
-            double stepLength = 5; // Довжина лінії
-            CenterX = FractalCanvas.ActualWidth / 2;
-            CenterY = FractalCanvas.ActualHeight / 2;
-
-            string result = GenerateLSystem(axiom, iterations);
-
-            // Початкова позиція та кут
-            _currentPosition = new Point(0, 0);
-            _currentAngle = -60; // Початковий нахил
-
-            // Проходження по L-системі
-            foreach (char c in result)
-            {
-                if (c == 'F') // Намалювати лінію вперед
-                {
-                    Point newPosition = new Point(
-                        _currentPosition.X + stepLength * Math.Cos(_currentAngle * Math.PI / 180),
-                        _currentPosition.Y - stepLength * Math.Sin(_currentAngle * Math.PI / 180));
-
-                    var line = DrawLine(_currentPosition, newPosition);
-                    Lines.Add(line);
-                    _currentPosition = newPosition;
-                }
-                else if (c == '+') // Поворот ліворуч
-                {
-                    _currentAngle += _angle;
-                }
-                else if (c == '-') // Поворот праворуч
-                {
-                    _currentAngle -= _angle;
-                }
-            }
-            
-            Transformations.ScaleLines(Lines, GRIDNUM);
-            Transformations.ShiftLines(Lines, MouseDX + CenterX, MouseDY + CenterY);
+            int iterations = (int)IterationsSlider.Value; // Отримуємо значення з слайдера для ітерацій
+            double lineLength = LengthSlider.Value; // Отримуємо значення з слайдера для довжини лінії
+            MainCanvas.Children.Clear(); // Очищення Canvas перед новим малюнком
+            DrawFractal(iterations, lineLength); // Малюємо фрактал з новими значеннями
         }
 
-        // Генерує рядок для L-системи за вказаними правилами
+        private void IterationsSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            // Оновлюємо текстовий блок, щоб відображати поточну кількість ітерацій
+            IterationsTextBlock.Text = $"Iterations: {IterationsSlider.Value}";
+        }
+
+        private void LengthSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            // Оновлюємо текстовий блок, щоб відображати поточну довжину лінії
+            LengthTextBlock.Text = $"Line Length: {LengthSlider.Value}";
+        }
+
+        private void DrawFractal(int iterations, double lineLength)
+        {
+            // Початкова точка
+            Point startPoint = new Point(600, 100);
+            double initialAngle = 270; // Початковий кут (вертикальна лінія)
+
+            // Генерація команди малювання фрактала
+            string instructions = GenerateLSystem("X", iterations);
+
+            // Малювання фрактала на полотні
+            DrawLSystem(instructions, startPoint, lineLength / Math.Pow(3, iterations - 1), initialAngle);
+        }
+
+
         private string GenerateLSystem(string axiom, int iterations)
         {
+            // Правила переписування
+            Dictionary<char, string> rules = new Dictionary<char, string>
+            {
+                { 'X', "F" },
+                { 'F', "FF+[+F-F-F]-[-F+F+F]" }
+            };
+
             string result = axiom;
 
             for (int i = 0; i < iterations; i++)
             {
-                string temp = "";
-
+                string next = "";
                 foreach (char c in result)
                 {
-                    if (c == 'F') temp += "F-F+F"; // Правило для Наконечника Серпінського
-                    else temp += c;
+                    if (rules.ContainsKey(c))
+                        next += rules[c]; // Застосовуємо правило
+                    else
+                        next += c; // Додаємо символ без змін
                 }
-
-                result = temp;
+                result = next;
             }
 
             return result;
         }
 
-        // Малює лінію на Canvas
-        private Line DrawLine(Point start, Point end)
+        private void DrawLSystem(string instructions, Point startPoint, double length, double angle)
+        {
+            Stack<(Point, double)> stateStack = new Stack<(Point, double)>();
+            Point currentPoint = startPoint;
+
+            foreach (char command in instructions)
+            {
+                switch (command)
+                {
+                    case 'F': // Малюємо лінію вперед
+                        Point nextPoint = new Point(
+                            currentPoint.X + length * Math.Cos(angle * Math.PI / 180),
+                            currentPoint.Y - length * Math.Sin(angle * Math.PI / 180)
+                        );
+
+                        DrawLine(currentPoint, nextPoint, Brushes.Black);
+                        currentPoint = nextPoint;
+                        break;
+
+                    case '+': // Поворот ліворуч
+                        angle += Angle;
+                        break;
+
+                    case '-': // Поворот праворуч
+                        angle -= Angle;
+                        break;
+
+                    case '[': // Збереження стану
+                        stateStack.Push((currentPoint, angle));
+                        break;
+
+                    case ']': // Відновлення стану
+                        (currentPoint, angle) = stateStack.Pop();
+                        break;
+                }
+            }
+        }
+
+        private void DrawLine(Point start, Point end, Brush color)
         {
             Line line = new Line
             {
@@ -115,37 +124,11 @@ public partial class MainWindow : Window
                 Y1 = start.Y,
                 X2 = end.X,
                 Y2 = end.Y,
-                Stroke = Brushes.Black,
-                StrokeThickness = 1
+                Stroke = color,
+                StrokeThickness = 2
             };
 
-            FractalCanvas.Children.Add(line);
-            return line;
+            MainCanvas.Children.Add(line); // Додаємо лінію на Canvas
         }
-        
-        private void MWheel(object sender, MouseWheelEventArgs e)
-        {
-            if (e.Delta < 0)
-                GRIDNUM -= GRIDNUM * 0.2;
-            else if (e.Delta > 0)
-                GRIDNUM *= 1.2;
-        }
-
-        private Point ClickedPosition;
-        
-        private void MMove(object sender, MouseEventArgs e)
-        {
-            if (e.RightButton == MouseButtonState.Pressed)
-            {
-                MouseDX = e.GetPosition(FractalCanvas).X - ClickedPosition.X;
-                MouseDY = e.GetPosition(FractalCanvas).Y - ClickedPosition.Y;
-            }
-        }
-        
-        private void RightMBDown(object sender, MouseButtonEventArgs e)
-        {
-            ClickedPosition = e.GetPosition(FractalCanvas);
-            ClickedPosition.X -= MouseDX;
-            ClickedPosition.Y -= MouseDY;
-        }
+    }
 }
