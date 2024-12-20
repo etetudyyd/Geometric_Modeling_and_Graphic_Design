@@ -1,24 +1,34 @@
 ﻿<Window x:Class="lr7.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    
+        Title="Fractal Generator" Height="450" Width="800">
     <Grid>
         <Canvas Name="MainCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="White"/>
         
-        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,50,10,10">
             <!-- Слайдер для вибору кількості ітерацій -->
-            <Slider Name="IterationsSlider" Minimum="1" Maximum="6" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" 
-                    Width="200" VerticalAlignment="Top" />
-            <TextBlock Name="IterationsTextBlock" Text="Iterations: 1-6" Margin="0,5"/>
             
-            <!-- Слайдер для вибору довжини лінії -->
-            <Slider Name="LengthSlider" Minimum="50" Maximum="1000" Value="300" TickFrequency="10" IsSnapToTickEnabled="True" 
-                    Width="200" VerticalAlignment="Top" />
-            <TextBlock Name="LengthTextBlock" Text="Line Length: 50-1000" Margin="0,5"/>
+            <WrapPanel>
+                <TextBlock Name="IterationsTextBlock" Text="Iterations:" />
+
+                <Slider Name="IterationsSlider" Minimum="1" Maximum="6" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" 
+                        Width="200" VerticalAlignment="Top" />
+            </WrapPanel>
+            <TextBlock>1-6</TextBlock>
+            <WrapPanel>
+                <TextBlock Name="LengthTextBlock" Text="Line Length: " />
+                <Slider Name="LengthSlider" Minimum="50" Maximum="1000" Value="300" TickFrequency="10" IsSnapToTickEnabled="True" 
+                        Width="200" VerticalAlignment="Top" />
+            </WrapPanel>
+            <TextBlock>50-1000</TextBlock>
+            
+            
+            <WrapPanel>
+                <TextBlock Name="AngleTextBlock" Text="Angle: 90" />
+                <Slider Name="AngleSlider" Minimum="0" Maximum="360" Value="270" TickFrequency="15" IsSnapToTickEnabled="True" 
+                        Width="200" VerticalAlignment="Top" />
+            </WrapPanel>
+            <TextBlock>0-360</TextBlock>
             
             <Button Name="GenerateButton" Content="Generate Fractal" Width="200" Click="GenerateButton_Click"/>
         </StackPanel>

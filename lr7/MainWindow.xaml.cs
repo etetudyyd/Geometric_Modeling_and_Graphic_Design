@@ -8,57 +8,55 @@ namespace lr7
 {
     public partial class MainWindow : Window
     {
-        private const double Angle = 22.5; // Кут повороту в градусах
-
+         const double Angle = 22.5; // Кут повороту в градусах
+         //private const double Angle = 60; // Кут повороту в градусах
         public MainWindow()
         {
             InitializeComponent();
             MainCanvas.LayoutTransform = new ScaleTransform(1, -1);
-            DrawFractal(1, 300); // За замовчуванням 1 ітерація і довжина лінії 300
+            DrawFractal(1, 300, 270); // За замовчуванням 1 ітерація, довжина лінії 300, початковий кут 90
         }
 
         private void GenerateButton_Click(object sender, RoutedEventArgs e)
         {
             int iterations = (int)IterationsSlider.Value; // Отримуємо значення з слайдера для ітерацій
             double lineLength = LengthSlider.Value; // Отримуємо значення з слайдера для довжини лінії
+            double angle = AngleSlider.Value; // Отримуємо значення з слайдера для кута
             MainCanvas.Children.Clear(); // Очищення Canvas перед новим малюнком
-            DrawFractal(iterations, lineLength); // Малюємо фрактал з новими значеннями
+            DrawFractal(iterations, lineLength, angle); // Малюємо фрактал з новими значеннями
         }
 
-        private void IterationsSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            // Оновлюємо текстовий блок, щоб відображати поточну кількість ітерацій
-            IterationsTextBlock.Text = $"Iterations: {IterationsSlider.Value}";
-        }
-
-        private void LengthSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            // Оновлюємо текстовий блок, щоб відображати поточну довжину лінії
-            LengthTextBlock.Text = $"Line Length: {LengthSlider.Value}";
-        }
-
-        private void DrawFractal(int iterations, double lineLength)
+        private void DrawFractal(int iterations, double lineLength, double angle)
         {
             // Початкова точка
             Point startPoint = new Point(600, 100);
-            double initialAngle = 270; // Початковий кут (вертикальна лінія)
 
             // Генерація команди малювання фрактала
             string instructions = GenerateLSystem("X", iterations);
 
             // Малювання фрактала на полотні
-            DrawLSystem(instructions, startPoint, lineLength / Math.Pow(3, iterations - 1), initialAngle);
+            DrawLSystem(instructions, startPoint, lineLength / Math.Pow(3, iterations - 1), angle);
         }
-
+        
 
         private string GenerateLSystem(string axiom, int iterations)
         {
-            // Правила переписування
-            Dictionary<char, string> rules = new Dictionary<char, string>
-            {
-                { 'X', "F" },
-                { 'F', "FF+[+F-F-F]-[-F+F+F]" }
-            };
+            // 30 варіант 22.5*С
+             Dictionary<char, string> rules = new Dictionary<char, string>
+             {
+                 { 'X', "F" },
+                 { 'F', "FF+[+F-F-F]-[-F+F+F]" }
+             };
+             
+
+            // 15 варіант 60*С
+            /*
+              Dictionary<char, string> rules = new Dictionary<char, string>
+             {
+                 { 'X', "F++F++F" },
+                 { 'F', "F-F++F-F" }
+             };
+              */
 
             string result = axiom;
 
@@ -125,7 +123,7 @@ namespace lr7
                 X2 = end.X,
                 Y2 = end.Y,
                 Stroke = color,
-                StrokeThickness = 2
+                StrokeThickness = 1
             };
 
             MainCanvas.Children.Add(line); // Додаємо лінію на Canvas

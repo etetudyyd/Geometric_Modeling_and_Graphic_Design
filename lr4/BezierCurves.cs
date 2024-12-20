@@ -216,7 +216,7 @@ namespace lr4
                     X2 = line.X2,
                     Y1 = line.Y1,
                     Y2 = line.Y2,
-                    Stroke = Brushes.Green,
+                    Stroke = Brushes.CornflowerBlue,
                     StrokeThickness = 2
                 });
             }

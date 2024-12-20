@@ -28,13 +28,13 @@
             <ScrollViewer>
                 <StackPanel Orientation="Vertical" Margin="20" HorizontalAlignment="Center">
                     <!-- Лабораторна робота №3 -->
-                    <CheckBox Margin="10" Name="IsAdditionalLinesNeed" IsChecked="False">Control Lines</CheckBox>
+                    <CheckBox Margin="10" Name="IsAdditionalLinesNeed" FontSize="15" IsChecked="False">Show Control Lines</CheckBox>
                     <CheckBox Margin="10" VerticalContentAlignment="Center" 
                               IsEnabled="{Binding ElementName=IsAdditionalLinesNeed, Path=IsChecked, Mode=OneWay}"
                               IsChecked="{Binding ElementName=IsAdditionalLinesNeed, Path=IsChecked, Mode=OneWay}"
                               Name="IsReshapingNeed">
                         <TextBlock TextWrapping="Wrap">
-                           Smoothness 1-st order 
+                           EditMode
                         </TextBlock>
                     </CheckBox>
                     <Separator/>
@@ -58,16 +58,72 @@
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Margin" Value="2"/>
         </Style>
-        <Style TargetType="Button">
-            <Setter Property="Margin" Value="20 5"/>
-            <Setter Property="Height" Value="30"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="MaxWidth" Value="300"/>
-        </Style>
+            <Style TargetType="Button">
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Background" Value="#007ACC"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="Margin" Value="5"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Effect">
+        <Setter.Value>
+            <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="2"/>
+        </Setter.Value>
+    </Setter>
+    <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+    <Setter Property="RenderTransform">
+        <Setter.Value>
+            <ScaleTransform ScaleX="1" ScaleY="1"/>
+        </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="5">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+
+    <Style.Triggers>
+        <!-- Анимация при нажатии -->
+        <EventTrigger RoutedEvent="Button.PreviewMouseDown">
+            <BeginStoryboard>
+                <Storyboard>
+                    <!-- Анимация уменьшения кнопки -->
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                     To="0.95" Duration="0:0:0.1"/>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                     To="0.95" Duration="0:0:0.1"/>
+                    <!-- Анимация затемнения фона при нажатии -->
+                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                    To="#005A9E" Duration="0:0:0.1"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+        <!-- Возврат к исходному состоянию при отпускании -->
+        <EventTrigger RoutedEvent="Button.PreviewMouseUp">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                     To="1" Duration="0:0:0.1"/>
+                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                     To="1" Duration="0:0:0.1"/>
+                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                    To="#007ACC" Duration="0:0:0.1"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Style.Triggers>
+</Style>
         <Style TargetType="TextBlock">
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Padding" Value="1"/>
             <Setter Property="Margin" Value="2"/>
         </Style>
+        
+        
     </Window.Resources>
 </Window>
